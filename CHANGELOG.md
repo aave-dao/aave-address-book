@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.79.0](https://github.com/aave-dao/aave-address-book/compare/v4.78.1...v4.79.0) (2026-11-30)
+
+
+### Features
+
+* add the LlamaGuard caps addresses on Arbitrum ([#1717](https://github.com/aave-dao/aave-address-book/issues/1717)) ([c3cc3cc](https://github.com/aave-dao/aave-address-book/commit/c3cc3ccd5c31a2fc43babc8cc82dcdea27cb3d55))
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1721](https://github.com/aave-dao/aave-address-book/issues/1721)) ([3156ed2](https://github.com/aave-dao/aave-address-book/commit/3156ed29b46c97958fe8bf2854b4754bc867fe7b))
+
 ## [4.78.1](https://github.com/aave-dao/aave-address-book/compare/v4.78.0...v4.78.1) (2026-11-29)
 
 
