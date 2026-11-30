@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.79.0](https://github.com/aave-dao/aave-address-book/compare/v4.78.1...v4.79.0) (2026-11-30)
+
+
+### Features
+
+* add the LlamaGuard caps addresses on Arbitrum ([#1717](https://github.com/aave-dao/aave-address-book/issues/1717)) ([c3cc3cc](https://github.com/aave-dao/aave-address-book/commit/c3cc3ccd5c31a2fc43babc8cc82dcdea27cb3d55))
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1721](https://github.com/aave-dao/aave-address-book/issues/1721)) ([3156ed2](https://github.com/aave-dao/aave-address-book/commit/3156ed29b46c97958fe8bf2854b4754bc867fe7b))
+
+## [4.78.1](https://github.com/aave-dao/aave-address-book/compare/v4.78.0...v4.78.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1719](https://github.com/aave-dao/aave-address-book/issues/1719)) ([ecd29ad](https://github.com/aave-dao/aave-address-book/commit/ecd29ad1c910a1923ae7daf9d12078656158f05d))
+
+## [4.78.0](https://github.com/aave-dao/aave-address-book/compare/v4.77.13...v4.78.0) (2026-11-27)
+
+
+### Features
+
+* add GhoDirectFacilitator for Arbitrum, Monad and Aave Institutional ([#1696](https://github.com/aave-dao/aave-address-book/issues/1696)) ([30187cb](https://github.com/aave-dao/aave-address-book/commit/30187cb0bdc0ab2c560f0b013d14e77cdb25cd9a))
+
 ## [4.77.13](https://github.com/aave-dao/aave-address-book/compare/v4.77.12...v4.77.13) (2026-11-27)
 
 
