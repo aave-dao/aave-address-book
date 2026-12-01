@@ -107,7 +107,9 @@ import { bobAddresses } from 'scripts/configs/networks/bob';
 import { governanceConfigInk, governanceConfigInkWhiteLabel } from 'scripts/configs/governance/ink';
 import { governanceConfigPlasma } from 'scripts/configs/governance/plasma';
 import { governanceConfigMegaEth } from 'scripts/configs/governance/megaeth';
+import { governanceConfigTempo } from 'scripts/configs/governance/tempo';
 import { megaEthAddresses } from 'scripts/configs/networks/megaeth';
+import { tempoAddresses } from 'scripts/configs/networks/tempo';
 import { governanceConfigXLayer } from 'scripts/configs/governance/xlayer';
 import { xLayerAddresses } from 'scripts/configs/networks/xlayer';
 import { governanceConfigMonad } from 'scripts/configs/governance/monad';
@@ -152,6 +154,7 @@ async function main() {
       governanceConfigInkWhiteLabel,
       governanceConfigPlasma,
       governanceConfigMegaEth,
+      governanceConfigTempo,
       governanceConfigXLayer,
       governanceConfigMonad
     ].map((config) => generateGovernanceLibrary(config)),
@@ -261,6 +264,7 @@ async function main() {
     inkSepoliaAddresses,
     plasmaAddresses,
     megaEthAddresses,
+    tempoAddresses,
     xLayerAddresses,
     monadAddresses,
     arcAddresses,
