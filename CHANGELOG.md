@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.81.0](https://github.com/aave-dao/aave-address-book/compare/v4.80.0...v4.81.0) (2026-12-01)
+
+
+### Features
+
+* add the Arc Collector ([#1725](https://github.com/aave-dao/aave-address-book/issues/1725)) ([1e6e72d](https://github.com/aave-dao/aave-address-book/commit/1e6e72d8ac6a4b3c583288b69608365601cdbc5f))
+
 ## [4.80.0](https://github.com/aave-dao/aave-address-book/compare/v4.79.0...v4.80.0) (2026-12-01)
 
 
