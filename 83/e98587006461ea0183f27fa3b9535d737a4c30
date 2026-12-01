@@ -1,0 +1,31 @@
+lib/aave-v4
+  s_4d44556f6db725::t_ce5afaa1e0ee3f 1
+package-lock.json
+  s_4d44556f6db725::t_8587fc3cfd3e9b 16,57-60,74,6538-6540,8990-8992,9007-9008,9011,9015-9017,9417-9419,9520-9539
+package.json
+  s_4d44556f6db725::t_020e36199e9bfc 100
+scripts/configs/governance/tempo.ts
+  s_4d44556f6db725::t_a5e523931b978d 1-15
+scripts/configs/networks/tempo.ts
+  s_4d44556f6db725::t_701bf6a5f2721a 1-10
+scripts/generateAddresses.ts
+  s_4d44556f6db725::t_024d289259d545 110,112,157,267
+tests/verification.spec.ts
+  s_4d44556f6db725::t_b9517ade06c1ee 62-72,76-78,151-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "83e98587006461ea0183f27fa3b9535d737a4c30",
+  "prompts": {},
+  "sessions": {
+    "s_4d44556f6db725": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52bc8458-1bee-40f4-8780-3839e566783a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}
