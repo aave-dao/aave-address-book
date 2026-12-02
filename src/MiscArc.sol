@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {ICollector} from './AaveV3.sol';
 library MiscArc {
   // https://explorer.arc.io/address/0xEB0682d148e874553008730f0686ea89db7DA412
   address internal constant TRANSPARENT_PROXY_FACTORY = 0xEB0682d148e874553008730f0686ea89db7DA412;
@@ -20,5 +21,5 @@ library MiscArc {
     0x8e79b0541122d3822eC93082cEB1ab03EDBc1Fd5;
 
   // https://explorer.arc.io/address/0x5d9fFA379BAe973516FdaB98ba12E4E074932260
-  address internal constant COLLECTOR = 0x5d9fFA379BAe973516FdaB98ba12E4E074932260;
+  ICollector internal constant COLLECTOR = ICollector(0x5d9fFA379BAe973516FdaB98ba12E4E074932260);
 }

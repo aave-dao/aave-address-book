@@ -22,6 +22,9 @@ export function generateNetworkAddresses(config: NetworkAddresses<any>) {
       `import {IStreamable} from './common/IStreamable.sol';\n` +
       solidityLibrary;
 
+  if (/ICollector/g.test(solidityLibrary))
+    solidityLibrary = `import {ICollector} from './AaveV3.sol';\n` + solidityLibrary;
+
   fs.writeFileSync(
     `./src/${name}.sol`,
     prefixWithGeneratedWarning(prefixWithPragma(solidityLibrary)),
