@@ -264,7 +264,12 @@ async function main() {
     xLayerAddresses,
     monadAddresses,
     arcAddresses,
-  ].map((addresses) => generateNetworkAddresses(addresses));
+  ].map((addresses) =>
+    generateNetworkAddresses(
+      addresses,
+      v3LibraryNames.find((v3) => v3.name === `AaveV3${addresses.name}`)?.networkAddresses,
+    ),
+  );
 
   const govImports = generateGovV2();
 

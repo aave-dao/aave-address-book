@@ -1,6 +1,7 @@
 import * as fs from 'fs';
-import {NetworkAddresses} from 'scripts/configs/types';
+import {Addresses, NetworkAddresses} from 'scripts/configs/types';
 import {
+  extractTypes,
   generateJsConstants,
   generateSolidityConstants,
   prefixWithGeneratedWarning,
@@ -8,22 +9,25 @@ import {
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
 
-export function generateNetworkAddresses(config: NetworkAddresses<any>) {
+export function generateNetworkAddresses(
+  config: NetworkAddresses<any>,
+  v3Addresses: Addresses = {},
+) {
   const name = `Misc${config.name}`;
 
+  for (const key of Object.keys(v3Addresses)) {
+    if (key in config.addresses)
+      throw new Error(`${name}: ${key} is fetched from the V3 pool, remove it from the config`);
+  }
+  const addresses = {...v3Addresses, ...config.addresses};
+
   let solidityLibrary = wrapIntoSolidityLibrary(
-    generateSolidityConstants({chainId: config.chainId, addresses: config.addresses}),
+    generateSolidityConstants({chainId: config.chainId, addresses}),
     name,
   );
 
-  if (/IAaveEcosystemReserveController/g.test(solidityLibrary))
-    solidityLibrary =
-      `import {IAaveEcosystemReserveController} from './common/IAaveEcosystemReserveController.sol';\n` +
-      `import {IStreamable} from './common/IStreamable.sol';\n` +
-      solidityLibrary;
-
-  if (/ICollector/g.test(solidityLibrary))
-    solidityLibrary = `import {ICollector} from './AaveV3.sol';\n` + solidityLibrary;
+  const types = extractTypes(addresses);
+  if (types.length) solidityLibrary = `import {${types.join(', ')}} from './Misc.sol';\n` + solidityLibrary;
 
   fs.writeFileSync(
     `./src/${name}.sol`,
@@ -34,7 +38,7 @@ export function generateNetworkAddresses(config: NetworkAddresses<any>) {
     prefixWithGeneratedWarning(
       generateJsConstants({
         chainId: config.chainId,
-        addresses: {...config.addresses, CHAIN_ID: {value: config.chainId, type: 'uint256'}},
+        addresses: {...addresses, CHAIN_ID: {value: config.chainId, type: 'uint256'}},
       }).join('\n'),
     ),
   );

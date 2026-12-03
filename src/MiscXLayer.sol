@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscXLayer {
+  // https://www.oklink.com/xlayer/address/0xdFf435BCcf782f11187D3a4454d96702eD78e092
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0xdFf435BCcf782f11187D3a4454d96702eD78e092);
+
+  // https://www.oklink.com/xlayer/address/0xc8f2720Fa7D857576d82e6aEca8EdC4869E9190e
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0xc8f2720Fa7D857576d82e6aEca8EdC4869E9190e);
+
+  // https://www.oklink.com/xlayer/address/0xE2E8Badc5d50f8a6188577B89f50701cDE2D4e19
+  address internal constant ACL_ADMIN = 0xE2E8Badc5d50f8a6188577B89f50701cDE2D4e19;
+
+  // https://www.oklink.com/xlayer/address/0x3E9CfB4FDe8180C48b823C12DD2c4B841843f92E
+  ICollector internal constant COLLECTOR = ICollector(0x3E9CfB4FDe8180C48b823C12DD2c4B841843f92E);
+
   // https://www.oklink.com/xlayer/address/0xF6Dac650dA5616Bc3206e969D7868e7c25805171
   address internal constant TRANSPARENT_PROXY_FACTORY = 0xF6Dac650dA5616Bc3206e969D7868e7c25805171;
 
