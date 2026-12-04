@@ -79,10 +79,6 @@ library GhoEthereum {
   address internal constant GHO_DIRECT_FACILITATOR_MONAD_GSMS =
     0x0cB7C2A2Ab38Aed3e6096631D7Dba3DaBf237134;
 
-  // https://etherscan.io/address/0x647bf6b636ED76cE44d33eebF9C86d96Dfd004E9
-  address internal constant GHO_DIRECT_FACILITATOR_AAVE_INSTITUTIONAL =
-    0x647bf6b636ED76cE44d33eebF9C86d96Dfd004E9;
-
   // https://etherscan.io/address/0x207b377b904D5e227337F7E708e27Dfa34F6381A
   address internal constant GHO_DIRECT_FACILITATOR_AVALANCHE_GSMS =
     0x207b377b904D5e227337F7E708e27Dfa34F6381A;
