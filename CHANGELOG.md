@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.81.1](https://github.com/aave-dao/aave-address-book/compare/v4.81.0...v4.81.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1729](https://github.com/aave-dao/aave-address-book/issues/1729)) ([822f351](https://github.com/aave-dao/aave-address-book/commit/822f351c100995de9717f58ba67c6a58a0f5564f))
+
+## [4.81.0](https://github.com/aave-dao/aave-address-book/compare/v4.80.0...v4.81.0) (2026-12-01)
+
+
+### Features
+
+* add the Arc Collector ([#1725](https://github.com/aave-dao/aave-address-book/issues/1725)) ([1e6e72d](https://github.com/aave-dao/aave-address-book/commit/1e6e72d8ac6a4b3c583288b69608365601cdbc5f))
+
+## [4.80.0](https://github.com/aave-dao/aave-address-book/compare/v4.79.0...v4.80.0) (2026-12-01)
+
+
+### Features
+
+* GHO GSM addresses (Avalanche) ([#1715](https://github.com/aave-dao/aave-address-book/issues/1715)) ([5950a40](https://github.com/aave-dao/aave-address-book/commit/5950a40deacd66e30c6fcb82772f2c1c061da5b3))
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1723](https://github.com/aave-dao/aave-address-book/issues/1723)) ([69a5db4](https://github.com/aave-dao/aave-address-book/commit/69a5db479e573a92047a6ae8de68ae324f9eb73f))
+
 ## [4.79.0](https://github.com/aave-dao/aave-address-book/compare/v4.78.1...v4.79.0) (2026-11-30)
 
 
