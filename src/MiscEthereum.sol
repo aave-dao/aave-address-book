@@ -2,9 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
-import {IAaveEcosystemReserveController} from './common/IAaveEcosystemReserveController.sol';
-import {IStreamable} from './common/IStreamable.sol';
+import {IPoolAddressesProvider, IACLManager, ICollector, IAaveEcosystemReserveController} from './Misc.sol';
 library MiscEthereum {
+  // https://etherscan.io/address/0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e);
+
+  // https://etherscan.io/address/0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0);
+
+  // https://etherscan.io/address/0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A
+  address internal constant ACL_ADMIN = 0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A;
+
+  // https://etherscan.io/address/0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c
+  ICollector internal constant COLLECTOR = ICollector(0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c);
+
   // https://etherscan.io/address/0x3d569673dAa0575c936c7c67c4E6AedA69CC630C
   IAaveEcosystemReserveController internal constant AAVE_ECOSYSTEM_RESERVE_CONTROLLER =
     IAaveEcosystemReserveController(0x3d569673dAa0575c936c7c67c4E6AedA69CC630C);

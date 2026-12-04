@@ -136,6 +136,11 @@ export interface NetworkAddresses<T extends Record<string, AddressInfo> = {}> {
   name: string;
   chainId: number;
   addresses: {
+    // fetched from the V3 pool of the same name when it exists, set manually otherwise
+    POOL_ADDRESSES_PROVIDER?: {value: Hex; type: 'IPoolAddressesProvider'};
+    ACL_MANAGER?: {value: Hex; type: 'IACLManager'};
+    ACL_ADMIN?: Hex;
+    COLLECTOR?: {value: Hex; type: 'ICollector'};
     TRANSPARENT_PROXY_FACTORY?: Hex;
     PROXY_ADMIN?: Hex;
     CREATE_3_FACTORY?: Hex;
