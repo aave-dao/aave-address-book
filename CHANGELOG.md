@@ -2,6 +2,94 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.81.1](https://github.com/aave-dao/aave-address-book/compare/v4.81.0...v4.81.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1729](https://github.com/aave-dao/aave-address-book/issues/1729)) ([822f351](https://github.com/aave-dao/aave-address-book/commit/822f351c100995de9717f58ba67c6a58a0f5564f))
+
+## [4.81.0](https://github.com/aave-dao/aave-address-book/compare/v4.80.0...v4.81.0) (2026-12-01)
+
+
+### Features
+
+* add the Arc Collector ([#1725](https://github.com/aave-dao/aave-address-book/issues/1725)) ([1e6e72d](https://github.com/aave-dao/aave-address-book/commit/1e6e72d8ac6a4b3c583288b69608365601cdbc5f))
+
+## [4.80.0](https://github.com/aave-dao/aave-address-book/compare/v4.79.0...v4.80.0) (2026-12-01)
+
+
+### Features
+
+* GHO GSM addresses (Avalanche) ([#1715](https://github.com/aave-dao/aave-address-book/issues/1715)) ([5950a40](https://github.com/aave-dao/aave-address-book/commit/5950a40deacd66e30c6fcb82772f2c1c061da5b3))
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1723](https://github.com/aave-dao/aave-address-book/issues/1723)) ([69a5db4](https://github.com/aave-dao/aave-address-book/commit/69a5db479e573a92047a6ae8de68ae324f9eb73f))
+
+## [4.79.0](https://github.com/aave-dao/aave-address-book/compare/v4.78.1...v4.79.0) (2026-11-30)
+
+
+### Features
+
+* add the LlamaGuard caps addresses on Arbitrum ([#1717](https://github.com/aave-dao/aave-address-book/issues/1717)) ([c3cc3cc](https://github.com/aave-dao/aave-address-book/commit/c3cc3ccd5c31a2fc43babc8cc82dcdea27cb3d55))
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1721](https://github.com/aave-dao/aave-address-book/issues/1721)) ([3156ed2](https://github.com/aave-dao/aave-address-book/commit/3156ed29b46c97958fe8bf2854b4754bc867fe7b))
+
+## [4.78.1](https://github.com/aave-dao/aave-address-book/compare/v4.78.0...v4.78.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1719](https://github.com/aave-dao/aave-address-book/issues/1719)) ([ecd29ad](https://github.com/aave-dao/aave-address-book/commit/ecd29ad1c910a1923ae7daf9d12078656158f05d))
+
+## [4.78.0](https://github.com/aave-dao/aave-address-book/compare/v4.77.13...v4.78.0) (2026-11-27)
+
+
+### Features
+
+* add GhoDirectFacilitator for Arbitrum, Monad and Aave Institutional ([#1696](https://github.com/aave-dao/aave-address-book/issues/1696)) ([30187cb](https://github.com/aave-dao/aave-address-book/commit/30187cb0bdc0ab2c560f0b013d14e77cdb25cd9a))
+
+## [4.77.13](https://github.com/aave-dao/aave-address-book/compare/v4.77.12...v4.77.13) (2026-11-27)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1713](https://github.com/aave-dao/aave-address-book/issues/1713)) ([18e7af4](https://github.com/aave-dao/aave-address-book/commit/18e7af4f549e187812364b05c6a8b7ffb7b49159))
+
+## [4.77.12](https://github.com/aave-dao/aave-address-book/compare/v4.77.11...v4.77.12) (2026-11-24)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1710](https://github.com/aave-dao/aave-address-book/issues/1710)) ([2e50887](https://github.com/aave-dao/aave-address-book/commit/2e5088780efe9a5d11325b93e3c4066a888c7587))
+
+## [4.77.11](https://github.com/aave-dao/aave-address-book/compare/v4.77.10...v4.77.11) (2026-11-23)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1708](https://github.com/aave-dao/aave-address-book/issues/1708)) ([b4c291b](https://github.com/aave-dao/aave-address-book/commit/b4c291bbe897d38d7d0819b800a7680d0b0f395b))
+
+## [4.77.10](https://github.com/aave-dao/aave-address-book/compare/v4.77.9...v4.77.10) (2026-11-22)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1706](https://github.com/aave-dao/aave-address-book/issues/1706)) ([17cdcec](https://github.com/aave-dao/aave-address-book/commit/17cdcec9fe8e0d70d1b6c6cbce55aa5adf41e060))
+
+## [4.77.9](https://github.com/aave-dao/aave-address-book/compare/v4.77.8...v4.77.9) (2026-11-21)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1701](https://github.com/aave-dao/aave-address-book/issues/1701)) ([6e03278](https://github.com/aave-dao/aave-address-book/commit/6e0327854db38052b8f5d8962185b96b95c10d3d))
+* **cache:** automated cache update - updated addresses ([#1705](https://github.com/aave-dao/aave-address-book/issues/1705)) ([eabe61c](https://github.com/aave-dao/aave-address-book/commit/eabe61cab6c57c0935a0cddac90b02a69e9fde51))
+
 ## [4.77.8](https://github.com/aave-dao/aave-address-book/compare/v4.77.7...v4.77.8) (2026-11-16)
 
 

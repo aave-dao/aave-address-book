@@ -5160,6 +5160,18 @@
     "0x6b447A72D8243E96F5782ad6BdffD2dc813bb82E": {
       "name": "EACAggregatorProxy"
     },
+    "0x436dCCC028322AfC355f608CF582B7d7F19FDfEd": {
+      "name": "GhoDirectFacilitator"
+    },
+    "0x0cB7C2A2Ab38Aed3e6096631D7Dba3DaBf237134": {
+      "name": "GhoDirectFacilitator"
+    },
+    "0x647bf6b636ED76cE44d33eebF9C86d96Dfd004E9": {
+      "name": "GhoDirectFacilitator"
+    },
+    "0x207b377b904D5e227337F7E708e27Dfa34F6381A": {
+      "name": "GhoDirectFacilitator"
+    },
     "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
       "name": "SafeProxy"
     },
@@ -12032,20 +12044,6 @@
       "name": "PoolConfiguratorInstance"
     }
   },
-  "999": {
-    "0x22740deBa78d5a0c24C58C740e3715ec29de1bFa": {
-      "name": "GnosisSafeProxy"
-    },
-    "0x66Ac7223048037826e12cef9a848199e31AEFabE": {
-      "name": "SafeProxy"
-    },
-    "0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D": {
-      "name": "SafeProxy"
-    },
-    "0x9DE1d45e2786b03498289959203F25b29B4D1193": {
-      "name": "SafeProxy"
-    }
-  },
   "1088": {
     "0x5f4d15d761528c57a5C30c43c1DAb26Fc5452731": {
       "name": "RewardsController"
@@ -17470,6 +17468,33 @@
     "0xC27a4d7AC0623B129919786d88714eF16132BEaE": {
       "name": "FlashLoanLogic"
     },
+    "0x556c75E6bbf0672bf3510b839Ad229450C474f23": {
+      "name": "RiskOracle"
+    },
+    "0x74d8dd6CfCC3BeED9C4Db3fd6c4e471aD721d9F0": {
+      "name": "LlamaguardRiskOracleRouter"
+    },
+    "0x2662d3A9d07589DCAbAA10ea85F66572b51c260d": {
+      "name": "CapsParameterRegistry"
+    },
+    "0x039C0E59F728bA984dFAA96dFF977B977aA82Beb": {
+      "name": "CapsRangeValidationModuleV3"
+    },
+    "0xC8D89bd6894C315Fb13bBD057357D1380771C181": {
+      "name": "CapsReducerOracle"
+    },
+    "0x996126C29374EbBA1A3AC91c2564C29D0E634765": {
+      "name": "AaveBorrowCapAgent"
+    },
+    "0x3Fe54E476007CB315B23284BC1064cCC01a1f666": {
+      "name": "AaveBorrowCapAgent"
+    },
+    "0x6bDBAF2B3aCdA83391D1C30b58dD137C5767eAdd": {
+      "name": "CapsBorrowForwarder"
+    },
+    "0x1a0267E9E5929a5914Ae9DbBf23Bc07B14365471": {
+      "name": "SafeProxy"
+    },
     "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
       "name": "SafeProxy"
     }
@@ -19450,6 +19475,27 @@
     "0xC27a4d7AC0623B129919786d88714eF16132BEaE": {
       "name": "FlashLoanLogic"
     },
+    "0xCcE4d712CA51098e89F26f79F114132942DE9134": {
+      "name": "OneUSDFixedAdapter"
+    },
+    "0x653F2541E7d51a846e92fA6F7866bA92e465a379": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x9A5926fd88F747c357738b1e82aFB46AB80f0A6b": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x07ad9BEA5626ceAbcf857aaB1e398dd2327C901b": {
+      "name": "GhoGsmSteward"
+    },
+    "0x15f22f39FD7b3612840cF0De49b6f9C4879Aa642": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x0a0dFf46122dFdc2aF0D5D66f23BA8f78bf17edF": {
+      "name": "GsmRegistry"
+    },
+    "0xF6b70344b92cAb2D23c96eA834bbb45ADbdd6c40": {
+      "name": "TransparentUpgradeableProxy"
+    },
     "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
       "name": "SafeProxy"
     }
@@ -21279,6 +21325,20 @@
     },
     "0xe90AA642db69c78959aFF4FC7d0E47866233BF43": {
       "name": "FixedPriceAdapter"
+    }
+  },
+  "999": {
+    "0x22740deBa78d5a0c24C58C740e3715ec29de1bFa": {
+      "name": "GnosisSafeProxy"
+    },
+    "0x66Ac7223048037826e12cef9a848199e31AEFabE": {
+      "name": "SafeProxy"
+    },
+    "0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D": {
+      "name": "SafeProxy"
+    },
+    "0x9DE1d45e2786b03498289959203F25b29B4D1193": {
+      "name": "SafeProxy"
     }
   }
 }

@@ -308,7 +308,7 @@ export const E_MODES = {
     ltvzeroAssets: [],
     ltv: 9300,
     liquidationThreshold: 9500,
-    liquidationBonus: 10226,
+    liquidationBonus: 10213,
   },
 } as const;
 export const EXTERNAL_LIBRARIES = {
