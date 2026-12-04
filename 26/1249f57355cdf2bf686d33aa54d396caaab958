@@ -1,0 +1,43 @@
+package-lock.json
+  s_4d44556f6db725::t_fe78be2e157de2 16,57-60,74,6538-6540,8990-8992,9007-9008,9011,9015-9017,9417-9419,9520-9539
+package.json
+  s_4d44556f6db725::t_a18a264a4de947 100
+safe.csv
+  s_4d44556f6db725::t_dcd83c2587938a 3937-3944
+scripts/configs/governance/tempo.ts
+  s_4d44556f6db725::t_2b85a4133fb047 1-15
+scripts/configs/networks/tempo.ts
+  s_4d44556f6db725::t_b7dfb48c622e75 1-10
+scripts/generateAddresses.ts
+  s_4d44556f6db725::t_5802c4adfb647b 110,112,157,267
+src/GovernanceV3Tempo.sol
+  s_4d44556f6db725::t_87bd5d213f0d67 1-29
+src/MiscTempo.sol
+  s_4d44556f6db725::t_dfc83db7a03904 1-8
+src/ts/AaveAddressBook.ts
+  s_4d44556f6db725::t_87719f9ae9a477 24,99
+src/ts/GovernanceV3Tempo.ts
+  s_4d44556f6db725::t_c4e26be2b1cd45 1-22
+src/ts/MiscTempo.ts
+  s_4d44556f6db725::t_8c13fc972661ab 1-5
+tests/cache/verified.json
+  s_4d44556f6db725::t_927f30d905bf49 21302-21321
+tests/verification.spec.ts
+  s_4d44556f6db725::t_540a98043145ab 62-72,76-78,151-154
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "261249f57355cdf2bf686d33aa54d396caaab958",
+  "prompts": {},
+  "sessions": {
+    "s_4d44556f6db725": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "52bc8458-1bee-40f4-8780-3839e566783a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}
