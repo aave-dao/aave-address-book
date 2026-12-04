@@ -21,4 +21,7 @@ library MiscArc {
 
   // https://explorer.arc.io/address/0x5d9fFA379BAe973516FdaB98ba12E4E074932260
   address internal constant COLLECTOR = 0x5d9fFA379BAe973516FdaB98ba12E4E074932260;
+
+  // https://explorer.arc.io/address/0x66Ac7223048037826e12cef9a848199e31AEFabE
+  address internal constant BUDGET_INCENTIVE_SAFE = 0x66Ac7223048037826e12cef9a848199e31AEFabE;
 }
