@@ -59,9 +59,23 @@ async function verifyProxy(item: ListItem) {
   }
 }
 
+// Tempo has no Etherscan-compatible explorer API: contracts are verified on its Sourcify instance
+async function getTempoSourcifyName(address: Address) {
+  const res = await fetch(
+    `https://contracts.tempo.xyz/v2/contract/${ChainId.tempo}/${address}?fields=compilation`,
+  );
+  if (res.status === 404) return {ContractName: ''};
+  if (!res.ok) throw new Error(`sourcify ${res.status} for ${address}`);
+  const body = (await res.json()) as {compilation?: {name?: string}};
+  return {ContractName: body.compilation?.name ?? ''};
+}
+
 async function checkVerified(item: ListItem) {
   try {
     await sleep(1000);
+    if (item.chainId === ChainId.tempo) {
+      return {status: '1', result: await getTempoSourcifyName(item.value as Address)};
+    }
     const source = await getSourceCode({
       chainId: item.chainId,
       apiKey: process.env.ETHERSCAN_API_KEY,
@@ -133,6 +147,10 @@ const knownErrors = {
   9745: {
     '0x30559E3d35e33AB69399a3fe9F383d32bd3c016E': true, // PT_sUSDE_18JUN2026 verified but not detecting
     '0x23B17d3944742ACe3d0C71586FcB320d1e4a1Ed2': true, // PT_USDe_18JUN2026 verified but not detecting
+  },
+  4217: {
+    '0xC275a4243AfBF3Eeb4A6AB1D335F8A9cBb206F3F': true, // Governance Guardian Safe proxy, not on Tempo's Sourcify
+    '0x0Bd931F734D4fA4F6e7566225Ce02B19996D8Ff4': true, // Chainlink emergency oracle, not on Tempo's Sourcify
   },
   196: {
     '0x64768bE1b925Eb04a2Caa2E1F9ffEC2f959cAC9c': true, // PT_USDG_29OCT2026 A_TOKEN, not yet verified on explorer
