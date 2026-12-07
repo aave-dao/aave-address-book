@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscGnosis {
+  // https://gnosisscan.io/address/0x36616cf17557639614c1cdDb356b1B83fc0B2132
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x36616cf17557639614c1cdDb356b1B83fc0B2132);
+
+  // https://gnosisscan.io/address/0xEc710f59005f48703908bC519D552Df5B8472614
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0xEc710f59005f48703908bC519D552Df5B8472614);
+
+  // https://gnosisscan.io/address/0x1dF462e2712496373A347f8ad10802a5E95f053D
+  address internal constant ACL_ADMIN = 0x1dF462e2712496373A347f8ad10802a5E95f053D;
+
+  // https://gnosisscan.io/address/0x3e652E97ff339B73421f824F5b03d75b62F1Fb51
+  ICollector internal constant COLLECTOR = ICollector(0x3e652E97ff339B73421f824F5b03d75b62F1Fb51);
+
   // https://gnosisscan.io/address/0xEB0682d148e874553008730f0686ea89db7DA412
   address internal constant TRANSPARENT_PROXY_FACTORY = 0xEB0682d148e874553008730f0686ea89db7DA412;
 

@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscFuji {
+  // https://testnet.snowscan.xyz/address/0x07D04EfAAA0Ac69D19d107795aF247C42Eb50F1C
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x07D04EfAAA0Ac69D19d107795aF247C42Eb50F1C);
+
+  // https://testnet.snowscan.xyz/address/0xa411Accec7000c52feE9bFeDaDc53E1CEF72d6d4
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0xa411Accec7000c52feE9bFeDaDc53E1CEF72d6d4);
+
+  // https://testnet.snowscan.xyz/address/0x6ec33534BE07d45cc4E02Fbd127F8ed2aE919a6b
+  address internal constant ACL_ADMIN = 0x6ec33534BE07d45cc4E02Fbd127F8ed2aE919a6b;
+
+  // https://testnet.snowscan.xyz/address/0xEd5b0b955C70Fd97557EF9Af2c9bA902Ad1F2AA9
+  ICollector internal constant COLLECTOR = ICollector(0xEd5b0b955C70Fd97557EF9Af2c9bA902Ad1F2AA9);
+
   // https://testnet.snowscan.xyz/address/0x9c04928Cc678776eC1C1C0E46ecC03a5F47A7723
   address internal constant GHO_TOKEN = 0x9c04928Cc678776eC1C1C0E46ecC03a5F47A7723;
 
