@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscZkSync {
+  // https://explorer.zksync.io/address/0x2A3948BB219D6B2Fa83D64100006391a96bE6cb7
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x2A3948BB219D6B2Fa83D64100006391a96bE6cb7);
+
+  // https://explorer.zksync.io/address/0xc6150b63c2F02528d4A969a248710A4658ed7928
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0xc6150b63c2F02528d4A969a248710A4658ed7928);
+
+  // https://explorer.zksync.io/address/0x04cE39789e11a49595cD0ECEf6f4Bd54ABF4d020
+  address internal constant ACL_ADMIN = 0x04cE39789e11a49595cD0ECEf6f4Bd54ABF4d020;
+
+  // https://explorer.zksync.io/address/0xd69Cbda644c6be817AaFb5Fd9174f50C33803B6b
+  ICollector internal constant COLLECTOR = ICollector(0xd69Cbda644c6be817AaFb5Fd9174f50C33803B6b);
+
   // https://explorer.zksync.io/address/0x0a902bCd36F128683EAF1eE7001a3ad2E808d93B
   address internal constant TRANSPARENT_PROXY_FACTORY = 0x0a902bCd36F128683EAF1eE7001a3ad2E808d93B;
 

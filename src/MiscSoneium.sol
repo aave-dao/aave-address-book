@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscSoneium {
+  // https://soneium.blockscout.com/address/0x82405D1a189bd6cE4667809C35B37fBE136A4c5B
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x82405D1a189bd6cE4667809C35B37fBE136A4c5B);
+
+  // https://soneium.blockscout.com/address/0x7635bFF69E52023aB76267ab1EFf63434cdCe458
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0x7635bFF69E52023aB76267ab1EFf63434cdCe458);
+
+  // https://soneium.blockscout.com/address/0x47aAdaAE1F05C978E6aBb7568d11B7F6e0FC4d6A
+  address internal constant ACL_ADMIN = 0x47aAdaAE1F05C978E6aBb7568d11B7F6e0FC4d6A;
+
+  // https://soneium.blockscout.com/address/0xc7B3cc5F5988613b0D620623C514EDFB32539720
+  ICollector internal constant COLLECTOR = ICollector(0xc7B3cc5F5988613b0D620623C514EDFB32539720);
+
   // https://soneium.blockscout.com/address/0xEB0682d148e874553008730f0686ea89db7DA412
   address internal constant TRANSPARENT_PROXY_FACTORY = 0xEB0682d148e874553008730f0686ea89db7DA412;
 
