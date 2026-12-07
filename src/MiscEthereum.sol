@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
-import {IPoolAddressesProvider, IACLManager, ICollector, IAaveEcosystemReserveController} from './Misc.sol';
+import {IPoolAddressesProvider, IACLManager, ICollector, IAaveEcosystemReserveController, IStreamable} from './Misc.sol';
 library MiscEthereum {
   // https://etherscan.io/address/0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e
   IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =

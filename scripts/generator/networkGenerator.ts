@@ -27,6 +27,7 @@ export function generateNetworkAddresses(
   );
 
   const types = extractTypes(addresses);
+  if (types.includes('IAaveEcosystemReserveController')) types.push('IStreamable');
   if (types.length) solidityLibrary = `import {${types.join(', ')}} from './Misc.sol';\n` + solidityLibrary;
 
   fs.writeFileSync(
