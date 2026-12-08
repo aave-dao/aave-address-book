@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.81.6](https://github.com/aave-dao/aave-address-book/compare/v4.81.5...v4.81.6) (2026-12-08)
+
+
+### Bug Fixes
+
+* Add `PoolExposureSteward`s (Plasma & monad) ([#1716](https://github.com/aave-dao/aave-address-book/issues/1716)) ([61b5646](https://github.com/aave-dao/aave-address-book/commit/61b564676d7e71dc84c8fa09d15d190d9c8287b0))
+
 ## [4.81.5](https://github.com/aave-dao/aave-address-book/compare/v4.81.4...v4.81.5) (2026-12-08)
 
 
