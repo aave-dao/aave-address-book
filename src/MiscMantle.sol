@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscMantle {
+  // https://mantlescan.xyz/address/0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f);
+
+  // https://mantlescan.xyz/address/0x810D46F9a9027E28F9B01F75E2bdde839dA61115
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0x810D46F9a9027E28F9B01F75E2bdde839dA61115);
+
+  // https://mantlescan.xyz/address/0x70884634D0098782592111A2A6B8d223be31CB7b
+  address internal constant ACL_ADMIN = 0x70884634D0098782592111A2A6B8d223be31CB7b;
+
+  // https://mantlescan.xyz/address/0x0cd2670339Cd520BF9428Ad881bE60A698aB9B32
+  ICollector internal constant COLLECTOR = ICollector(0x0cd2670339Cd520BF9428Ad881bE60A698aB9B32);
+
   // https://mantlescan.xyz/address/0xEB0682d148e874553008730f0686ea89db7DA412
   address internal constant TRANSPARENT_PROXY_FACTORY = 0xEB0682d148e874553008730f0686ea89db7DA412;
 

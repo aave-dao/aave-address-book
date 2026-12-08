@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscInkWhitelabel {
+  // https://explorer.inkonchain.com/address/0x4172E6aAEC070ACB31aaCE343A58c93E4C70f44D
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x4172E6aAEC070ACB31aaCE343A58c93E4C70f44D);
+
+  // https://explorer.inkonchain.com/address/0x86E2938daE289763D4e09a7e42c5cCcA62Cf9809
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0x86E2938daE289763D4e09a7e42c5cCcA62Cf9809);
+
+  // https://explorer.inkonchain.com/address/0x1dF462e2712496373A347f8ad10802a5E95f053D
+  address internal constant ACL_ADMIN = 0x1dF462e2712496373A347f8ad10802a5E95f053D;
+
+  // https://explorer.inkonchain.com/address/0x9138E2cAdFEB23AFFdc0419F2912CaB8F135dba9
+  ICollector internal constant COLLECTOR = ICollector(0x9138E2cAdFEB23AFFdc0419F2912CaB8F135dba9);
+
   // https://explorer.inkonchain.com/address/0x5C2e738F6E27bCE0F7558051Bf90605dD6176900
   address internal constant TRANSPARENT_PROXY_FACTORY = 0x5C2e738F6E27bCE0F7558051Bf90605dD6176900;
 

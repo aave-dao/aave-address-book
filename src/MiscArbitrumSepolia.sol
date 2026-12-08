@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscArbitrumSepolia {
+  // https://sepolia.arbiscan.io/address/0xB25a5D144626a0D488e52AE717A051a2E9997076
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0xB25a5D144626a0D488e52AE717A051a2E9997076);
+
+  // https://sepolia.arbiscan.io/address/0xB66f0fF09f256A73d2E2b5faF596b363A21a7D68
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0xB66f0fF09f256A73d2E2b5faF596b363A21a7D68);
+
+  // https://sepolia.arbiscan.io/address/0xC08C599C22bfD4a729E33e1Ed9b49456Abad0005
+  address internal constant ACL_ADMIN = 0xC08C599C22bfD4a729E33e1Ed9b49456Abad0005;
+
+  // https://sepolia.arbiscan.io/address/0xa0208CE8356ad6C5EC6dFb8996c9A6B828212022
+  ICollector internal constant COLLECTOR = ICollector(0xa0208CE8356ad6C5EC6dFb8996c9A6B828212022);
+
   // https://sepolia.arbiscan.io/address/0x5f4d15d761528c57a5C30c43c1DAb26Fc5452731
   address internal constant TRANSPARENT_PROXY_FACTORY = 0x5f4d15d761528c57a5C30c43c1DAb26Fc5452731;
 

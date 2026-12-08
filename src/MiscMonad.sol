@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscMonad {
+  // https://monadscan.com/address/0x34793Fb9935F7bB5E5aE920fb963F39063E7A615
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x34793Fb9935F7bB5E5aE920fb963F39063E7A615);
+
+  // https://monadscan.com/address/0xa9fEe192a76B8f5e5f3d310AB6C526cB11F3d95B
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0xa9fEe192a76B8f5e5f3d310AB6C526cB11F3d95B);
+
+  // https://monadscan.com/address/0xa9d0EAFF48cE1DF468f9eAeb7e628c413343F6A2
+  address internal constant ACL_ADMIN = 0xa9d0EAFF48cE1DF468f9eAeb7e628c413343F6A2;
+
+  // https://monadscan.com/address/0x22A14267f9F8bA21D11898F0772e652B09e6A8A1
+  ICollector internal constant COLLECTOR = ICollector(0x22A14267f9F8bA21D11898F0772e652B09e6A8A1);
+
   // https://monadscan.com/address/0x2f09b9D890535c2b5c81b1b95F7f92eeed5B9d5D
   address internal constant TRANSPARENT_PROXY_FACTORY = 0x2f09b9D890535c2b5c81b1b95F7f92eeed5B9d5D;
 

@@ -141,6 +141,12 @@ export async function generateProtocolV3Library(poolConfig: PoolConfig) {
     name,
     reservesData,
     chainId: poolConfig.chainId,
+    networkAddresses: {
+      POOL_ADDRESSES_PROVIDER: poolAddresses.POOL_ADDRESSES_PROVIDER,
+      ACL_MANAGER: poolAddresses.ACL_MANAGER,
+      ACL_ADMIN: poolAddresses.ACL_ADMIN,
+      COLLECTOR: additionalTokenInfo.COLLECTOR,
+    },
     js: [`export * as ${name} from './${name}';`],
   };
 }

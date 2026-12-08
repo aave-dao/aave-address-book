@@ -2,7 +2,22 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscMegaEth {
+  // https://mega.etherscan.io/address/0x46Dcd5F4600319b02649Fd76B55aA6c1035CA478
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x46Dcd5F4600319b02649Fd76B55aA6c1035CA478);
+
+  // https://mega.etherscan.io/address/0x390D369C3878F2C5205CFb6Ec7154FfA65491c3D
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0x390D369C3878F2C5205CFb6Ec7154FfA65491c3D);
+
+  // https://mega.etherscan.io/address/0xE2E8Badc5d50f8a6188577B89f50701cDE2D4e19
+  address internal constant ACL_ADMIN = 0xE2E8Badc5d50f8a6188577B89f50701cDE2D4e19;
+
+  // https://mega.etherscan.io/address/0x7E195b3fc91fDd51A9CD5070cC044602212Ac983
+  ICollector internal constant COLLECTOR = ICollector(0x7E195b3fc91fDd51A9CD5070cC044602212Ac983);
+
   // https://mega.etherscan.io/address/0xEB0682d148e874553008730f0686ea89db7DA412
   address internal constant TRANSPARENT_PROXY_FACTORY = 0xEB0682d148e874553008730f0686ea89db7DA412;
 

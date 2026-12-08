@@ -2,15 +2,21 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager, ICollector} from './Misc.sol';
 library MiscArc {
   // https://explorer.arc.io/address/0xEB0682d148e874553008730f0686ea89db7DA412
   address internal constant TRANSPARENT_PROXY_FACTORY = 0xEB0682d148e874553008730f0686ea89db7DA412;
 
   // https://explorer.arc.io/address/0xf74284E5aeDC3AD57CD2Fa2461bf2E1762422a12
-  address internal constant POOL_ADDRESSES_PROVIDER = 0xf74284E5aeDC3AD57CD2Fa2461bf2E1762422a12;
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0xf74284E5aeDC3AD57CD2Fa2461bf2E1762422a12);
 
   // https://explorer.arc.io/address/0x4d4B307857eFff79E786923F2A277ea298E88aEA
-  address internal constant ACL_MANAGER = 0x4d4B307857eFff79E786923F2A277ea298E88aEA;
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0x4d4B307857eFff79E786923F2A277ea298E88aEA);
+
+  // https://explorer.arc.io/address/0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9
+  address internal constant ACL_ADMIN = 0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9;
 
   // https://explorer.arc.io/address/0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9
   address internal constant V4_SECURITY_COUNCIL = 0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9;
@@ -20,7 +26,7 @@ library MiscArc {
     0x8e79b0541122d3822eC93082cEB1ab03EDBc1Fd5;
 
   // https://explorer.arc.io/address/0x5d9fFA379BAe973516FdaB98ba12E4E074932260
-  address internal constant COLLECTOR = 0x5d9fFA379BAe973516FdaB98ba12E4E074932260;
+  ICollector internal constant COLLECTOR = ICollector(0x5d9fFA379BAe973516FdaB98ba12E4E074932260);
 
   // https://explorer.arc.io/address/0x66Ac7223048037826e12cef9a848199e31AEFabE
   address internal constant BUDGET_INCENTIVE_SAFE = 0x66Ac7223048037826e12cef9a848199e31AEFabE;
