@@ -21305,5 +21305,25 @@
     "0xe90AA642db69c78959aFF4FC7d0E47866233BF43": {
       "name": "FixedPriceAdapter"
     }
+  },
+  "4217": {
+    "0x913020De1C53903d53f29eeD57468448C8CD9442": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x63B16946b47B0B76d0819CaF05CDA3824ad4D98f": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xF4415793b70BB9CF3fB39DEba995f2F8d1e95A1D": {
+      "name": "PayloadsControllerDataHelper"
+    },
+    "0xa0A8c560982F1CefA05EDe49e85CB69CDbe785B2": {
+      "name": "GranularGuardianAccessControl"
+    },
+    "0x502fDdcC5586cf94BD0D313798f2006984D53DAF": {
+      "name": "Executor"
+    },
+    "0xEB0682d148e874553008730f0686ea89db7DA412": {
+      "name": "TransparentProxyFactory"
+    }
   }
 }
