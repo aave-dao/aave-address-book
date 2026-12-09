@@ -9,6 +9,9 @@ library GhoBase {
   // https://basescan.org/address/0x98217A06721Ebf727f2C8d9aD7718ec28b7aAe34
   address internal constant GHO_CCIP_TOKEN_POOL = 0x98217A06721Ebf727f2C8d9aD7718ec28b7aAe34;
 
+  // https://basescan.org/address/0x8B220a1bDd6A0f0f275DB7a10f4a37afE81bF8C2
+  address internal constant GHO_CCIP_BRIDGE = 0x8B220a1bDd6A0f0f275DB7a10f4a37afE81bF8C2;
+
   // https://basescan.org/address/0xC5BcC58BE6172769ca1a78B8A45752E3C5059c39
   address internal constant GHO_AAVE_CORE_STEWARD = 0xC5BcC58BE6172769ca1a78B8A45752E3C5059c39;
 
