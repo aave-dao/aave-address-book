@@ -5171,6 +5171,12 @@
     },
     "0x207b377b904D5e227337F7E708e27Dfa34F6381A": {
       "name": "GhoDirectFacilitator"
+    },
+    "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
+      "name": "SafeProxy"
+    },
+    "0x205e795336610f5131Be52F09218AF19f0f3eC60": {
+      "name": "GnosisSafeProxy"
     }
   },
   "10": {
@@ -10747,6 +10753,9 @@
     "0xC27a4d7AC0623B129919786d88714eF16132BEaE": {
       "name": "FlashLoanLogic"
     },
+    "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
+      "name": "SafeProxy"
+    },
     "0x72EAfbD4331dD482f5c8135fF0452d97da6F77B0": {
       "name": "PoolExposureSteward"
     }
@@ -13175,6 +13184,9 @@
     },
     "0xC27a4d7AC0623B129919786d88714eF16132BEaE": {
       "name": "FlashLoanLogic"
+    },
+    "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
+      "name": "SafeProxy"
     }
   },
   "5000": {
@@ -15081,6 +15093,9 @@
     },
     "0xC27a4d7AC0623B129919786d88714eF16132BEaE": {
       "name": "FlashLoanLogic"
+    },
+    "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
+      "name": "SafeProxy"
     }
   },
   "9745": {
@@ -15620,6 +15635,9 @@
     },
     "0xC27a4d7AC0623B129919786d88714eF16132BEaE": {
       "name": "FlashLoanLogic"
+    },
+    "0xdeadD8aB03075b7FBA81864202a2f59EE25B312b": {
+      "name": "SafeProxy"
     },
     "0xB5c5D35553826d681F3f3CC5Bae6cfA0446dE706": {
       "name": "PoolExposureSteward"
@@ -17481,6 +17499,9 @@
       "name": "CapsBorrowForwarder"
     },
     "0x1a0267E9E5929a5914Ae9DbBf23Bc07B14365471": {
+      "name": "SafeProxy"
+    },
+    "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
       "name": "SafeProxy"
     }
   },
@@ -19480,6 +19501,9 @@
     },
     "0xF6b70344b92cAb2D23c96eA834bbb45ADbdd6c40": {
       "name": "TransparentUpgradeableProxy"
+    },
+    "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
+      "name": "SafeProxy"
     }
   },
   "57073": {
@@ -19958,6 +19982,9 @@
       "name": "EACAggregatorProxy"
     },
     "0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9": {
+      "name": "SafeProxy"
+    },
+    "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
       "name": "SafeProxy"
     }
   },
@@ -21304,6 +21331,20 @@
     },
     "0xe90AA642db69c78959aFF4FC7d0E47866233BF43": {
       "name": "FixedPriceAdapter"
+    }
+  },
+  "999": {
+    "0x22740deBa78d5a0c24C58C740e3715ec29de1bFa": {
+      "name": "GnosisSafeProxy"
+    },
+    "0x66Ac7223048037826e12cef9a848199e31AEFabE": {
+      "name": "SafeProxy"
+    },
+    "0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D": {
+      "name": "SafeProxy"
+    },
+    "0x9DE1d45e2786b03498289959203F25b29B4D1193": {
+      "name": "SafeProxy"
     }
   }
 }
