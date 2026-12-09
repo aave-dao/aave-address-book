@@ -5573,6 +5573,9 @@
     },
     "0x0a585B784513AB053563deE3CF830c633e4ff6c7": {
       "name": "EACAggregatorProxy"
+    },
+    "0x1dc77289a6f6A03419d6773047A479b1A42dfE41": {
+      "name": "RiskOracle"
     }
   },
   "10": {
