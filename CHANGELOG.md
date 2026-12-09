@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.81.9](https://github.com/aave-dao/aave-address-book/compare/v4.81.8...v4.81.9) (2026-12-09)
+
+
+### Bug Fixes
+
+* add Aave Labs funding receiver and Base GHO CCIP bridge ([#1741](https://github.com/aave-dao/aave-address-book/issues/1741)) ([9e0b8ea](https://github.com/aave-dao/aave-address-book/commit/9e0b8eac4b6e1f8b607eecc8fdd408933631e359))
+
 ## [4.81.8](https://github.com/aave-dao/aave-address-book/compare/v4.81.7...v4.81.8) (2026-12-09)
 
 
