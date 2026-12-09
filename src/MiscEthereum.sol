@@ -221,4 +221,7 @@ library MiscEthereum {
   // https://etherscan.io/address/0x205e795336610f5131Be52F09218AF19f0f3eC60
   address internal constant LEGACY_ALC_SAFE_DAO_WALLET_INCENTIVES =
     0x205e795336610f5131Be52F09218AF19f0f3eC60;
+
+  // https://etherscan.io/address/0x4aD8bF8e4FBaf415d51Eb394a2e097fF150353c2
+  address internal constant AAVE_LABS_FUNDING_RECEIVER = 0x4aD8bF8e4FBaf415d51Eb394a2e097fF150353c2;
 }

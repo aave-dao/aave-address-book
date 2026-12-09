@@ -15527,6 +15527,9 @@
     },
     "0x281F1D237Fa1382d96f7A4fd190500D182042e3b": {
       "name": "EACAggregatorProxy"
+    },
+    "0x8B220a1bDd6A0f0f275DB7a10f4a37afE81bF8C2": {
+      "name": "AaveGhoCcipBridge"
     }
   },
   "9745": {

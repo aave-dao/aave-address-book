@@ -82,4 +82,7 @@ library MiscAvalanche {
   // https://snowscan.xyz/address/0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871
   address internal constant ETHENA_SAFE_DAO_WALLET_INCENTIVES =
     0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871;
+
+  // https://snowscan.xyz/address/0x4aD8bF8e4FBaf415d51Eb394a2e097fF150353c2
+  address internal constant AAVE_LABS_FUNDING_RECEIVER = 0x4aD8bF8e4FBaf415d51Eb394a2e097fF150353c2;
 }
