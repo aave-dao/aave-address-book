@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.81.7](https://github.com/aave-dao/aave-address-book/compare/v4.81.6...v4.81.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* add missing DAO wallets (Ethena, legacy ALC, HyperEVM and missing chains) ([#1732](https://github.com/aave-dao/aave-address-book/issues/1732)) ([60c8780](https://github.com/aave-dao/aave-address-book/commit/60c8780342ceffc7807da146318e0b725e3ab3b6))
+
 ## [4.81.6](https://github.com/aave-dao/aave-address-book/compare/v4.81.5...v4.81.6) (2026-12-08)
 
 
