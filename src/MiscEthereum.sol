@@ -214,6 +214,14 @@ library MiscEthereum {
   address internal constant V4_SECURITY_COUNCIL_EXECUTOR =
     0x14339e2178A954d5FB839D5Ff31644fE0F25F517;
 
+  // https://etherscan.io/address/0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871
+  address internal constant ETHENA_SAFE_DAO_WALLET_INCENTIVES =
+    0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871;
+
+  // https://etherscan.io/address/0x205e795336610f5131Be52F09218AF19f0f3eC60
+  address internal constant LEGACY_ALC_SAFE_DAO_WALLET_INCENTIVES =
+    0x205e795336610f5131Be52F09218AF19f0f3eC60;
+
   // https://etherscan.io/address/0x4aD8bF8e4FBaf415d51Eb394a2e097fF150353c2
   address internal constant AAVE_LABS_FUNDING_RECEIVER = 0x4aD8bF8e4FBaf415d51Eb394a2e097fF150353c2;
 }
