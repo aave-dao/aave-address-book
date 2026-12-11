@@ -71,6 +71,9 @@ library AaveAppPreProdArbitrum {
   // https://arbiscan.io/address/0x5D98ec1d0EF1047e7cE6D50f743669673510D725
   address internal constant CHAIN_BALANCE_ORACLE_IMPL = 0x5D98ec1d0EF1047e7cE6D50f743669673510D725;
 
+  // https://arbiscan.io/address/0xa60d3ba35E27C09789cdCBDD69646160587Fa086
+  address internal constant PAYMASTER = 0xa60d3ba35E27C09789cdCBDD69646160587Fa086;
+
   // https://arbiscan.io/address/0xAfF90C1636862479a16421F8d5e40C8d4149d244
   IDepositPolicy internal constant DEPOSIT_POLICY =
     IDepositPolicy(0xAfF90C1636862479a16421F8d5e40C8d4149d244);
