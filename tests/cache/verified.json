@@ -5573,6 +5573,27 @@
     },
     "0x0a585B784513AB053563deE3CF830c633e4ff6c7": {
       "name": "EACAggregatorProxy"
+    },
+    "0x1dc77289a6f6A03419d6773047A479b1A42dfE41": {
+      "name": "RiskOracle"
+    },
+    "0xf2482741fD460ED5177eF252B0BD33641D721019": {
+      "name": "CapsParameterRegistry"
+    },
+    "0x0668c12F4B50FFb124CCB0aDD2f3C0E5097fEEcE": {
+      "name": "CapsRangeValidationModuleV3"
+    },
+    "0x4523904BC22C54468C9D5622705Bf507a8cd3420": {
+      "name": "CapsReducerOracle"
+    },
+    "0xC85f0960d56C4634F3BE6dd3630533995210ce32": {
+      "name": "AaveBorrowCapAgent"
+    },
+    "0x6e73d99Ff60384771e04091Eb9d16C165FD5cf17": {
+      "name": "AaveBorrowCapAgent"
+    },
+    "0x8E2E0b82046B6eB4E7970E3a7fE646a86E1aD616": {
+      "name": "CapsBorrowForwarder"
     }
   },
   "10": {

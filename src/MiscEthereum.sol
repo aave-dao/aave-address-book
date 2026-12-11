@@ -144,6 +144,31 @@ library MiscEthereum {
   // https://etherscan.io/address/0xbe2840440d4f77CD98CEC2de09913e6851907744
   address internal constant LLAMARISK_PT_EMODE_AGENT = 0xbe2840440d4f77CD98CEC2de09913e6851907744;
 
+  // https://etherscan.io/address/0x1dc77289a6f6A03419d6773047A479b1A42dfE41
+  address internal constant LLAMARISK_CAPS_RISK_ORACLE = 0x1dc77289a6f6A03419d6773047A479b1A42dfE41;
+
+  // https://etherscan.io/address/0xf2482741fD460ED5177eF252B0BD33641D721019
+  address internal constant LLAMARISK_CAPS_PARAMETER_REGISTRY =
+    0xf2482741fD460ED5177eF252B0BD33641D721019;
+
+  // https://etherscan.io/address/0x0668c12F4B50FFb124CCB0aDD2f3C0E5097fEEcE
+  address internal constant LLAMARISK_CAPS_RANGE_VALIDATION_MODULE =
+    0x0668c12F4B50FFb124CCB0aDD2f3C0E5097fEEcE;
+
+  // https://etherscan.io/address/0x4523904BC22C54468C9D5622705Bf507a8cd3420
+  address internal constant LLAMARISK_CAPS_REDUCER_ORACLE =
+    0x4523904BC22C54468C9D5622705Bf507a8cd3420;
+
+  // https://etherscan.io/address/0xC85f0960d56C4634F3BE6dd3630533995210ce32
+  address internal constant LLAMARISK_CAPS_RAISE_AGENT = 0xC85f0960d56C4634F3BE6dd3630533995210ce32;
+
+  // https://etherscan.io/address/0x6e73d99Ff60384771e04091Eb9d16C165FD5cf17
+  address internal constant LLAMARISK_CAPS_CUT_AGENT = 0x6e73d99Ff60384771e04091Eb9d16C165FD5cf17;
+
+  // https://etherscan.io/address/0x8E2E0b82046B6eB4E7970E3a7fE646a86E1aD616
+  address internal constant LLAMARISK_CAPS_BORROW_FORWARDER =
+    0x8E2E0b82046B6eB4E7970E3a7fE646a86E1aD616;
+
   // https://etherscan.io/address/0x66Ac7223048037826e12cef9a848199e31AEFabE
   address internal constant BUDGET_INCENTIVE_SAFE = 0x66Ac7223048037826e12cef9a848199e31AEFabE;
 
