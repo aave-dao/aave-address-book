@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.0.1](https://github.com/aave-dao/aave-address-book/compare/v5.0.0...v5.0.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1749](https://github.com/aave-dao/aave-address-book/issues/1749)) ([0f32971](https://github.com/aave-dao/aave-address-book/commit/0f32971d6be421bdaad1381d6fd064d421c29b3a))
+
 ## [5.0.0](https://github.com/aave-dao/aave-address-book/compare/v4.81.9...v5.0.0) (2026-12-09)
 
 
