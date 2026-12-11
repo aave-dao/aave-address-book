@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.0.1](https://github.com/aave-dao/aave-address-book/compare/v5.0.0...v5.0.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1749](https://github.com/aave-dao/aave-address-book/issues/1749)) ([0f32971](https://github.com/aave-dao/aave-address-book/commit/0f32971d6be421bdaad1381d6fd064d421c29b3a))
+
+## [5.0.0](https://github.com/aave-dao/aave-address-book/compare/v4.81.9...v5.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* Chainlink feed constants were removed or repointed.
+    - Base: ETH__USD, BTC__USD, SOL__USD, XRP__USD, ADA__USD, DOGE__USD and LTC__USD are removed; use the SVR_*__USD constant with the same address (e.g. ETH__USD -> SVR_ETH__USD).
+    - Base SVR_ETH__USD and SVR_BTC__USD (and their _BASE) now point to Shared SVR feeds with 8 decimals instead of 18.
+    - Base Compound SVR pairs (SVR_USDC/USDT/EURC__USD) and 12 other Base feeds, all BNB AAVE_SVR_* constants and Arbitrum SVR_DAI__USD (and _BASE) are removed, along with other feeds on most networks.
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1747](https://github.com/aave-dao/aave-address-book/issues/1747)) ([9def141](https://github.com/aave-dao/aave-address-book/commit/9def14148c6fbe282855ddf01002b416b444474c))
+* update toolbox ([#1703](https://github.com/aave-dao/aave-address-book/issues/1703)) ([676a3a8](https://github.com/aave-dao/aave-address-book/commit/676a3a8039be637d66645c48c8c4062c3ac1104a))
+
 ## [4.81.9](https://github.com/aave-dao/aave-address-book/compare/v4.81.8...v4.81.9) (2026-12-09)
 
 
