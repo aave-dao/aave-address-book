@@ -165,6 +165,10 @@ library MiscEthereum {
   // https://etherscan.io/address/0x6e73d99Ff60384771e04091Eb9d16C165FD5cf17
   address internal constant LLAMARISK_CAPS_CUT_AGENT = 0x6e73d99Ff60384771e04091Eb9d16C165FD5cf17;
 
+  // https://etherscan.io/address/0x8E2E0b82046B6eB4E7970E3a7fE646a86E1aD616
+  address internal constant LLAMARISK_CAPS_BORROW_FORWARDER =
+    0x8E2E0b82046B6eB4E7970E3a7fE646a86E1aD616;
+
   // https://etherscan.io/address/0x66Ac7223048037826e12cef9a848199e31AEFabE
   address internal constant BUDGET_INCENTIVE_SAFE = 0x66Ac7223048037826e12cef9a848199e31AEFabE;
 
