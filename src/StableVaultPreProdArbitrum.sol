@@ -168,34 +168,3 @@ library StableVaultPreProdArbitrumAssets {
   // https://arbiscan.io/address/0x4e554E42E7dE537FA166e105688E964623E8A26c
   address internal constant USDT_PRICE_ORACLE_ADAPTER = 0x4e554E42E7dE537FA166e105688E964623E8A26c;
 }
-library StableVaultPreProdArbitrumGetters {
-  function getStrategiesForAsset(
-    address asset
-  ) internal pure returns (address[] memory strategies) {
-    if (asset == StableVaultPreProdArbitrumAssets.GHO_UNDERLYING) {
-      strategies = new address[](2);
-      // https://arbiscan.io/address/0xCcBBA93342f1b30fE82bdc991d1279dAdf4a4B90
-      strategies[0] = 0xCcBBA93342f1b30fE82bdc991d1279dAdf4a4B90;
-      // https://arbiscan.io/address/0xD089B4cb88Dacf4e27be869A00e9f7e2E3C18193
-      strategies[1] = 0xD089B4cb88Dacf4e27be869A00e9f7e2E3C18193;
-      return strategies;
-    }
-    if (asset == StableVaultPreProdArbitrumAssets.USDCn_UNDERLYING) {
-      strategies = new address[](2);
-      // https://arbiscan.io/address/0x035bDeeA7963B7Af85B2bBC635BB91CA1d3E1116
-      strategies[0] = 0x035bDeeA7963B7Af85B2bBC635BB91CA1d3E1116;
-      // https://arbiscan.io/address/0x7F6501d3B98eE91f9b9535E4b0ac710Fb0f9e0bc
-      strategies[1] = 0x7F6501d3B98eE91f9b9535E4b0ac710Fb0f9e0bc;
-      return strategies;
-    }
-    if (asset == StableVaultPreProdArbitrumAssets.USDT_UNDERLYING) {
-      strategies = new address[](2);
-      // https://arbiscan.io/address/0x51828daBf24a268b4dbFc0CE486c146bBFD3F51F
-      strategies[0] = 0x51828daBf24a268b4dbFc0CE486c146bBFD3F51F;
-      // https://arbiscan.io/address/0xa6D12574eFB239FC1D2099732bd8b5dC6306897F
-      strategies[1] = 0xa6D12574eFB239FC1D2099732bd8b5dC6306897F;
-      return strategies;
-    }
-    revert('StableVaultPreProdArbitrumGetters: unknown asset');
-  }
-}

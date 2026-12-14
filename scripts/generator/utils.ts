@@ -4,7 +4,7 @@ import {AddressInfo, Addresses} from 'scripts/configs/types';
 import {getStorageAt} from 'viem/actions';
 import {ChainList} from '@aave-dao/toolbox';
 
-export function getExplorerLink(chainId: number, address: Hex) {
+function getExplorerLink(chainId: number, address: Hex) {
   const chain = ChainList[chainId];
   let url = chain.blockExplorers?.default.url;
   if (url && url.endsWith('/')) {

@@ -124,34 +124,3 @@ library StableVaultPreProdEthereumAssets {
   // https://etherscan.io/address/0x114B7A0054761eAA7Ce0C90786eCe25C4834e295
   address internal constant USDT_PRICE_ORACLE_ADAPTER = 0x114B7A0054761eAA7Ce0C90786eCe25C4834e295;
 }
-library StableVaultPreProdEthereumGetters {
-  function getStrategiesForAsset(
-    address asset
-  ) internal pure returns (address[] memory strategies) {
-    if (asset == StableVaultPreProdEthereumAssets.GHO_UNDERLYING) {
-      strategies = new address[](1);
-      // https://etherscan.io/address/0xE1753F2e00940cC31213dd92013cF019DFE4ca1d
-      strategies[0] = 0xE1753F2e00940cC31213dd92013cF019DFE4ca1d;
-      return strategies;
-    }
-    if (asset == StableVaultPreProdEthereumAssets.USDC_UNDERLYING) {
-      strategies = new address[](2);
-      // https://etherscan.io/address/0x34E0ed1044c382572381afCBFBF55C5588862272
-      strategies[0] = 0x34E0ed1044c382572381afCBFBF55C5588862272;
-      // https://etherscan.io/address/0xD4fa2D31b7968E448877f69A96DE69f5de8cD23E
-      strategies[1] = 0xD4fa2D31b7968E448877f69A96DE69f5de8cD23E;
-      return strategies;
-    }
-    if (asset == StableVaultPreProdEthereumAssets.USDT_UNDERLYING) {
-      strategies = new address[](3);
-      // https://etherscan.io/address/0x24BAe66440AAAd6c46a39C5668D43A7b06f392b6
-      strategies[0] = 0x24BAe66440AAAd6c46a39C5668D43A7b06f392b6;
-      // https://etherscan.io/address/0x46c588DD8453aC259c1f6a54b4C9A93C2aC3762D
-      strategies[1] = 0x46c588DD8453aC259c1f6a54b4C9A93C2aC3762D;
-      // https://etherscan.io/address/0x7Bc3485026Ac48b6cf9BaF0A377477Fff5703Af8
-      strategies[2] = 0x7Bc3485026Ac48b6cf9BaF0A377477Fff5703Af8;
-      return strategies;
-    }
-    revert('StableVaultPreProdEthereumGetters: unknown asset');
-  }
-}

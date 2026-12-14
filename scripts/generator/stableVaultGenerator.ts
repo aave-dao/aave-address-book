@@ -14,7 +14,6 @@ import {
   bytes32toAddress,
   generateJsConstants,
   generateSolidityConstants,
-  getExplorerLink,
   getImplementationStorageSlot,
   prefixWithGeneratedWarning,
   prefixWithPragma,
@@ -177,33 +176,6 @@ async function withImplementations(client: Client, addresses: Record<string, Hex
   return out;
 }
 
-/** `getStrategiesForAsset(underlying)`, mirroring the Allocator getter; reverts for an asset that isn't listed. */
-function buildStrategiesGetter(
-  name: string,
-  chainId: number,
-  assets: Record<string, StableVaultAsset>,
-): string {
-  const branches = Object.entries(assets).map(
-    ([symbol, asset]) =>
-      `    if (asset == ${name}Assets.${symbol}_UNDERLYING) {\n` +
-      `      strategies = new address[](${asset.STRATEGIES.length});\n` +
-      asset.STRATEGIES.map(
-        (strategy, i) =>
-          `      // ${getExplorerLink(chainId, strategy)}\n      strategies[${i}] = ${strategy};\n`,
-      ).join('') +
-      `      return strategies;\n` +
-      `    }\n`,
-  );
-  return (
-    `library ${name}Getters {\n` +
-    `  function getStrategiesForAsset(address asset) internal pure returns (address[] memory strategies) {\n` +
-    branches.join('') +
-    `    revert('${name}Getters: unknown asset');\n` +
-    `  }\n` +
-    `}\n`
-  );
-}
-
 export function generateStableVaultAccountingChain(config: StableVaultAccountingConfig) {
   return generateStableVault(
     StableVaultChainKind.Accounting,
@@ -288,9 +260,7 @@ async function generateStableVault(
               addresses: assetConstants as Addresses,
             }),
             `${name}Assets`,
-          ) +
-          '\n' +
-          buildStrategiesGetter(name, config.chainId, assets),
+          ),
       ),
     ),
   );
