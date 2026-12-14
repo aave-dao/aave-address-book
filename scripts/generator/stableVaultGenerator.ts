@@ -23,6 +23,7 @@ import {
 // Constants typed with interfaces from src/common
 const INTERFACES: Record<string, {type: string; file: string}> = {
   ACCESS_MANAGER: {type: 'IAccessManager', file: 'IAccessManager.sol'},
+  ALLOCATOR: {type: 'IAllocator', file: 'IAllocator.sol'},
   DEPOSIT_POLICY: {type: 'IDepositPolicy', file: 'IStableVaultPolicies.sol'},
   FUNDS_BRIDGING_POLICY: {type: 'IFundsBridgingPolicy', file: 'IStableVaultPolicies.sol'},
   WITHDRAWAL_EXECUTION_POLICY: {

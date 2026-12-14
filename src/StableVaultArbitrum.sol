@@ -4,6 +4,7 @@ pragma solidity >=0.6.0;
 
 import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
+import {IAllocator} from './common/IAllocator.sol';
 import {IDepositPolicy, IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
 
 library StableVaultArbitrum {
@@ -32,7 +33,7 @@ library StableVaultArbitrum {
   address internal constant PRICE_ORACLE_IMPL = 0x062788c292326Be1F07Dba75f226720455F82208;
 
   // https://arbiscan.io/address/0x12cECfc7cA3bE747553590b12b0315EA3b4E8b92
-  address internal constant ALLOCATOR = 0x12cECfc7cA3bE747553590b12b0315EA3b4E8b92;
+  IAllocator internal constant ALLOCATOR = IAllocator(0x12cECfc7cA3bE747553590b12b0315EA3b4E8b92);
 
   // https://arbiscan.io/address/0xa6401e8A3eb95a58092E5A7CDf3a9d58Ee471104
   address internal constant ALLOCATOR_IMPL = 0xa6401e8A3eb95a58092E5A7CDf3a9d58Ee471104;

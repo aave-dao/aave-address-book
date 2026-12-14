@@ -4,6 +4,7 @@ pragma solidity >=0.6.0;
 
 import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
+import {IAllocator} from './common/IAllocator.sol';
 import {IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
 
 library StableVaultPreProdEthereum {
@@ -32,7 +33,7 @@ library StableVaultPreProdEthereum {
   address internal constant PRICE_ORACLE_IMPL = 0xbb204A72d1527325376d9F2b59E345910D505629;
 
   // https://etherscan.io/address/0x5Df7EdfeBae44DA66B2302a9a7934B1E178988f1
-  address internal constant ALLOCATOR = 0x5Df7EdfeBae44DA66B2302a9a7934B1E178988f1;
+  IAllocator internal constant ALLOCATOR = IAllocator(0x5Df7EdfeBae44DA66B2302a9a7934B1E178988f1);
 
   // https://etherscan.io/address/0x5D98ec1d0EF1047e7cE6D50f743669673510D725
   address internal constant ALLOCATOR_IMPL = 0x5D98ec1d0EF1047e7cE6D50f743669673510D725;
