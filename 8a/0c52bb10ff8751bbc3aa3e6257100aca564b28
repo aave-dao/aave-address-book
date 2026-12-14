@@ -1,0 +1,35 @@
+scripts/generator/aaveAppGenerator.ts
+  s_0b24878cb597e9::t_1a1b70619e1aa2 74,123-124,145,163-182,243-245
+src/AaveAppArbitrum.sol
+  s_0b24878cb597e9::t_7f8a14cafd29d7 171-192
+src/AaveAppEthereum.sol
+  s_0b24878cb597e9::t_445b9789cf9314 127-148
+src/AaveAppPreProdArbitrum.sol
+  s_0b24878cb597e9::t_15989a794a0350 171-195
+src/AaveAppPreProdEthereum.sol
+  s_0b24878cb597e9::t_88948b0e8f0187 127-151
+src/ts/AaveAppArbitrum.ts
+  s_0b24878cb597e9::t_1ac9f44b2db312 137,143,149
+src/ts/AaveAppEthereum.ts
+  s_0b24878cb597e9::t_3a083debb55c9b 95,101,107
+src/ts/AaveAppPreProdArbitrum.ts
+  s_0b24878cb597e9::t_42cce568dc13d7 137-140,146-149,155-158
+src/ts/AaveAppPreProdEthereum.ts
+  s_0b24878cb597e9::t_d9de60143f1a49 95,101-104,110-114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8a0c52bb10ff8751bbc3aa3e6257100aca564b28",
+  "prompts": {},
+  "sessions": {
+    "s_0b24878cb597e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "959e9161-c745-4b45-88d8-f4c0140cc96a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}
