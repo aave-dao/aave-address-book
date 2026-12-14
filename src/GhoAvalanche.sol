@@ -33,6 +33,9 @@ library GhoAvalanche {
   // https://snowscan.xyz/address/0xF6b70344b92cAb2D23c96eA834bbb45ADbdd6c40
   address internal constant PERMISSIONED_GSM_USAT = 0xF6b70344b92cAb2D23c96eA834bbb45ADbdd6c40;
 
+  // https://snowscan.xyz/address/0x9A3B693130B4Fc42D09BB7F76aEAdF075A251509
+  address internal constant FEE_STRATEGY_FACTORY = 0x9A3B693130B4Fc42D09BB7F76aEAdF075A251509;
+
   // https://snowscan.xyz/address/0x8513e6F37dBc52De87b166980Fa3F50639694B60
   address internal constant RISK_COUNCIL = 0x8513e6F37dBc52De87b166980Fa3F50639694B60;
 }

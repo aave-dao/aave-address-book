@@ -5573,6 +5573,9 @@
     },
     "0x0a585B784513AB053563deE3CF830c633e4ff6c7": {
       "name": "EACAggregatorProxy"
+    },
+    "0xfb551Bfddc931FfCDDc63ac57f38AF971fB58218": {
+      "name": "TransparentUpgradeableProxy"
     }
   },
   "10": {
@@ -11253,6 +11256,9 @@
     },
     "0x72EAfbD4331dD482f5c8135fF0452d97da6F77B0": {
       "name": "PoolExposureSteward"
+    },
+    "0x1ECD8281BB799Ef055A379c27846B683cbeB6752": {
+      "name": "TransparentUpgradeableProxy"
     }
   },
   "146": {
@@ -16273,6 +16279,9 @@
     },
     "0xB5c5D35553826d681F3f3CC5Bae6cfA0446dE706": {
       "name": "PoolExposureSteward"
+    },
+    "0x1ff1dC3cB9eeDbC6Eb2d99C03b30A05cA625fB5a": {
+      "name": "TransparentUpgradeableProxy"
     }
   },
   "42161": {
@@ -20373,6 +20382,9 @@
     },
     "0x6C5AF5D7fd38c4C1E810a496F5B15e87BBfed135": {
       "name": "EACAggregatorProxy"
+    },
+    "0x9A3B693130B4Fc42D09BB7F76aEAdF075A251509": {
+      "name": "TransparentUpgradeableProxy"
     }
   },
   "57073": {

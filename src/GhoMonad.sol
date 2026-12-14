@@ -30,12 +30,12 @@ library GhoMonad {
   // https://monadscan.com/address/0x3Cf3779EEf770931543ACd2C7f6ECd1b37E35caB
   address internal constant GSM_USDC = 0x3Cf3779EEf770931543ACd2C7f6ECd1b37E35caB;
 
-  // https://monadscan.com/address/0xAcB3d2f60CAA4966dE003E22936033FFBE7f6787
-  address internal constant GSM_USDC_FEE_STRATEGY = 0xAcB3d2f60CAA4966dE003E22936033FFBE7f6787;
-
   // https://monadscan.com/address/0xC26bF89C90cd9cE12360D08bB494695206189159
   address internal constant GSM_USDC_ORACLE_SWAP_FREEZER =
     0xC26bF89C90cd9cE12360D08bB494695206189159;
+
+  // https://monadscan.com/address/0x1ECD8281BB799Ef055A379c27846B683cbeB6752
+  address internal constant FEE_STRATEGY_FACTORY = 0x1ECD8281BB799Ef055A379c27846B683cbeB6752;
 
   // https://monadscan.com/address/0x8513e6F37dBc52De87b166980Fa3F50639694B60
   address internal constant RISK_COUNCIL = 0x8513e6F37dBc52De87b166980Fa3F50639694B60;

@@ -30,12 +30,12 @@ library GhoPlasma {
   // https://plasmascan.to/address/0xd06114F714beCD6f373e5cE94E07278eF46eBF37
   address internal constant GSM_USDT = 0xd06114F714beCD6f373e5cE94E07278eF46eBF37;
 
-  // https://plasmascan.to/address/0xD70BE7e6111EA563226cb8e53B1F195Da4E566E2
-  address internal constant GSM_USDT_FEE_STRATEGY = 0xD70BE7e6111EA563226cb8e53B1F195Da4E566E2;
-
   // https://plasmascan.to/address/0xa9afaE6A53E90f9E4CE0717162DF5Bc3d9aBe7B2
   address internal constant GSM_USDT_ORACLE_SWAP_FREEZER =
     0xa9afaE6A53E90f9E4CE0717162DF5Bc3d9aBe7B2;
+
+  // https://plasmascan.to/address/0x1ff1dC3cB9eeDbC6Eb2d99C03b30A05cA625fB5a
+  address internal constant FEE_STRATEGY_FACTORY = 0x1ff1dC3cB9eeDbC6Eb2d99C03b30A05cA625fB5a;
 
   // https://plasmascan.to/address/0x8513e6F37dBc52De87b166980Fa3F50639694B60
   address internal constant RISK_COUNCIL = 0x8513e6F37dBc52De87b166980Fa3F50639694B60;
