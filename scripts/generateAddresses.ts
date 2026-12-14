@@ -48,13 +48,13 @@ import {generateProtocolV2Library} from 'scripts/generator/protocolV2Generator';
 import {generateProtocolV3Library} from 'scripts/generator/protocolV3Generator';
 import {generateUmbrellaLibrary} from 'scripts/generator/umbrellaGenerator';
 import {
-  generateAaveAppAccountingChain,
-  generateAaveAppEarningChain,
-} from 'scripts/generator/aaveAppGenerator';
-import {aaveAppArbitrum} from 'scripts/configs/aaveApp/arbitrum';
-import {aaveAppEthereum} from 'scripts/configs/aaveApp/ethereum';
-import {aaveAppPreProdArbitrum} from 'scripts/configs/aaveApp/preProdArbitrum';
-import {aaveAppPreProdEthereum} from 'scripts/configs/aaveApp/preProdEthereum';
+  generateStableVaultAccountingChain,
+  generateStableVaultEarningChain,
+} from 'scripts/generator/stableVaultGenerator';
+import {stableVaultArbitrum} from 'scripts/configs/stableVault/arbitrum';
+import {stableVaultEthereum} from 'scripts/configs/stableVault/ethereum';
+import {stableVaultPreProdArbitrum} from 'scripts/configs/stableVault/preProdArbitrum';
+import {stableVaultPreProdEthereum} from 'scripts/configs/stableVault/preProdEthereum';
 import {generateGovV2} from 'scripts/generator/governanceV2Generator';
 import {prefixWithGeneratedWarning} from 'scripts/generator/utils';
 import {generateSafetyModule} from 'scripts/generator/safetyModuleGenerator';
@@ -250,11 +250,11 @@ async function main() {
       generateUmbrellaLibrary(config),
     ),
   );
-  const aaveAppAddresses = await Promise.all([
-    generateAaveAppAccountingChain(aaveAppArbitrum),
-    generateAaveAppEarningChain(aaveAppEthereum),
-    generateAaveAppAccountingChain(aaveAppPreProdArbitrum),
-    generateAaveAppEarningChain(aaveAppPreProdEthereum),
+  const stableVaultAddresses = await Promise.all([
+    generateStableVaultAccountingChain(stableVaultArbitrum),
+    generateStableVaultEarningChain(stableVaultEthereum),
+    generateStableVaultAccountingChain(stableVaultPreProdArbitrum),
+    generateStableVaultEarningChain(stableVaultPreProdEthereum),
   ]);
   const tokenListImports = await generateTokenList([
     ...v2LibraryNames,
@@ -325,7 +325,7 @@ async function main() {
     tokenListImports,
     ghoAddresses,
     umbrellaAddresses,
-    aaveAppAddresses,
+    stableVaultAddresses,
     cl,
   ].flat();
 

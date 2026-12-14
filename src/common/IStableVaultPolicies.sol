@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-// Aave App (Stable Vault) policy interfaces, generated from the verified ABIs of the deployed contracts
+// Stable Vault policy interfaces, generated from the verified ABIs of the deployed contracts
 // (identical on prod and pre-prod, Ethereum and Arbitrum).
 
 /// @dev Rate-limit bucket returned by the policies' limit getters.

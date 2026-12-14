@@ -1,8 +1,8 @@
 import {ChainId} from '@aave-dao/toolbox';
-import {AaveAppAccountingConfig} from 'scripts/configs/types';
+import {StableVaultAccountingConfig} from 'scripts/configs/types';
 
 // Source: https://github.com/aave/stable-vault deployments/preprod/accounting.json and config/deployment-config.preprod.jsonc
-export const aaveAppPreProdArbitrum: AaveAppAccountingConfig = {
+export const stableVaultPreProdArbitrum: StableVaultAccountingConfig = {
   name: 'PreProdArbitrum',
   chainId: ChainId.arbitrum,
   addresses: {

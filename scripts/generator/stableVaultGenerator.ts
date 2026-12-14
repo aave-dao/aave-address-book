@@ -2,10 +2,10 @@ import {Client, Hex, getAddress, parseAbi, zeroAddress} from 'viem';
 import {readContract} from 'viem/actions';
 import * as fs from 'fs';
 import {
-  AaveAppAccountingConfig,
-  AaveAppChainKind,
-  AaveAppConfig,
-  AaveAppEarningConfig,
+  StableVaultAccountingConfig,
+  StableVaultChainKind,
+  StableVaultConfig,
+  StableVaultEarningConfig,
   Addresses,
 } from 'scripts/configs/types';
 import {getClient} from 'scripts/clients';
@@ -23,15 +23,18 @@ import {
 // Constants typed with interfaces from src/common
 const INTERFACES: Record<string, {type: string; file: string}> = {
   ACCESS_MANAGER: {type: 'IAccessManager', file: 'IAccessManager.sol'},
-  DEPOSIT_POLICY: {type: 'IDepositPolicy', file: 'IAaveAppPolicies.sol'},
-  FUNDS_BRIDGING_POLICY: {type: 'IFundsBridgingPolicy', file: 'IAaveAppPolicies.sol'},
-  WITHDRAWAL_EXECUTION_POLICY: {type: 'IWithdrawalExecutionPolicy', file: 'IAaveAppPolicies.sol'},
+  DEPOSIT_POLICY: {type: 'IDepositPolicy', file: 'IStableVaultPolicies.sol'},
+  FUNDS_BRIDGING_POLICY: {type: 'IFundsBridgingPolicy', file: 'IStableVaultPolicies.sol'},
+  WITHDRAWAL_EXECUTION_POLICY: {
+    type: 'IWithdrawalExecutionPolicy',
+    file: 'IStableVaultPolicies.sol',
+  },
 };
 
 // PolicyRegistry ids, as constants in the Stable Vault contracts that look the policies up.
 // Unregistered ids return the zero address and are left out.
-const POLICY_IDS: Record<AaveAppChainKind, Record<string, Hex>> = {
-  [AaveAppChainKind.Accounting]: {
+const POLICY_IDS: Record<StableVaultChainKind, Record<string, Hex>> = {
+  [StableVaultChainKind.Accounting]: {
     // StableVault.DEPOSIT_POLICY_ID
     DEPOSIT_POLICY: '0x780c69a8d1890ef009c0e82622a8ad8b5fcebdb4655a550589c95587ab9f8737',
     // StableVault.WITHDRAWAL_REQUEST_POLICY_ID
@@ -44,7 +47,7 @@ const POLICY_IDS: Record<AaveAppChainKind, Record<string, Hex>> = {
     // Allocator.REBALANCE_POLICY_ID
     REBALANCE_POLICY: '0xc8677baa58e60e0903b82d16b92a11a49685a8844fe0f67b4f06e7d3ecef34cb',
   },
-  [AaveAppChainKind.Earning]: {
+  [StableVaultChainKind.Earning]: {
     // EarningChainGateway.WITHDRAWAL_EXECUTION_POLICY_ID
     WITHDRAWAL_EXECUTION_POLICY:
       '0xf213893b1e253163c05de458d1c9283d3155b096d439aab98ea90b491dce4bfb',
@@ -73,7 +76,7 @@ const ABI = parseAbi([
   'function SINGLE_SIGNER_VALIDATION_MODULE() view returns (address)',
 ]);
 
-type AaveAppAsset = {
+type StableVaultAsset = {
   decimals: number;
   UNDERLYING: Hex;
   PRICE_ORACLE_ADAPTER: Hex;
@@ -86,8 +89,8 @@ const read = <T>(client: Client, address: Hex, functionName: string, args: unkno
 /** Contracts reachable from the roots on every chain: policies, gateway wiring, IOU token, a.DI controller. */
 async function fetchWiring(
   client: Client,
-  kind: AaveAppChainKind,
-  config: AaveAppConfig,
+  kind: StableVaultChainKind,
+  config: StableVaultConfig,
   gateway: Hex,
 ): Promise<Record<string, Hex>> {
   const a = config.addresses;
@@ -109,7 +112,7 @@ async function fetchWiring(
 /** Accounting chain only: funds handler, ERC-4337 account stack, chain balance oracle adapters. */
 async function fetchAccountingWiring(
   client: Client,
-  config: AaveAppAccountingConfig,
+  config: StableVaultAccountingConfig,
 ): Promise<Record<string, Hex>> {
   const a = config.addresses;
   const wiring: Record<string, Hex> = {};
@@ -138,11 +141,11 @@ async function fetchAccountingWiring(
  */
 async function fetchAssets(
   client: Client,
-  config: AaveAppConfig,
-): Promise<Record<string, AaveAppAsset>> {
+  config: StableVaultConfig,
+): Promise<Record<string, StableVaultAsset>> {
   const a = config.addresses;
   const underlyings = await read<Hex[]>(client, a.ASSET_REGISTRY, 'getRegisteredAssets');
-  const assets: Record<string, AaveAppAsset> = {};
+  const assets: Record<string, StableVaultAsset> = {};
   for (const underlying of underlyings) {
     const [symbol, decimals, oracleAdapter, strategies] = await Promise.all([
       read<string>(client, underlying, 'symbol'),
@@ -174,7 +177,7 @@ async function withImplementations(client: Client, addresses: Record<string, Hex
 }
 
 /** `getStrategiesForAsset(underlying)`, mirroring the Allocator getter; reverts for an asset that isn't listed. */
-function buildStrategiesGetter(name: string, assets: Record<string, AaveAppAsset>): string {
+function buildStrategiesGetter(name: string, assets: Record<string, StableVaultAsset>): string {
   const branches = Object.entries(assets).map(
     ([symbol, asset]) =>
       `    if (asset == ${name}Assets.${symbol}_UNDERLYING) {\n` +
@@ -193,35 +196,35 @@ function buildStrategiesGetter(name: string, assets: Record<string, AaveAppAsset
   );
 }
 
-export function generateAaveAppAccountingChain(config: AaveAppAccountingConfig) {
-  return generateAaveApp(
-    AaveAppChainKind.Accounting,
+export function generateStableVaultAccountingChain(config: StableVaultAccountingConfig) {
+  return generateStableVault(
+    StableVaultChainKind.Accounting,
     config,
     config.addresses.ACCOUNTING_CHAIN_GATEWAY,
     (client) => fetchAccountingWiring(client, config),
   );
 }
 
-export function generateAaveAppEarningChain(config: AaveAppEarningConfig) {
-  return generateAaveApp(
-    AaveAppChainKind.Earning,
+export function generateStableVaultEarningChain(config: StableVaultEarningConfig) {
+  return generateStableVault(
+    StableVaultChainKind.Earning,
     config,
     config.addresses.EARNING_CHAIN_GATEWAY,
     async () => ({}),
   );
 }
 
-async function generateAaveApp(
-  chainKind: AaveAppChainKind,
-  config: AaveAppConfig,
+async function generateStableVault(
+  chainKind: StableVaultChainKind,
+  config: StableVaultConfig,
   gateway: Hex,
   fetchChainKindWiring: (client: Client) => Promise<Record<string, Hex>>,
 ) {
   const client = getClient(config.chainId);
   if (!client) throw new Error(`client for chain not found for chainId: ${config.chainId}`);
 
-  const name = `AaveApp${config.name}`;
-  const kind = AaveAppChainKind[chainKind];
+  const name = `StableVault${config.name}`;
+  const kind = StableVaultChainKind[chainKind];
   const {MAIN_ADMIN, SECONDARY_ADMIN, ...roots} = config.addresses;
   const all = await withImplementations(client, {
     ...roots,
@@ -260,12 +263,12 @@ async function generateAaveApp(
     `./src/${name}.sol`,
     prefixWithGeneratedWarning(
       prefixWithPragma(
-        `import {AaveAppChainKind} from './common/AaveAppTypes.sol';\n` +
+        `import {StableVaultChainKind} from './common/StableVaultTypes.sol';\n` +
           interfaceImports +
           '\n' +
           wrapIntoSolidityLibrary(
             [
-              `AaveAppChainKind internal constant CHAIN_KIND = AaveAppChainKind.${kind};\n`,
+              `StableVaultChainKind internal constant CHAIN_KIND = StableVaultChainKind.${kind};\n`,
               ...generateSolidityConstants({chainId: config.chainId, addresses}),
             ],
             name,

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-// Aave App (Stable Vault) AccessManager: OpenZeppelin AccessManager v5.4 with Multicall. Generated from the
+// Stable Vault AccessManager: OpenZeppelin AccessManager v5.4 with Multicall. Generated from the
 // verified ABI of the deployed contract (identical on prod and pre-prod, Ethereum and Arbitrum).
 interface IAccessManager {
   error AccessManagerAlreadyScheduled(bytes32 operationId);

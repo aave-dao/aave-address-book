@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
-import {AaveAppChainKind} from './common/AaveAppTypes.sol';
+import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
-import {IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IAaveAppPolicies.sol';
+import {IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
 
-library AaveAppEthereum {
-  AaveAppChainKind internal constant CHAIN_KIND = AaveAppChainKind.Earning;
+library StableVaultEthereum {
+  StableVaultChainKind internal constant CHAIN_KIND = StableVaultChainKind.Earning;
 
   // https://etherscan.io/address/0xC011104eBC0b784A6DA60CE70CE3875AACc2ec8d
   IAccessManager internal constant ACCESS_MANAGER =
@@ -99,7 +99,7 @@ library AaveAppEthereum {
   // https://etherscan.io/address/0x0C8F8fA4899E3E2776E4e5d163cd5bd64505CD3a
   address internal constant SECONDARY_ADMIN = 0x0C8F8fA4899E3E2776E4e5d163cd5bd64505CD3a;
 }
-library AaveAppEthereumAssets {
+library StableVaultEthereumAssets {
   // https://etherscan.io/address/0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f
   address internal constant GHO_UNDERLYING = 0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f;
 
@@ -124,25 +124,25 @@ library AaveAppEthereumAssets {
   // https://etherscan.io/address/0x12dAD4aAb87243171842261Fd2FAE597d7601C06
   address internal constant USDT_PRICE_ORACLE_ADAPTER = 0x12dAD4aAb87243171842261Fd2FAE597d7601C06;
 }
-library AaveAppEthereumGetters {
+library StableVaultEthereumGetters {
   function getStrategiesForAsset(
     address asset
   ) internal pure returns (address[] memory strategies) {
-    if (asset == AaveAppEthereumAssets.GHO_UNDERLYING) {
+    if (asset == StableVaultEthereumAssets.GHO_UNDERLYING) {
       strategies = new address[](1);
       strategies[0] = 0xE1753F2e00940cC31213dd92013cF019DFE4ca1d;
       return strategies;
     }
-    if (asset == AaveAppEthereumAssets.USDC_UNDERLYING) {
+    if (asset == StableVaultEthereumAssets.USDC_UNDERLYING) {
       strategies = new address[](1);
       strategies[0] = 0x53485973Afb5F11dfC304776fe762A5F944353C7;
       return strategies;
     }
-    if (asset == AaveAppEthereumAssets.USDT_UNDERLYING) {
+    if (asset == StableVaultEthereumAssets.USDT_UNDERLYING) {
       strategies = new address[](1);
       strategies[0] = 0x415E5Ac92aA395427cc287f0510f3a7BeAaC9CaF;
       return strategies;
     }
-    revert('AaveAppEthereumGetters: unknown asset');
+    revert('StableVaultEthereumGetters: unknown asset');
   }
 }

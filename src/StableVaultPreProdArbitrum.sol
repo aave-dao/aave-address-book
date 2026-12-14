@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
-import {AaveAppChainKind} from './common/AaveAppTypes.sol';
+import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
-import {IDepositPolicy, IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IAaveAppPolicies.sol';
+import {IDepositPolicy, IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
 
-library AaveAppPreProdArbitrum {
-  AaveAppChainKind internal constant CHAIN_KIND = AaveAppChainKind.Accounting;
+library StableVaultPreProdArbitrum {
+  StableVaultChainKind internal constant CHAIN_KIND = StableVaultChainKind.Accounting;
 
   // https://arbiscan.io/address/0x0cA5A1F7F75C3F3294769C2B87a01E512e5e920B
   IAccessManager internal constant ACCESS_MANAGER =
@@ -143,7 +143,7 @@ library AaveAppPreProdArbitrum {
   // https://arbiscan.io/address/0x1eD5a8f85b4381F7Ef151890aeeD6fD3dCD32093
   address internal constant SECONDARY_ADMIN = 0x1eD5a8f85b4381F7Ef151890aeeD6fD3dCD32093;
 }
-library AaveAppPreProdArbitrumAssets {
+library StableVaultPreProdArbitrumAssets {
   // https://arbiscan.io/address/0x7dfF72693f6A4149b17e7C6314655f6A9F7c8B33
   address internal constant GHO_UNDERLYING = 0x7dfF72693f6A4149b17e7C6314655f6A9F7c8B33;
 
@@ -168,28 +168,28 @@ library AaveAppPreProdArbitrumAssets {
   // https://arbiscan.io/address/0x4e554E42E7dE537FA166e105688E964623E8A26c
   address internal constant USDT_PRICE_ORACLE_ADAPTER = 0x4e554E42E7dE537FA166e105688E964623E8A26c;
 }
-library AaveAppPreProdArbitrumGetters {
+library StableVaultPreProdArbitrumGetters {
   function getStrategiesForAsset(
     address asset
   ) internal pure returns (address[] memory strategies) {
-    if (asset == AaveAppPreProdArbitrumAssets.GHO_UNDERLYING) {
+    if (asset == StableVaultPreProdArbitrumAssets.GHO_UNDERLYING) {
       strategies = new address[](2);
       strategies[0] = 0xCcBBA93342f1b30fE82bdc991d1279dAdf4a4B90;
       strategies[1] = 0xD089B4cb88Dacf4e27be869A00e9f7e2E3C18193;
       return strategies;
     }
-    if (asset == AaveAppPreProdArbitrumAssets.USDCn_UNDERLYING) {
+    if (asset == StableVaultPreProdArbitrumAssets.USDCn_UNDERLYING) {
       strategies = new address[](2);
       strategies[0] = 0x035bDeeA7963B7Af85B2bBC635BB91CA1d3E1116;
       strategies[1] = 0x7F6501d3B98eE91f9b9535E4b0ac710Fb0f9e0bc;
       return strategies;
     }
-    if (asset == AaveAppPreProdArbitrumAssets.USDT_UNDERLYING) {
+    if (asset == StableVaultPreProdArbitrumAssets.USDT_UNDERLYING) {
       strategies = new address[](2);
       strategies[0] = 0x51828daBf24a268b4dbFc0CE486c146bBFD3F51F;
       strategies[1] = 0xa6D12574eFB239FC1D2099732bd8b5dC6306897F;
       return strategies;
     }
-    revert('AaveAppPreProdArbitrumGetters: unknown asset');
+    revert('StableVaultPreProdArbitrumGetters: unknown asset');
   }
 }

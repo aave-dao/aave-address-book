@@ -162,8 +162,8 @@ export interface GhoAddresses<T extends Record<string, AddressInfo> = {}> {
   addresses: T;
 }
 
-// Matches `AaveAppChainKind` in src/common/AaveAppTypes.sol
-export enum AaveAppChainKind {
+// Matches `StableVaultChainKind` in src/common/StableVaultTypes.sol
+export enum StableVaultChainKind {
   Accounting = 0,
   Earning = 1,
 }
@@ -171,7 +171,7 @@ export enum AaveAppChainKind {
 // Contracts nothing on-chain points to: the roots the generator starts from. Everything else (policies, wiring,
 // assets, implementations) is read from these on-chain. Role holders other than the two admins are out of scope:
 // they're indexed by the Stable Vault permissions book.
-export type AaveAppCommonAddresses = {
+export type StableVaultCommonAddresses = {
   ACCESS_MANAGER: Hex;
   TRANSFER_HELPER: Hex;
   POLICY_REGISTRY: Hex;
@@ -187,7 +187,7 @@ export type AaveAppCommonAddresses = {
   SECONDARY_ADMIN: Hex;
 };
 
-export type AaveAppAccountingChainAddresses = AaveAppCommonAddresses & {
+export type StableVaultAccountingChainAddresses = StableVaultCommonAddresses & {
   STABLE_VAULT: Hex;
   ACCOUNTING_CHAIN_GATEWAY: Hex;
   CHAIN_BALANCE_ORACLE: Hex;
@@ -198,23 +198,23 @@ export type AaveAppAccountingChainAddresses = AaveAppCommonAddresses & {
   ALLOWLIST_MODULE: Hex;
 };
 
-export type AaveAppEarningChainAddresses = AaveAppCommonAddresses & {
+export type StableVaultEarningChainAddresses = StableVaultCommonAddresses & {
   EARNING_CHAIN_GATEWAY: Hex;
   EARNING_CHAIN_STATE_PROVIDER: Hex;
 };
 
-export type AaveAppConfig<T extends AaveAppCommonAddresses = AaveAppCommonAddresses> = {
+export type StableVaultConfig<T extends StableVaultCommonAddresses = StableVaultCommonAddresses> = {
   name: string;
   chainId: number;
   addresses: T;
 };
 
-export type AaveAppAccountingConfig = AaveAppConfig<AaveAppAccountingChainAddresses> & {
+export type StableVaultAccountingConfig = StableVaultConfig<StableVaultAccountingChainAddresses> & {
   // earning chains this accounting chain tracks, by name: CHAIN_BALANCE_ORACLE_ADAPTER_<NAME>
   earningChains: Record<string, number>;
 };
 
-export type AaveAppEarningConfig = AaveAppConfig<AaveAppEarningChainAddresses>;
+export type StableVaultEarningConfig = StableVaultConfig<StableVaultEarningChainAddresses>;
 
 export interface V4Config {
   name: string;

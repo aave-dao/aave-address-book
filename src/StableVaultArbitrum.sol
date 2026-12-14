@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
-import {AaveAppChainKind} from './common/AaveAppTypes.sol';
+import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
-import {IDepositPolicy, IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IAaveAppPolicies.sol';
+import {IDepositPolicy, IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
 
-library AaveAppArbitrum {
-  AaveAppChainKind internal constant CHAIN_KIND = AaveAppChainKind.Accounting;
+library StableVaultArbitrum {
+  StableVaultChainKind internal constant CHAIN_KIND = StableVaultChainKind.Accounting;
 
   // https://arbiscan.io/address/0xC011104eBC0b784A6DA60CE70CE3875AACc2ec8d
   IAccessManager internal constant ACCESS_MANAGER =
@@ -143,7 +143,7 @@ library AaveAppArbitrum {
   // https://arbiscan.io/address/0x0C8F8fA4899E3E2776E4e5d163cd5bd64505CD3a
   address internal constant SECONDARY_ADMIN = 0x0C8F8fA4899E3E2776E4e5d163cd5bd64505CD3a;
 }
-library AaveAppArbitrumAssets {
+library StableVaultArbitrumAssets {
   // https://arbiscan.io/address/0x7dfF72693f6A4149b17e7C6314655f6A9F7c8B33
   address internal constant GHO_UNDERLYING = 0x7dfF72693f6A4149b17e7C6314655f6A9F7c8B33;
 
@@ -168,25 +168,25 @@ library AaveAppArbitrumAssets {
   // https://arbiscan.io/address/0xA8386A27aC7434604eE8b607F1396133A126978B
   address internal constant USDT_PRICE_ORACLE_ADAPTER = 0xA8386A27aC7434604eE8b607F1396133A126978B;
 }
-library AaveAppArbitrumGetters {
+library StableVaultArbitrumGetters {
   function getStrategiesForAsset(
     address asset
   ) internal pure returns (address[] memory strategies) {
-    if (asset == AaveAppArbitrumAssets.GHO_UNDERLYING) {
+    if (asset == StableVaultArbitrumAssets.GHO_UNDERLYING) {
       strategies = new address[](1);
       strategies[0] = 0xFfA8a407F067f44FB06DE7FAE075c8857346a94e;
       return strategies;
     }
-    if (asset == AaveAppArbitrumAssets.USDCn_UNDERLYING) {
+    if (asset == StableVaultArbitrumAssets.USDCn_UNDERLYING) {
       strategies = new address[](1);
       strategies[0] = 0x68f30a3f6b95c0E7c526D7C480590D86952C7fd9;
       return strategies;
     }
-    if (asset == AaveAppArbitrumAssets.USDT_UNDERLYING) {
+    if (asset == StableVaultArbitrumAssets.USDT_UNDERLYING) {
       strategies = new address[](1);
       strategies[0] = 0x03EE88c9769F2C61a93F1cbafFE89549A9405Df1;
       return strategies;
     }
-    revert('AaveAppArbitrumGetters: unknown asset');
+    revert('StableVaultArbitrumGetters: unknown asset');
   }
 }
