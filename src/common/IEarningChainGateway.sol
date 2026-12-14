@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.8;
+pragma solidity ^0.8.0;
 
 interface IEarningChainGateway {
-  type DataOnlyBridgeAdapterMode is uint8;
+  enum DataOnlyBridgeAdapterMode {
+    NOT_SUPPORTED,
+    SEND_AND_RECEIVE,
+    RECEIVE_ONLY
+  }
 
   error AccessManagedInvalidAuthority(address authority);
   error AccessManagedRequiredDelay(address caller, uint32 delay);
