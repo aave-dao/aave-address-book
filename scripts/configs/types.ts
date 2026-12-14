@@ -192,6 +192,10 @@ export type AaveAppAccountingChainAddresses = AaveAppCommonAddresses & {
   ACCOUNTING_CHAIN_GATEWAY: Hex;
   CHAIN_BALANCE_ORACLE: Hex;
   PAYMASTER: Hex;
+  ACCOUNT_FACTORY: Hex;
+  ADDRESS_BOOK_MODULE: Hex;
+  MULTISIG_VALIDATION_MODULE: Hex;
+  ALLOWLIST_MODULE: Hex;
 };
 
 export type AaveAppEarningChainAddresses = AaveAppCommonAddresses & {

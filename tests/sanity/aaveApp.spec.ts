@@ -8,12 +8,18 @@ const ABI = parseAbi([
   'function authority() view returns (address)',
   'function getGateway() view returns (address)',
   'function entryPoint() view returns (address)',
+  'function moduleId() view returns (string)',
 ]);
 
-const ENTRY_POINT_V07 = '0x0000000071727De22E5E9d8BAf0edAc6f37da032';
+const MODULE_IDS = {
+  ADDRESS_BOOK_MODULE: 'aave-labs.address-book-module.1.0.0',
+  MULTISIG_VALIDATION_MODULE: 'aave-labs.multi-sig-validation-module.1.0.0',
+  ALLOWLIST_MODULE: 'alchemy.allowlist-module.1.0.0',
+  SINGLE_SIGNER_VALIDATION_MODULE: 'alchemy.single-signer-validation-module.1.0.0',
+};
 
 // Roots of the Aave App configs that are AccessManaged. The other roots (TRANSFER_HELPER, SWAPPER, the multicalls,
-// EARNING_CHAIN_STATE_PROVIDER, PAYMASTER) aren't.
+// EARNING_CHAIN_STATE_PROVIDER and the ERC-4337 contracts) aren't.
 const ACCESS_MANAGED = [
   'POLICY_REGISTRY',
   'ASSET_REGISTRY',
@@ -40,8 +46,10 @@ describe('aave app', () => {
   for (const [name, lib] of Object.entries(LIBRARIES)) {
     const addresses = lib as unknown as Record<string, Hex> & {CHAIN_ID: number};
     const client = getClient(addresses.CHAIN_ID);
-    const read = (address: Hex, functionName: 'authority' | 'getGateway' | 'entryPoint') =>
-      readContract(client, {address, abi: ABI, functionName});
+    const read = (
+      address: Hex,
+      functionName: 'authority' | 'getGateway' | 'entryPoint' | 'moduleId',
+    ) => readContract(client, {address, abi: ABI, functionName});
 
     it(`${name}: roots are managed by ACCESS_MANAGER`, async () => {
       for (const key of ACCESS_MANAGED.filter((k) => addresses[k])) {
@@ -56,8 +64,14 @@ describe('aave app', () => {
     });
 
     if (addresses.PAYMASTER) {
-      it(`${name}: paymaster uses EntryPoint v0.7`, async () => {
-        expect(await read(addresses.PAYMASTER, 'entryPoint')).toEqual(ENTRY_POINT_V07);
+      it(`${name}: paymaster uses the account factory's EntryPoint`, async () => {
+        expect(await read(addresses.PAYMASTER, 'entryPoint')).toEqual(addresses.ENTRY_POINT);
+      });
+
+      it(`${name}: account modules have the expected module ids`, async () => {
+        for (const [key, id] of Object.entries(MODULE_IDS)) {
+          expect(await read(addresses[key], 'moduleId'), key).toEqual(id);
+        }
       });
     }
   }

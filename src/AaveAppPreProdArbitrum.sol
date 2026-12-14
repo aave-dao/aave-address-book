@@ -74,6 +74,18 @@ library AaveAppPreProdArbitrum {
   // https://arbiscan.io/address/0xa60d3ba35E27C09789cdCBDD69646160587Fa086
   address internal constant PAYMASTER = 0xa60d3ba35E27C09789cdCBDD69646160587Fa086;
 
+  // https://arbiscan.io/address/0x00000000000017c61b5bEe81050EC8eFc9c6fecd
+  address internal constant ACCOUNT_FACTORY = 0x00000000000017c61b5bEe81050EC8eFc9c6fecd;
+
+  // https://arbiscan.io/address/0x7a4Df9d5E364d73a039d5fA027483221b38B35c9
+  address internal constant ADDRESS_BOOK_MODULE = 0x7a4Df9d5E364d73a039d5fA027483221b38B35c9;
+
+  // https://arbiscan.io/address/0xcbECFAD4196836b5185Dac5C2F3c81B19ed7a3e6
+  address internal constant MULTISIG_VALIDATION_MODULE = 0xcbECFAD4196836b5185Dac5C2F3c81B19ed7a3e6;
+
+  // https://arbiscan.io/address/0x0000000000002311EEE9A2B887af1F144dbb4F6e
+  address internal constant ALLOWLIST_MODULE = 0x0000000000002311EEE9A2B887af1F144dbb4F6e;
+
   // https://arbiscan.io/address/0xAfF90C1636862479a16421F8d5e40C8d4149d244
   IDepositPolicy internal constant DEPOSIT_POLICY =
     IDepositPolicy(0xAfF90C1636862479a16421F8d5e40C8d4149d244);
@@ -110,6 +122,16 @@ library AaveAppPreProdArbitrum {
 
   // https://arbiscan.io/address/0x615cF17A5A3e5E2A2722d1f6Ed9bC076DAe67952
   address internal constant FUNDS_HANDLER_IMPL = 0x615cF17A5A3e5E2A2722d1f6Ed9bC076DAe67952;
+
+  // https://arbiscan.io/address/0x0000000071727De22E5E9d8BAf0edAc6f37da032
+  address internal constant ENTRY_POINT = 0x0000000071727De22E5E9d8BAf0edAc6f37da032;
+
+  // https://arbiscan.io/address/0x00000000000002377B26b1EdA7b0BC371C60DD4f
+  address internal constant ACCOUNT_IMPL = 0x00000000000002377B26b1EdA7b0BC371C60DD4f;
+
+  // https://arbiscan.io/address/0x00000000000099DE0BF6fA90dEB851E2A2df7d83
+  address internal constant SINGLE_SIGNER_VALIDATION_MODULE =
+    0x00000000000099DE0BF6fA90dEB851E2A2df7d83;
 
   // https://arbiscan.io/address/0x08F2427614Ff2746b4e8C7ba4a81442e10A6eAda
   address internal constant CHAIN_BALANCE_ORACLE_ADAPTER_ETHEREUM =

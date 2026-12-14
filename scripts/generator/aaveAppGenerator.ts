@@ -63,6 +63,9 @@ const ABI = parseAbi([
   'function ATOKEN() view returns (address)',
   'function symbol() view returns (string)',
   'function decimals() view returns (uint8)',
+  'function ENTRY_POINT() view returns (address)',
+  'function ACCOUNT_IMPL() view returns (address)',
+  'function SINGLE_SIGNER_VALIDATION_MODULE() view returns (address)',
 ]);
 
 type AaveAppAsset = {
@@ -75,7 +78,7 @@ type AaveAppAsset = {
 const read = <T>(client: Client, address: Hex, functionName: string, args: unknown[] = []) =>
   readContract(client, {address, abi: ABI, functionName, args} as any) as Promise<T>;
 
-/** Contracts reachable from the roots: policies, gateway wiring, IOU token, oracles, a.DI controller. */
+/** Contracts reachable from the roots: policies, gateway wiring, IOU token, oracles, a.DI controller, ERC-4337 account stack. */
 async function fetchWiring(client: Client, config: AaveAppAddresses): Promise<Record<string, Hex>> {
   const a = config.addresses;
   const gateway =
@@ -97,6 +100,14 @@ async function fetchWiring(client: Client, config: AaveAppAddresses): Promise<Re
   );
   if (config.chainKind === AaveAppChainKind.Accounting) {
     wiring.FUNDS_HANDLER = await read<Hex>(client, gateway, 'getFundsHandler');
+    const factory = config.addresses.ACCOUNT_FACTORY;
+    wiring.ENTRY_POINT = await read<Hex>(client, factory, 'ENTRY_POINT');
+    wiring.ACCOUNT_IMPL = await read<Hex>(client, factory, 'ACCOUNT_IMPL');
+    wiring.SINGLE_SIGNER_VALIDATION_MODULE = await read<Hex>(
+      client,
+      factory,
+      'SINGLE_SIGNER_VALIDATION_MODULE',
+    );
     for (const [name, chainId] of Object.entries(config.earningChains)) {
       wiring[`CHAIN_BALANCE_ORACLE_ADAPTER_${name}`] = await read<Hex>(
         client,
