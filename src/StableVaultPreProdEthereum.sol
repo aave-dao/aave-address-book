@@ -4,8 +4,10 @@ pragma solidity >=0.6.0;
 
 import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
+import {IAssetRegistry} from './common/IAssetRegistry.sol';
 import {IAllocator} from './common/IAllocator.sol';
 import {IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
+import {ISlippageCoverageVault} from './common/ISlippageCoverageVault.sol';
 
 library StableVaultPreProdEthereum {
   StableVaultChainKind internal constant CHAIN_KIND = StableVaultChainKind.Earning;
@@ -21,7 +23,8 @@ library StableVaultPreProdEthereum {
   address internal constant POLICY_REGISTRY = 0x52Ce0f80E1E30999787de2F2B8019D35cae2A31e;
 
   // https://etherscan.io/address/0xb8Ef31efe7B2cb126A3c66b06D2F36272Bf53a81
-  address internal constant ASSET_REGISTRY = 0xb8Ef31efe7B2cb126A3c66b06D2F36272Bf53a81;
+  IAssetRegistry internal constant ASSET_REGISTRY =
+    IAssetRegistry(0xb8Ef31efe7B2cb126A3c66b06D2F36272Bf53a81);
 
   // https://etherscan.io/address/0x5AA387B7d59AE738d6D922B0091e07d107cfF943
   address internal constant ASSET_REGISTRY_IMPL = 0x5AA387B7d59AE738d6D922B0091e07d107cfF943;
@@ -85,7 +88,8 @@ library StableVaultPreProdEthereum {
   address internal constant IOU_TOKEN = 0xc85D851746Deffd2B04Bf995E5a576f95695D386;
 
   // https://etherscan.io/address/0xA0f659B4544C1F58e040B107Fb7723E9B5A21d9E
-  address internal constant SLIPPAGE_COVERAGE_VAULT = 0xA0f659B4544C1F58e040B107Fb7723E9B5A21d9E;
+  ISlippageCoverageVault internal constant SLIPPAGE_COVERAGE_VAULT =
+    ISlippageCoverageVault(0xA0f659B4544C1F58e040B107Fb7723E9B5A21d9E);
 
   // https://etherscan.io/address/0x61061a159dAdd1635B7B5D2bc68b8a2E3EFbD749
   address internal constant ADI_CROSS_CHAIN_CONTROLLER = 0x61061a159dAdd1635B7B5D2bc68b8a2E3EFbD749;

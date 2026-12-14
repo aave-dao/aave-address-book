@@ -4,8 +4,11 @@ pragma solidity >=0.6.0;
 
 import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
+import {IAssetRegistry} from './common/IAssetRegistry.sol';
 import {IAllocator} from './common/IAllocator.sol';
+import {IStableVault} from './common/IStableVault.sol';
 import {IDepositPolicy, IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
+import {ISlippageCoverageVault} from './common/ISlippageCoverageVault.sol';
 
 library StableVaultPreProdArbitrum {
   StableVaultChainKind internal constant CHAIN_KIND = StableVaultChainKind.Accounting;
@@ -21,7 +24,8 @@ library StableVaultPreProdArbitrum {
   address internal constant POLICY_REGISTRY = 0x52Ce0f80E1E30999787de2F2B8019D35cae2A31e;
 
   // https://arbiscan.io/address/0xb8Ef31efe7B2cb126A3c66b06D2F36272Bf53a81
-  address internal constant ASSET_REGISTRY = 0xb8Ef31efe7B2cb126A3c66b06D2F36272Bf53a81;
+  IAssetRegistry internal constant ASSET_REGISTRY =
+    IAssetRegistry(0xb8Ef31efe7B2cb126A3c66b06D2F36272Bf53a81);
 
   // https://arbiscan.io/address/0x5AA387B7d59AE738d6D922B0091e07d107cfF943
   address internal constant ASSET_REGISTRY_IMPL = 0x5AA387B7d59AE738d6D922B0091e07d107cfF943;
@@ -54,7 +58,8 @@ library StableVaultPreProdArbitrum {
   address internal constant DISABLER_MULTICALL = 0x18820b8BCE5945dD3EEE6B6dD3082AE0F3e6003F;
 
   // https://arbiscan.io/address/0xD7609570EB7F2a02Bb80a16521eFB2e0708f5dDf
-  address internal constant STABLE_VAULT = 0xD7609570EB7F2a02Bb80a16521eFB2e0708f5dDf;
+  IStableVault internal constant STABLE_VAULT =
+    IStableVault(0xD7609570EB7F2a02Bb80a16521eFB2e0708f5dDf);
 
   // https://arbiscan.io/address/0x0a033A514F2b78873eB4368166F90C6F144F6747
   address internal constant STABLE_VAULT_IMPL = 0x0a033A514F2b78873eB4368166F90C6F144F6747;
@@ -109,7 +114,8 @@ library StableVaultPreProdArbitrum {
   address internal constant IOU_TOKEN = 0xc85D851746Deffd2B04Bf995E5a576f95695D386;
 
   // https://arbiscan.io/address/0xA0f659B4544C1F58e040B107Fb7723E9B5A21d9E
-  address internal constant SLIPPAGE_COVERAGE_VAULT = 0xA0f659B4544C1F58e040B107Fb7723E9B5A21d9E;
+  ISlippageCoverageVault internal constant SLIPPAGE_COVERAGE_VAULT =
+    ISlippageCoverageVault(0xA0f659B4544C1F58e040B107Fb7723E9B5A21d9E);
 
   // https://arbiscan.io/address/0xFEB932b3e01E587eceCebC62C91b554073AfFE86
   address internal constant ADI_CROSS_CHAIN_CONTROLLER = 0xFEB932b3e01E587eceCebC62C91b554073AfFE86;

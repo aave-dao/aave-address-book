@@ -24,6 +24,9 @@ import {
 const INTERFACES: Record<string, {type: string; file: string}> = {
   ACCESS_MANAGER: {type: 'IAccessManager', file: 'IAccessManager.sol'},
   ALLOCATOR: {type: 'IAllocator', file: 'IAllocator.sol'},
+  ASSET_REGISTRY: {type: 'IAssetRegistry', file: 'IAssetRegistry.sol'},
+  SLIPPAGE_COVERAGE_VAULT: {type: 'ISlippageCoverageVault', file: 'ISlippageCoverageVault.sol'},
+  STABLE_VAULT: {type: 'IStableVault', file: 'IStableVault.sol'},
   DEPOSIT_POLICY: {type: 'IDepositPolicy', file: 'IStableVaultPolicies.sol'},
   FUNDS_BRIDGING_POLICY: {type: 'IFundsBridgingPolicy', file: 'IStableVaultPolicies.sol'},
   WITHDRAWAL_EXECUTION_POLICY: {
