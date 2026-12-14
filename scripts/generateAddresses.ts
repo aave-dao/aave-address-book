@@ -47,7 +47,10 @@ import {generateGovernanceLibrary} from 'scripts/generator/governanceV3Generator
 import {generateProtocolV2Library} from 'scripts/generator/protocolV2Generator';
 import {generateProtocolV3Library} from 'scripts/generator/protocolV3Generator';
 import {generateUmbrellaLibrary} from 'scripts/generator/umbrellaGenerator';
-import {generateAaveApp} from 'scripts/generator/aaveAppGenerator';
+import {
+  generateAaveAppAccountingChain,
+  generateAaveAppEarningChain,
+} from 'scripts/generator/aaveAppGenerator';
 import {aaveAppArbitrum} from 'scripts/configs/aaveApp/arbitrum';
 import {aaveAppEthereum} from 'scripts/configs/aaveApp/ethereum';
 import {aaveAppPreProdArbitrum} from 'scripts/configs/aaveApp/preProdArbitrum';
@@ -247,11 +250,12 @@ async function main() {
       generateUmbrellaLibrary(config),
     ),
   );
-  const aaveAppAddresses = await Promise.all(
-    [aaveAppArbitrum, aaveAppEthereum, aaveAppPreProdArbitrum, aaveAppPreProdEthereum].map(
-      (config) => generateAaveApp(config),
-    ),
-  );
+  const aaveAppAddresses = await Promise.all([
+    generateAaveAppAccountingChain(aaveAppArbitrum),
+    generateAaveAppEarningChain(aaveAppEthereum),
+    generateAaveAppAccountingChain(aaveAppPreProdArbitrum),
+    generateAaveAppEarningChain(aaveAppPreProdEthereum),
+  ]);
   const tokenListImports = await generateTokenList([
     ...v2LibraryNames,
     ...v3LibraryNames,

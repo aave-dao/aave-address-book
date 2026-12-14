@@ -203,15 +203,18 @@ export type AaveAppEarningChainAddresses = AaveAppCommonAddresses & {
   EARNING_CHAIN_STATE_PROVIDER: Hex;
 };
 
-export type AaveAppAddresses = {name: string; chainId: number} & (
-  | {
-      chainKind: AaveAppChainKind.Accounting;
-      addresses: AaveAppAccountingChainAddresses;
-      // earning chains this accounting chain tracks, by name: CHAIN_BALANCE_ORACLE_ADAPTER_<NAME>
-      earningChains: Record<string, number>;
-    }
-  | {chainKind: AaveAppChainKind.Earning; addresses: AaveAppEarningChainAddresses}
-);
+export type AaveAppConfig<T extends AaveAppCommonAddresses = AaveAppCommonAddresses> = {
+  name: string;
+  chainId: number;
+  addresses: T;
+};
+
+export type AaveAppAccountingConfig = AaveAppConfig<AaveAppAccountingChainAddresses> & {
+  // earning chains this accounting chain tracks, by name: CHAIN_BALANCE_ORACLE_ADAPTER_<NAME>
+  earningChains: Record<string, number>;
+};
+
+export type AaveAppEarningConfig = AaveAppConfig<AaveAppEarningChainAddresses>;
 
 export interface V4Config {
   name: string;

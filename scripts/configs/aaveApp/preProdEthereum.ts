@@ -1,11 +1,10 @@
 import {ChainId} from '@aave-dao/toolbox';
-import {AaveAppAddresses, AaveAppChainKind} from 'scripts/configs/types';
+import {AaveAppEarningConfig} from 'scripts/configs/types';
 
 // Source: https://github.com/aave/stable-vault deployments/preprod/earning.json and config/deployment-config.preprod.jsonc
-export const aaveAppPreProdEthereum: AaveAppAddresses = {
+export const aaveAppPreProdEthereum: AaveAppEarningConfig = {
   name: 'PreProdEthereum',
   chainId: ChainId.mainnet,
-  chainKind: AaveAppChainKind.Earning,
   addresses: {
     ACCESS_MANAGER: '0x0cA5A1F7F75C3F3294769C2B87a01E512e5e920B',
     TRANSFER_HELPER: '0x2f2C74890958f6C850d931E902e7bBb80750bA09',

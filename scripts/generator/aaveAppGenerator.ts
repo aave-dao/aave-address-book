@@ -1,7 +1,13 @@
 import {Client, Hex, getAddress, parseAbi, zeroAddress} from 'viem';
 import {readContract} from 'viem/actions';
 import * as fs from 'fs';
-import {AaveAppAddresses, AaveAppChainKind, Addresses} from 'scripts/configs/types';
+import {
+  AaveAppAccountingConfig,
+  AaveAppChainKind,
+  AaveAppConfig,
+  AaveAppEarningConfig,
+  Addresses,
+} from 'scripts/configs/types';
 import {getClient} from 'scripts/clients';
 import {fixSymbol} from 'scripts/generator/assetsLibraryGenerator';
 import {
@@ -77,16 +83,16 @@ type AaveAppAsset = {
 const read = <T>(client: Client, address: Hex, functionName: string, args: unknown[] = []) =>
   readContract(client, {address, abi: ABI, functionName, args} as any) as Promise<T>;
 
-/** Contracts reachable from the roots: policies, gateway wiring, IOU token, oracles, a.DI controller, ERC-4337 account stack. */
-async function fetchWiring(client: Client, config: AaveAppAddresses): Promise<Record<string, Hex>> {
+/** Contracts reachable from the roots on every chain: policies, gateway wiring, IOU token, a.DI controller. */
+async function fetchWiring(
+  client: Client,
+  kind: AaveAppChainKind,
+  config: AaveAppConfig,
+  gateway: Hex,
+): Promise<Record<string, Hex>> {
   const a = config.addresses;
-  const gateway =
-    config.chainKind === AaveAppChainKind.Accounting
-      ? config.addresses.ACCOUNTING_CHAIN_GATEWAY
-      : config.addresses.EARNING_CHAIN_GATEWAY;
-
   const wiring: Record<string, Hex> = {};
-  for (const [key, id] of Object.entries(POLICY_IDS[config.chainKind])) {
+  for (const [key, id] of Object.entries(POLICY_IDS[kind])) {
     wiring[key] = await read<Hex>(client, a.POLICY_REGISTRY, 'getPolicy', [id]);
   }
   wiring.IOU_TOKEN_MANAGER = await read<Hex>(client, gateway, 'getIouTokenManager');
@@ -97,24 +103,31 @@ async function fetchWiring(client: Client, config: AaveAppAddresses): Promise<Re
     a.ADI_ADAPTER,
     'getCrossChainController',
   );
-  if (config.chainKind === AaveAppChainKind.Accounting) {
-    wiring.FUNDS_HANDLER = await read<Hex>(client, gateway, 'getFundsHandler');
-    const factory = config.addresses.ACCOUNT_FACTORY;
-    wiring.ENTRY_POINT = await read<Hex>(client, factory, 'ENTRY_POINT');
-    wiring.ACCOUNT_IMPL = await read<Hex>(client, factory, 'ACCOUNT_IMPL');
-    wiring.SINGLE_SIGNER_VALIDATION_MODULE = await read<Hex>(
+  return wiring;
+}
+
+/** Accounting chain only: funds handler, ERC-4337 account stack, chain balance oracle adapters. */
+async function fetchAccountingWiring(
+  client: Client,
+  config: AaveAppAccountingConfig,
+): Promise<Record<string, Hex>> {
+  const a = config.addresses;
+  const wiring: Record<string, Hex> = {};
+  wiring.FUNDS_HANDLER = await read<Hex>(client, a.ACCOUNTING_CHAIN_GATEWAY, 'getFundsHandler');
+  wiring.ENTRY_POINT = await read<Hex>(client, a.ACCOUNT_FACTORY, 'ENTRY_POINT');
+  wiring.ACCOUNT_IMPL = await read<Hex>(client, a.ACCOUNT_FACTORY, 'ACCOUNT_IMPL');
+  wiring.SINGLE_SIGNER_VALIDATION_MODULE = await read<Hex>(
+    client,
+    a.ACCOUNT_FACTORY,
+    'SINGLE_SIGNER_VALIDATION_MODULE',
+  );
+  for (const [name, chainId] of Object.entries(config.earningChains)) {
+    wiring[`CHAIN_BALANCE_ORACLE_ADAPTER_${name}`] = await read<Hex>(
       client,
-      factory,
-      'SINGLE_SIGNER_VALIDATION_MODULE',
+      a.CHAIN_BALANCE_ORACLE,
+      'getChainBalanceOracleAdapter',
+      [BigInt(chainId)],
     );
-    for (const [name, chainId] of Object.entries(config.earningChains)) {
-      wiring[`CHAIN_BALANCE_ORACLE_ADAPTER_${name}`] = await read<Hex>(
-        client,
-        config.addresses.CHAIN_BALANCE_ORACLE,
-        'getChainBalanceOracleAdapter',
-        [BigInt(chainId)],
-      );
-    }
   }
   return wiring;
 }
@@ -125,7 +138,7 @@ async function fetchWiring(client: Client, config: AaveAppAddresses): Promise<Re
  */
 async function fetchAssets(
   client: Client,
-  config: AaveAppAddresses,
+  config: AaveAppConfig,
 ): Promise<Record<string, AaveAppAsset>> {
   const a = config.addresses;
   const underlyings = await read<Hex[]>(client, a.ASSET_REGISTRY, 'getRegisteredAssets');
@@ -180,16 +193,40 @@ function buildStrategiesGetter(name: string, assets: Record<string, AaveAppAsset
   );
 }
 
-export async function generateAaveApp(config: AaveAppAddresses) {
+export function generateAaveAppAccountingChain(config: AaveAppAccountingConfig) {
+  return generateAaveApp(
+    AaveAppChainKind.Accounting,
+    config,
+    config.addresses.ACCOUNTING_CHAIN_GATEWAY,
+    (client) => fetchAccountingWiring(client, config),
+  );
+}
+
+export function generateAaveAppEarningChain(config: AaveAppEarningConfig) {
+  return generateAaveApp(
+    AaveAppChainKind.Earning,
+    config,
+    config.addresses.EARNING_CHAIN_GATEWAY,
+    async () => ({}),
+  );
+}
+
+async function generateAaveApp(
+  chainKind: AaveAppChainKind,
+  config: AaveAppConfig,
+  gateway: Hex,
+  fetchChainKindWiring: (client: Client) => Promise<Record<string, Hex>>,
+) {
   const client = getClient(config.chainId);
   if (!client) throw new Error(`client for chain not found for chainId: ${config.chainId}`);
 
   const name = `AaveApp${config.name}`;
-  const kind = AaveAppChainKind[config.chainKind];
+  const kind = AaveAppChainKind[chainKind];
   const {MAIN_ADMIN, SECONDARY_ADMIN, ...roots} = config.addresses;
   const all = await withImplementations(client, {
     ...roots,
-    ...(await fetchWiring(client, config)),
+    ...(await fetchWiring(client, chainKind, config, gateway)),
+    ...(await fetchChainKindWiring(client)),
     MAIN_ADMIN,
     SECONDARY_ADMIN,
   });
