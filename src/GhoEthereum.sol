@@ -40,12 +40,6 @@ library GhoEthereum {
   // https://etherscan.io/address/0x882285E62656b9623AF136Ce3078c6BdCc33F5E3
   address internal constant GSM_USDT = 0x882285E62656b9623AF136Ce3078c6BdCc33F5E3;
 
-  // https://etherscan.io/address/0xE5025A7c15a44283A0616567181587eE6A646D64
-  address internal constant GSM_USDC_FEE_STRATEGY = 0xE5025A7c15a44283A0616567181587eE6A646D64;
-
-  // https://etherscan.io/address/0xA4346AEa575fCf5777D32F419E5850E5c68B2329
-  address internal constant GSM_USDT_FEE_STRATEGY = 0xA4346AEa575fCf5777D32F419E5850E5c68B2329;
-
   // https://etherscan.io/address/0x00e89F4022FD13AD56e321D50612Eec598eF3b72
   address internal constant GSM_USDC_PRICE_STRATEGY = 0x00e89F4022FD13AD56e321D50612Eec598eF3b72;
 
@@ -59,6 +53,9 @@ library GhoEthereum {
   // https://etherscan.io/address/0x733AB16005c39d07FD3D9d1A350AA6768D10125b
   address internal constant GSM_USDT_ORACLE_SWAP_FREEZER =
     0x733AB16005c39d07FD3D9d1A350AA6768D10125b;
+
+  // https://etherscan.io/address/0xfb551Bfddc931FfCDDc63ac57f38AF971fB58218
+  address internal constant FEE_STRATEGY_FACTORY = 0xfb551Bfddc931FfCDDc63ac57f38AF971fB58218;
 
   // https://etherscan.io/address/0x54C58157DeF387A880AE62332D1445f03adbE7E9
   address internal constant GHO_RESERVE = 0x54C58157DeF387A880AE62332D1445f03adbE7E9;

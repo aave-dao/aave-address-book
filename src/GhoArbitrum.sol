@@ -30,9 +30,6 @@ library GhoArbitrum {
   // https://arbiscan.io/address/0x1aEe7A618B0CC687cCED9aB796e464062f1508CA
   address internal constant GSM_USDCn = 0x1aEe7A618B0CC687cCED9aB796e464062f1508CA;
 
-  // https://arbiscan.io/address/0x2169Bf2084bDb881587b3Cf6B24011E6AA091FdE
-  address internal constant GSM_USDCn_FEE_STRATEGY = 0x2169Bf2084bDb881587b3Cf6B24011E6AA091FdE;
-
   // https://arbiscan.io/address/0x4daF7FCe9EfcA48e9274b35b5A7B4639b0DdFCCa
   address internal constant GSM_USDCn_ORACLE_SWAP_FREEZER =
     0x4daF7FCe9EfcA48e9274b35b5A7B4639b0DdFCCa;
