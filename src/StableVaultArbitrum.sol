@@ -174,16 +174,19 @@ library StableVaultArbitrumGetters {
   ) internal pure returns (address[] memory strategies) {
     if (asset == StableVaultArbitrumAssets.GHO_UNDERLYING) {
       strategies = new address[](1);
+      // https://arbiscan.io/address/0xFfA8a407F067f44FB06DE7FAE075c8857346a94e
       strategies[0] = 0xFfA8a407F067f44FB06DE7FAE075c8857346a94e;
       return strategies;
     }
     if (asset == StableVaultArbitrumAssets.USDCn_UNDERLYING) {
       strategies = new address[](1);
+      // https://arbiscan.io/address/0x68f30a3f6b95c0E7c526D7C480590D86952C7fd9
       strategies[0] = 0x68f30a3f6b95c0E7c526D7C480590D86952C7fd9;
       return strategies;
     }
     if (asset == StableVaultArbitrumAssets.USDT_UNDERLYING) {
       strategies = new address[](1);
+      // https://arbiscan.io/address/0x03EE88c9769F2C61a93F1cbafFE89549A9405Df1
       strategies[0] = 0x03EE88c9769F2C61a93F1cbafFE89549A9405Df1;
       return strategies;
     }

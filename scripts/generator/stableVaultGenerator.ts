@@ -14,6 +14,7 @@ import {
   bytes32toAddress,
   generateJsConstants,
   generateSolidityConstants,
+  getExplorerLink,
   getImplementationStorageSlot,
   prefixWithGeneratedWarning,
   prefixWithPragma,
@@ -177,12 +178,19 @@ async function withImplementations(client: Client, addresses: Record<string, Hex
 }
 
 /** `getStrategiesForAsset(underlying)`, mirroring the Allocator getter; reverts for an asset that isn't listed. */
-function buildStrategiesGetter(name: string, assets: Record<string, StableVaultAsset>): string {
+function buildStrategiesGetter(
+  name: string,
+  chainId: number,
+  assets: Record<string, StableVaultAsset>,
+): string {
   const branches = Object.entries(assets).map(
     ([symbol, asset]) =>
       `    if (asset == ${name}Assets.${symbol}_UNDERLYING) {\n` +
       `      strategies = new address[](${asset.STRATEGIES.length});\n` +
-      asset.STRATEGIES.map((strategy, i) => `      strategies[${i}] = ${strategy};\n`).join('') +
+      asset.STRATEGIES.map(
+        (strategy, i) =>
+          `      // ${getExplorerLink(chainId, strategy)}\n      strategies[${i}] = ${strategy};\n`,
+      ).join('') +
       `      return strategies;\n` +
       `    }\n`,
   );
@@ -282,7 +290,7 @@ async function generateStableVault(
             `${name}Assets`,
           ) +
           '\n' +
-          buildStrategiesGetter(name, assets),
+          buildStrategiesGetter(name, config.chainId, assets),
       ),
     ),
   );
