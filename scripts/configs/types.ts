@@ -169,8 +169,7 @@ export enum StableVaultChainKind {
 }
 
 // Contracts nothing on-chain points to: the roots the generator starts from. Everything else (policies, wiring,
-// assets, implementations) is read from these on-chain. Role holders other than the two admins are out of scope:
-// they're indexed by the Stable Vault permissions book.
+// assets, implementations) is read from these on-chain. Role holders other than the two admins are out of scope.
 export type StableVaultCommonAddresses = {
   ACCESS_MANAGER: Hex;
   TRANSFER_HELPER: Hex;

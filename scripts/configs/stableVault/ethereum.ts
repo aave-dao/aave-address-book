@@ -1,7 +1,6 @@
 import {ChainId} from '@aave-dao/toolbox';
 import {StableVaultEarningConfig} from 'scripts/configs/types';
 
-// Source: https://github.com/aave/stable-vault deployments/prod/earning.json and config/deployment-config.prod.jsonc
 export const stableVaultEthereum: StableVaultEarningConfig = {
   name: 'Ethereum',
   chainId: ChainId.mainnet,

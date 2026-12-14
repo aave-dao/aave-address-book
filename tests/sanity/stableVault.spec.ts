@@ -40,8 +40,7 @@ const LIBRARIES = {
   StableVaultPreProdEthereum: addressBook.StableVaultPreProdEthereum,
 };
 
-// Identity checks only: every root belongs to its deployment. Role holders and permissions are covered by the
-// Stable Vault permissions book.
+// Identity checks only: every root belongs to its deployment, not its role holders or permissions.
 describe('stable vault', () => {
   for (const [name, lib] of Object.entries(LIBRARIES)) {
     const addresses = lib as unknown as Record<string, Hex> & {CHAIN_ID: number};
