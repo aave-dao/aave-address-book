@@ -1,0 +1,31 @@
+scripts/configs/aaveApp/arbitrum.ts
+  s_0b24878cb597e9::t_2ba48e03aa40b7 2,5
+scripts/configs/aaveApp/ethereum.ts
+  s_0b24878cb597e9::t_e891e47f24face 2,5
+scripts/configs/aaveApp/preProdArbitrum.ts
+  s_0b24878cb597e9::t_32cabf1b18f136 2,5
+scripts/configs/aaveApp/preProdEthereum.ts
+  s_0b24878cb597e9::t_66c0fb1f919a37 2,5
+scripts/configs/types.ts
+  s_0b24878cb597e9::t_97991004b434c4 206-217
+scripts/generateAddresses.ts
+  s_0b24878cb597e9::t_14bf848e3d319f 50-53,253-258
+scripts/generator/aaveAppGenerator.ts
+  s_0b24878cb597e9::t_ea7eaf38cabd55 4-10,86-92,95,106-125,127-129,141,196-219,224,228-229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6351d47d3ae0b2a25de3dedf91a64674cebc2126",
+  "prompts": {},
+  "sessions": {
+    "s_0b24878cb597e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "959e9161-c745-4b45-88d8-f4c0140cc96a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}
