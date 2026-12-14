@@ -18,8 +18,6 @@ const MODULE_IDS = {
   SINGLE_SIGNER_VALIDATION_MODULE: 'alchemy.single-signer-validation-module.1.0.0',
 };
 
-// Roots of the Stable Vault configs that are AccessManaged. The other roots (TRANSFER_HELPER, SWAPPER, the multicalls,
-// EARNING_CHAIN_STATE_PROVIDER and the ERC-4337 contracts) aren't.
 const ACCESS_MANAGED = [
   'POLICY_REGISTRY',
   'ASSET_REGISTRY',
@@ -40,7 +38,6 @@ const LIBRARIES = {
   StableVaultPreProdEthereum: addressBook.StableVaultPreProdEthereum,
 };
 
-// Identity checks only: every root belongs to its deployment, not its role holders or permissions.
 describe('stable vault', () => {
   for (const [name, lib] of Object.entries(LIBRARIES)) {
     const addresses = lib as unknown as Record<string, Hex> & {CHAIN_ID: number};

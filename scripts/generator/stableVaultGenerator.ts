@@ -20,7 +20,6 @@ import {
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
 
-// Constants typed with interfaces from src/common
 const INTERFACES: Record<string, {type: string; file: string}> = {
   ACCESS_MANAGER: {type: 'IAccessManager', file: 'IAccessManager.sol'},
   ACCOUNTING_CHAIN_GATEWAY: {type: 'IAccountingChainGateway', file: 'IAccountingChainGateway.sol'},
@@ -46,7 +45,6 @@ const INTERFACES: Record<string, {type: string; file: string}> = {
   },
 };
 
-// One adapter per earning chain: CHAIN_BALANCE_ORACLE_ADAPTER_<NAME>
 const CHAIN_BALANCE_ORACLE_ADAPTER = {
   type: 'IChainBalanceOracleAdapter',
   file: 'IChainBalanceOracleAdapter.sol',
@@ -55,8 +53,6 @@ const interfaceOf = (key: string) =>
   INTERFACES[key] ??
   (key.startsWith('CHAIN_BALANCE_ORACLE_ADAPTER_') ? CHAIN_BALANCE_ORACLE_ADAPTER : undefined);
 
-// PolicyRegistry ids, as constants in the Stable Vault contracts that look the policies up.
-// Unregistered ids return the zero address and are left out.
 const POLICY_IDS: Record<StableVaultChainKind, Record<string, Hex>> = {
   [StableVaultChainKind.Accounting]: {
     // StableVault.DEPOSIT_POLICY_ID
@@ -110,7 +106,6 @@ type StableVaultAsset = {
 const read = <T>(client: Client, address: Hex, functionName: string, args: unknown[] = []) =>
   readContract(client, {address, abi: ABI, functionName, args} as any) as Promise<T>;
 
-/** Contracts reachable from the roots on every chain: policies, gateway wiring, IOU token, a.DI controller. */
 async function fetchWiring(
   client: Client,
   kind: StableVaultChainKind,
@@ -133,7 +128,6 @@ async function fetchWiring(
   return wiring;
 }
 
-/** Accounting chain only: funds handler, ERC-4337 account stack, chain balance oracle adapters. */
 async function fetchAccountingWiring(
   client: Client,
   config: StableVaultAccountingConfig,
@@ -159,10 +153,6 @@ async function fetchAccountingWiring(
   return wiring;
 }
 
-/**
- * The registered assets of the AssetRegistry, trusted or not, keyed by symbol (`fixSymbol`, so USD₮0 is USDT), with every Allocator
- * strategy for the asset. The Allocator has no strategy type, so strategies are listed as they are, not classified.
- */
 async function fetchAssets(
   client: Client,
   config: StableVaultConfig,
@@ -188,7 +178,6 @@ async function fetchAssets(
   return assets;
 }
 
-/** `<KEY>_IMPL` for every contract behind an EIP-1967 proxy, placed right after it. */
 async function withImplementations(client: Client, addresses: Record<string, Hex>) {
   const out: Record<string, Hex> = {};
   for (const [key, value] of Object.entries(addresses)) {

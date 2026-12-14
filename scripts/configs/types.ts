@@ -162,14 +162,11 @@ export interface GhoAddresses<T extends Record<string, AddressInfo> = {}> {
   addresses: T;
 }
 
-// Matches `StableVaultChainKind` in src/common/StableVaultTypes.sol
 export enum StableVaultChainKind {
   Accounting = 0,
   Earning = 1,
 }
 
-// Contracts nothing on-chain points to: the roots the generator starts from. Everything else (policies, wiring,
-// assets, implementations) is read from these on-chain. Role holders other than the two admins are out of scope.
 export type StableVaultCommonAddresses = {
   ACCESS_MANAGER: Hex;
   TRANSFER_HELPER: Hex;
@@ -209,7 +206,6 @@ export type StableVaultConfig<T extends StableVaultCommonAddresses = StableVault
 };
 
 export type StableVaultAccountingConfig = StableVaultConfig<StableVaultAccountingChainAddresses> & {
-  // earning chains this accounting chain tracks, by name: CHAIN_BALANCE_ORACLE_ADAPTER_<NAME>
   earningChains: Record<string, number>;
 };
 

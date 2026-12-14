@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-// Stable Vault AssetRegistry. Generated from the verified ABI of the deployed contract (identical on prod and
-// pre-prod, Ethereum and Arbitrum).
 interface IAssetRegistry {
   struct AssetConfig {
     bool depositFromUserAllowed;

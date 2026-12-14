@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-// Stable Vault IouTokenManager. Generated from the verified ABI of the deployed contract (identical on prod and
-// pre-prod, Ethereum and Arbitrum).
 interface IIouTokenManager {
   error InsufficientLockedBalance();
   error InvalidDestinationChainId();

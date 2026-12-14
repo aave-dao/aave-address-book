@@ -1,10 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-// Stable Vault policy interfaces, generated from the verified ABIs of the deployed contracts
-// (identical on prod and pre-prod, Ethereum and Arbitrum).
-
-/// @dev Rate-limit bucket returned by the policies' limit getters.
 struct RateLimitBucket {
   uint128 capacity;
   uint128 refillRate;

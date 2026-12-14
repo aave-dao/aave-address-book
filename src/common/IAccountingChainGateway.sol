@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.8;
 
-// Stable Vault AccountingChainGateway. Generated from the verified ABI of the deployed contract (identical on prod and
-// pre-prod; Arbitrum only, the accounting chain).
 interface IAccountingChainGateway {
   type DataOnlyBridgeAdapterMode is uint8;
 

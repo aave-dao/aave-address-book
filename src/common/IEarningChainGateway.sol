@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.8;
 
-// Stable Vault EarningChainGateway. Generated from the verified ABI of the deployed contract (identical on prod and
-// pre-prod; Ethereum only, the earning chain).
 interface IEarningChainGateway {
   type DataOnlyBridgeAdapterMode is uint8;
 

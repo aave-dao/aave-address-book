@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-// Stable Vault IouToken. Generated from the verified ABI of the deployed contract (identical on prod and
-// pre-prod, Ethereum and Arbitrum).
 interface IIouToken {
   error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed);
   error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed);

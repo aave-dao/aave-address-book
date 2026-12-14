@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-// Stable Vault ChainlinkL2ChainBalanceOracleAdapter. Generated from the verified ABI of the deployed contract (identical on prod and
-// pre-prod; Arbitrum only, one per earning chain).
 interface IChainBalanceOracleAdapter {
   struct ChainBalance {
     uint256 balanceRay;

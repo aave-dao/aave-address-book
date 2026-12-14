@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
-// Stable Vault StableVault. Generated from the verified ABI of the deployed contract (identical on prod and
-// pre-prod; Arbitrum only, the accounting chain).
 interface IStableVault {
   struct SubVaultData {
     uint256 perSecondRate;
