@@ -57,7 +57,7 @@ const ABI = parseAbi([
   'function getSlippageVault() view returns (address)',
   'function getCrossChainController() view returns (address)',
   'function getChainBalanceOracleAdapter(uint256 chainId) view returns (address)',
-  'function getTrustedAssets() view returns (address[])',
+  'function getRegisteredAssets() view returns (address[])',
   'function getStrategiesForAsset(address asset) view returns (address[])',
   'function getOracleAdapterForAsset(address asset) view returns (address)',
   'function symbol() view returns (string)',
@@ -120,7 +120,7 @@ async function fetchWiring(client: Client, config: AaveAppAddresses): Promise<Re
 }
 
 /**
- * The trusted assets of the AssetRegistry, keyed by symbol (`fixSymbol`, so USD₮0 is USDT), with every Allocator
+ * The registered assets of the AssetRegistry, trusted or not, keyed by symbol (`fixSymbol`, so USD₮0 is USDT), with every Allocator
  * strategy for the asset. The Allocator has no strategy type, so strategies are listed as they are, not classified.
  */
 async function fetchAssets(
@@ -128,7 +128,7 @@ async function fetchAssets(
   config: AaveAppAddresses,
 ): Promise<Record<string, AaveAppAsset>> {
   const a = config.addresses;
-  const underlyings = await read<Hex[]>(client, a.ASSET_REGISTRY, 'getTrustedAssets');
+  const underlyings = await read<Hex[]>(client, a.ASSET_REGISTRY, 'getRegisteredAssets');
   const assets: Record<string, AaveAppAsset> = {};
   for (const underlying of underlyings) {
     const [symbol, decimals, oracleAdapter, strategies] = await Promise.all([
