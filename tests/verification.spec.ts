@@ -153,6 +153,10 @@ const knownErrors = {
   4217: {
     '0xC275a4243AfBF3Eeb4A6AB1D335F8A9cBb206F3F': true, // Governance Guardian Safe proxy, not on Tempo's Sourcify
     '0x0Bd931F734D4fA4F6e7566225Ce02B19996D8Ff4': true, // Chainlink emergency oracle, not on Tempo's Sourcify
+    '0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9': true, // V4 Security Council Safe proxy, not on Tempo's Sourcify
+    '0x66Ac7223048037826e12cef9a848199e31AEFabE': true, // Budget Incentive Safe proxy, not on Tempo's Sourcify
+    '0x9DE1d45e2786b03498289959203F25b29B4D1193': true, // TokenLogic Execution Safe proxy, not on Tempo's Sourcify
+    '0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D': true, // Merkl Distribution Safe proxy, not on Tempo's Sourcify
   },
   196: {
     '0x64768bE1b925Eb04a2Caa2E1F9ffEC2f959cAC9c': true, // PT_USDG_29OCT2026 A_TOKEN, not yet verified on explorer

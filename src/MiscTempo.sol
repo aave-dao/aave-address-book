@@ -2,7 +2,31 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >=0.6.0;
 
+import {IPoolAddressesProvider, IACLManager} from './Misc.sol';
 library MiscTempo {
   // https://explore.tempo.xyz/address/0xEB0682d148e874553008730f0686ea89db7DA412
   address internal constant TRANSPARENT_PROXY_FACTORY = 0xEB0682d148e874553008730f0686ea89db7DA412;
+
+  // https://explore.tempo.xyz/address/0x1847569b129f6f494E9Af445128601B084150834
+  IPoolAddressesProvider internal constant POOL_ADDRESSES_PROVIDER =
+    IPoolAddressesProvider(0x1847569b129f6f494E9Af445128601B084150834);
+
+  // https://explore.tempo.xyz/address/0xeD1706A278980ea6d12c2415cA2Fd538351a80F7
+  IACLManager internal constant ACL_MANAGER =
+    IACLManager(0xeD1706A278980ea6d12c2415cA2Fd538351a80F7);
+
+  // https://explore.tempo.xyz/address/0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9
+  address internal constant ACL_ADMIN = 0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9;
+
+  // https://explore.tempo.xyz/address/0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9
+  address internal constant V4_SECURITY_COUNCIL = 0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9;
+
+  // https://explore.tempo.xyz/address/0x66Ac7223048037826e12cef9a848199e31AEFabE
+  address internal constant BUDGET_INCENTIVE_SAFE = 0x66Ac7223048037826e12cef9a848199e31AEFabE;
+
+  // https://explore.tempo.xyz/address/0x9DE1d45e2786b03498289959203F25b29B4D1193
+  address internal constant TOKENLOGIC_EXECUTION_SAFE = 0x9DE1d45e2786b03498289959203F25b29B4D1193;
+
+  // https://explore.tempo.xyz/address/0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D
+  address internal constant MERKL_DISTRIBUTION_SAFE = 0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D;
 }
