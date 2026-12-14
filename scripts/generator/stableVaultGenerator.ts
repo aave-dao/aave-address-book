@@ -23,17 +23,37 @@ import {
 // Constants typed with interfaces from src/common
 const INTERFACES: Record<string, {type: string; file: string}> = {
   ACCESS_MANAGER: {type: 'IAccessManager', file: 'IAccessManager.sol'},
+  ACCOUNTING_CHAIN_GATEWAY: {type: 'IAccountingChainGateway', file: 'IAccountingChainGateway.sol'},
   ALLOCATOR: {type: 'IAllocator', file: 'IAllocator.sol'},
   ASSET_REGISTRY: {type: 'IAssetRegistry', file: 'IAssetRegistry.sol'},
+  CCIP_ADAPTER: {type: 'ICcipAdapter', file: 'ICcipAdapter.sol'},
+  CHAIN_BALANCE_ORACLE: {type: 'IChainBalanceOracle', file: 'IChainBalanceOracle.sol'},
+  DEPOSIT_POLICY: {type: 'IDepositPolicy', file: 'IStableVaultPolicies.sol'},
+  EARNING_CHAIN_GATEWAY: {type: 'IEarningChainGateway', file: 'IEarningChainGateway.sol'},
+  EARNING_CHAIN_STATE_PROVIDER: {
+    type: 'IEarningChainStateProvider',
+    file: 'IEarningChainStateProvider.sol',
+  },
+  FUNDS_BRIDGING_POLICY: {type: 'IFundsBridgingPolicy', file: 'IStableVaultPolicies.sol'},
+  FUNDS_HANDLER: {type: 'IFundsHandler', file: 'IFundsHandler.sol'},
+  IOU_TOKEN: {type: 'IIouToken', file: 'IIouToken.sol'},
+  IOU_TOKEN_MANAGER: {type: 'IIouTokenManager', file: 'IIouTokenManager.sol'},
   SLIPPAGE_COVERAGE_VAULT: {type: 'ISlippageCoverageVault', file: 'ISlippageCoverageVault.sol'},
   STABLE_VAULT: {type: 'IStableVault', file: 'IStableVault.sol'},
-  DEPOSIT_POLICY: {type: 'IDepositPolicy', file: 'IStableVaultPolicies.sol'},
-  FUNDS_BRIDGING_POLICY: {type: 'IFundsBridgingPolicy', file: 'IStableVaultPolicies.sol'},
   WITHDRAWAL_EXECUTION_POLICY: {
     type: 'IWithdrawalExecutionPolicy',
     file: 'IStableVaultPolicies.sol',
   },
 };
+
+// One adapter per earning chain: CHAIN_BALANCE_ORACLE_ADAPTER_<NAME>
+const CHAIN_BALANCE_ORACLE_ADAPTER = {
+  type: 'IChainBalanceOracleAdapter',
+  file: 'IChainBalanceOracleAdapter.sol',
+};
+const interfaceOf = (key: string) =>
+  INTERFACES[key] ??
+  (key.startsWith('CHAIN_BALANCE_ORACLE_ADAPTER_') ? CHAIN_BALANCE_ORACLE_ADAPTER : undefined);
 
 // PolicyRegistry ids, as constants in the Stable Vault contracts that look the policies up.
 // Unregistered ids return the zero address and are left out.
@@ -222,14 +242,14 @@ async function generateStableVault(
   const addresses: Addresses = Object.fromEntries(
     Object.entries(all).map(([key, value]) => [
       key,
-      INTERFACES[key] ? {value, type: INTERFACES[key].type} : value,
+      interfaceOf(key) ? {value, type: interfaceOf(key)!.type} : value,
     ]),
   );
   const interfaceImports = Object.entries(
     Object.keys(all)
-      .filter((k) => INTERFACES[k] && all[k] !== zeroAddress)
+      .filter((k) => interfaceOf(k) && all[k] !== zeroAddress)
       .reduce<Record<string, Set<string>>>((acc, k) => {
-        (acc[INTERFACES[k].file] ??= new Set()).add(INTERFACES[k].type);
+        (acc[interfaceOf(k)!.file] ??= new Set()).add(interfaceOf(k)!.type);
         return acc;
       }, {}),
   )

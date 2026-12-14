@@ -6,7 +6,12 @@ import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
 import {IAssetRegistry} from './common/IAssetRegistry.sol';
 import {IAllocator} from './common/IAllocator.sol';
+import {ICcipAdapter} from './common/ICcipAdapter.sol';
+import {IEarningChainGateway} from './common/IEarningChainGateway.sol';
+import {IEarningChainStateProvider} from './common/IEarningChainStateProvider.sol';
 import {IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
+import {IIouTokenManager} from './common/IIouTokenManager.sol';
+import {IIouToken} from './common/IIouToken.sol';
 import {ISlippageCoverageVault} from './common/ISlippageCoverageVault.sol';
 
 library StableVaultEthereum {
@@ -45,7 +50,8 @@ library StableVaultEthereum {
   address internal constant SWAPPER = 0x097dC08F9db46C4B693Ca7FD292b3dDedDA92993;
 
   // https://etherscan.io/address/0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072
-  address internal constant CCIP_ADAPTER = 0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072;
+  ICcipAdapter internal constant CCIP_ADAPTER =
+    ICcipAdapter(0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072);
 
   // https://etherscan.io/address/0xa9DCDEC8eC46e76eb33552e823b50A992b670443
   address internal constant ADI_ADAPTER = 0xa9DCDEC8eC46e76eb33552e823b50A992b670443;
@@ -57,14 +63,15 @@ library StableVaultEthereum {
   address internal constant DISABLER_MULTICALL = 0x481AF6B96c4565392C53E0546109E368Bb67007e;
 
   // https://etherscan.io/address/0xe8170C6819978511131BfCA0482C83615bfFf69F
-  address internal constant EARNING_CHAIN_GATEWAY = 0xe8170C6819978511131BfCA0482C83615bfFf69F;
+  IEarningChainGateway internal constant EARNING_CHAIN_GATEWAY =
+    IEarningChainGateway(0xe8170C6819978511131BfCA0482C83615bfFf69F);
 
   // https://etherscan.io/address/0xe4dba4d6a4A552A4e2296e959C8B46A3f73C2A21
   address internal constant EARNING_CHAIN_GATEWAY_IMPL = 0xe4dba4d6a4A552A4e2296e959C8B46A3f73C2A21;
 
   // https://etherscan.io/address/0x16b14635AcbC44Ac263431CfAD1ecf545608db08
-  address internal constant EARNING_CHAIN_STATE_PROVIDER =
-    0x16b14635AcbC44Ac263431CfAD1ecf545608db08;
+  IEarningChainStateProvider internal constant EARNING_CHAIN_STATE_PROVIDER =
+    IEarningChainStateProvider(0x16b14635AcbC44Ac263431CfAD1ecf545608db08);
 
   // https://etherscan.io/address/0x5A955942199f1130Ce114c3BDFcad84506D871d0
   address internal constant EARNING_CHAIN_STATE_PROVIDER_IMPL =
@@ -79,13 +86,14 @@ library StableVaultEthereum {
     IFundsBridgingPolicy(0xb2696bFCcF4e8aD2ab5752436C7dd5691F7FaF8C);
 
   // https://etherscan.io/address/0xd966E10b28e923Ef2e96c35043691F390c375f06
-  address internal constant IOU_TOKEN_MANAGER = 0xd966E10b28e923Ef2e96c35043691F390c375f06;
+  IIouTokenManager internal constant IOU_TOKEN_MANAGER =
+    IIouTokenManager(0xd966E10b28e923Ef2e96c35043691F390c375f06);
 
   // https://etherscan.io/address/0xa0839b14D0D6a34c778Dd1e00f0B4D457484D4dA
   address internal constant IOU_TOKEN_MANAGER_IMPL = 0xa0839b14D0D6a34c778Dd1e00f0B4D457484D4dA;
 
   // https://etherscan.io/address/0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A
-  address internal constant IOU_TOKEN = 0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A;
+  IIouToken internal constant IOU_TOKEN = IIouToken(0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A);
 
   // https://etherscan.io/address/0xD9A3D38fAef0ac716e1a7e50A2C3aF6B0337c209
   ISlippageCoverageVault internal constant SLIPPAGE_COVERAGE_VAULT =

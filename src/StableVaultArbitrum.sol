@@ -6,9 +6,16 @@ import {StableVaultChainKind} from './common/StableVaultTypes.sol';
 import {IAccessManager} from './common/IAccessManager.sol';
 import {IAssetRegistry} from './common/IAssetRegistry.sol';
 import {IAllocator} from './common/IAllocator.sol';
+import {ICcipAdapter} from './common/ICcipAdapter.sol';
 import {IStableVault} from './common/IStableVault.sol';
+import {IAccountingChainGateway} from './common/IAccountingChainGateway.sol';
+import {IChainBalanceOracle} from './common/IChainBalanceOracle.sol';
 import {IDepositPolicy, IWithdrawalExecutionPolicy, IFundsBridgingPolicy} from './common/IStableVaultPolicies.sol';
+import {IIouTokenManager} from './common/IIouTokenManager.sol';
+import {IIouToken} from './common/IIouToken.sol';
 import {ISlippageCoverageVault} from './common/ISlippageCoverageVault.sol';
+import {IFundsHandler} from './common/IFundsHandler.sol';
+import {IChainBalanceOracleAdapter} from './common/IChainBalanceOracleAdapter.sol';
 
 library StableVaultArbitrum {
   StableVaultChainKind internal constant CHAIN_KIND = StableVaultChainKind.Accounting;
@@ -46,7 +53,8 @@ library StableVaultArbitrum {
   address internal constant SWAPPER = 0x097dC08F9db46C4B693Ca7FD292b3dDedDA92993;
 
   // https://arbiscan.io/address/0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072
-  address internal constant CCIP_ADAPTER = 0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072;
+  ICcipAdapter internal constant CCIP_ADAPTER =
+    ICcipAdapter(0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072);
 
   // https://arbiscan.io/address/0xa9DCDEC8eC46e76eb33552e823b50A992b670443
   address internal constant ADI_ADAPTER = 0xa9DCDEC8eC46e76eb33552e823b50A992b670443;
@@ -65,14 +73,16 @@ library StableVaultArbitrum {
   address internal constant STABLE_VAULT_IMPL = 0xe4dba4d6a4A552A4e2296e959C8B46A3f73C2A21;
 
   // https://arbiscan.io/address/0xe8170C6819978511131BfCA0482C83615bfFf69F
-  address internal constant ACCOUNTING_CHAIN_GATEWAY = 0xe8170C6819978511131BfCA0482C83615bfFf69F;
+  IAccountingChainGateway internal constant ACCOUNTING_CHAIN_GATEWAY =
+    IAccountingChainGateway(0xe8170C6819978511131BfCA0482C83615bfFf69F);
 
   // https://arbiscan.io/address/0x5A955942199f1130Ce114c3BDFcad84506D871d0
   address internal constant ACCOUNTING_CHAIN_GATEWAY_IMPL =
     0x5A955942199f1130Ce114c3BDFcad84506D871d0;
 
   // https://arbiscan.io/address/0x3ef4c44265EcAfB04Ecc80E1d7555802e10545f7
-  address internal constant CHAIN_BALANCE_ORACLE = 0x3ef4c44265EcAfB04Ecc80E1d7555802e10545f7;
+  IChainBalanceOracle internal constant CHAIN_BALANCE_ORACLE =
+    IChainBalanceOracle(0x3ef4c44265EcAfB04Ecc80E1d7555802e10545f7);
 
   // https://arbiscan.io/address/0x54a986ef3e1125662ff707BFcD8D1AeB36E4601D
   address internal constant CHAIN_BALANCE_ORACLE_IMPL = 0x54a986ef3e1125662ff707BFcD8D1AeB36E4601D;
@@ -105,13 +115,14 @@ library StableVaultArbitrum {
     IFundsBridgingPolicy(0xb2696bFCcF4e8aD2ab5752436C7dd5691F7FaF8C);
 
   // https://arbiscan.io/address/0xd966E10b28e923Ef2e96c35043691F390c375f06
-  address internal constant IOU_TOKEN_MANAGER = 0xd966E10b28e923Ef2e96c35043691F390c375f06;
+  IIouTokenManager internal constant IOU_TOKEN_MANAGER =
+    IIouTokenManager(0xd966E10b28e923Ef2e96c35043691F390c375f06);
 
   // https://arbiscan.io/address/0xa0839b14D0D6a34c778Dd1e00f0B4D457484D4dA
   address internal constant IOU_TOKEN_MANAGER_IMPL = 0xa0839b14D0D6a34c778Dd1e00f0B4D457484D4dA;
 
   // https://arbiscan.io/address/0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A
-  address internal constant IOU_TOKEN = 0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A;
+  IIouToken internal constant IOU_TOKEN = IIouToken(0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A);
 
   // https://arbiscan.io/address/0xD9A3D38fAef0ac716e1a7e50A2C3aF6B0337c209
   ISlippageCoverageVault internal constant SLIPPAGE_COVERAGE_VAULT =
@@ -125,7 +136,8 @@ library StableVaultArbitrum {
     0x3e1fa4E74CEd5bD49804e161F7290c950236c25a;
 
   // https://arbiscan.io/address/0x6fBa394510293CCafde9fEc014469EB32abcEC7E
-  address internal constant FUNDS_HANDLER = 0x6fBa394510293CCafde9fEc014469EB32abcEC7E;
+  IFundsHandler internal constant FUNDS_HANDLER =
+    IFundsHandler(0x6fBa394510293CCafde9fEc014469EB32abcEC7E);
 
   // https://arbiscan.io/address/0x0aA3fEDD43b698dc375367a676711f06749374Db
   address internal constant FUNDS_HANDLER_IMPL = 0x0aA3fEDD43b698dc375367a676711f06749374Db;
@@ -141,8 +153,8 @@ library StableVaultArbitrum {
     0x00000000000099DE0BF6fA90dEB851E2A2df7d83;
 
   // https://arbiscan.io/address/0x2D66F350C0Bb2159fAE9B1a04B71A6d41FFfB39C
-  address internal constant CHAIN_BALANCE_ORACLE_ADAPTER_ETHEREUM =
-    0x2D66F350C0Bb2159fAE9B1a04B71A6d41FFfB39C;
+  IChainBalanceOracleAdapter internal constant CHAIN_BALANCE_ORACLE_ADAPTER_ETHEREUM =
+    IChainBalanceOracleAdapter(0x2D66F350C0Bb2159fAE9B1a04B71A6d41FFfB39C);
 
   // https://arbiscan.io/address/0xadf71875E1897c2cF176a35C60aac3398D5e9C3F
   address internal constant MAIN_ADMIN = 0xadf71875E1897c2cF176a35C60aac3398D5e9C3F;
