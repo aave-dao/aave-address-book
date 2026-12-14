@@ -149,9 +149,6 @@ library AaveAppArbitrumAssets {
 
   uint8 internal constant GHO_DECIMALS = 18;
 
-  // https://arbiscan.io/address/0xFfA8a407F067f44FB06DE7FAE075c8857346a94e
-  address internal constant GHO_ATOKEN_VAULT = 0xFfA8a407F067f44FB06DE7FAE075c8857346a94e;
-
   // https://arbiscan.io/address/0x4d888D4A38B92df0112D3f8b3B64f59a7c553341
   address internal constant GHO_PRICE_ORACLE_ADAPTER = 0x4d888D4A38B92df0112D3f8b3B64f59a7c553341;
 
@@ -159,9 +156,6 @@ library AaveAppArbitrumAssets {
   address internal constant USDCn_UNDERLYING = 0xaf88d065e77c8cC2239327C5EDb3A432268e5831;
 
   uint8 internal constant USDCn_DECIMALS = 6;
-
-  // https://arbiscan.io/address/0x68f30a3f6b95c0E7c526D7C480590D86952C7fd9
-  address internal constant USDCn_ATOKEN_VAULT = 0x68f30a3f6b95c0E7c526D7C480590D86952C7fd9;
 
   // https://arbiscan.io/address/0x2bE8B25Ed0e5728F8dd1Bf7ffC2FBC33FA27F28d
   address internal constant USDCn_PRICE_ORACLE_ADAPTER = 0x2bE8B25Ed0e5728F8dd1Bf7ffC2FBC33FA27F28d;
@@ -171,9 +165,28 @@ library AaveAppArbitrumAssets {
 
   uint8 internal constant USDT_DECIMALS = 6;
 
-  // https://arbiscan.io/address/0x03EE88c9769F2C61a93F1cbafFE89549A9405Df1
-  address internal constant USDT_ATOKEN_VAULT = 0x03EE88c9769F2C61a93F1cbafFE89549A9405Df1;
-
   // https://arbiscan.io/address/0xA8386A27aC7434604eE8b607F1396133A126978B
   address internal constant USDT_PRICE_ORACLE_ADAPTER = 0xA8386A27aC7434604eE8b607F1396133A126978B;
+}
+library AaveAppArbitrumGetters {
+  function getStrategiesForAsset(
+    address asset
+  ) internal pure returns (address[] memory strategies) {
+    if (asset == AaveAppArbitrumAssets.GHO_UNDERLYING) {
+      strategies = new address[](1);
+      strategies[0] = 0xFfA8a407F067f44FB06DE7FAE075c8857346a94e;
+      return strategies;
+    }
+    if (asset == AaveAppArbitrumAssets.USDCn_UNDERLYING) {
+      strategies = new address[](1);
+      strategies[0] = 0x68f30a3f6b95c0E7c526D7C480590D86952C7fd9;
+      return strategies;
+    }
+    if (asset == AaveAppArbitrumAssets.USDT_UNDERLYING) {
+      strategies = new address[](1);
+      strategies[0] = 0x03EE88c9769F2C61a93F1cbafFE89549A9405Df1;
+      return strategies;
+    }
+    revert('AaveAppArbitrumGetters: unknown asset');
+  }
 }

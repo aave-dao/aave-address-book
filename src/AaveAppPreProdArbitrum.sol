@@ -149,9 +149,6 @@ library AaveAppPreProdArbitrumAssets {
 
   uint8 internal constant GHO_DECIMALS = 18;
 
-  // https://arbiscan.io/address/0xCcBBA93342f1b30fE82bdc991d1279dAdf4a4B90
-  address internal constant GHO_ATOKEN_VAULT = 0xCcBBA93342f1b30fE82bdc991d1279dAdf4a4B90;
-
   // https://arbiscan.io/address/0xAec86820AF33098538246D61c75BDbCCa7E032EE
   address internal constant GHO_PRICE_ORACLE_ADAPTER = 0xAec86820AF33098538246D61c75BDbCCa7E032EE;
 
@@ -159,9 +156,6 @@ library AaveAppPreProdArbitrumAssets {
   address internal constant USDCn_UNDERLYING = 0xaf88d065e77c8cC2239327C5EDb3A432268e5831;
 
   uint8 internal constant USDCn_DECIMALS = 6;
-
-  // https://arbiscan.io/address/0x035bDeeA7963B7Af85B2bBC635BB91CA1d3E1116
-  address internal constant USDCn_ATOKEN_VAULT = 0x035bDeeA7963B7Af85B2bBC635BB91CA1d3E1116;
 
   // https://arbiscan.io/address/0xac6cE7600DD7a1Ed19658Fe40883f88f13541Ffe
   address internal constant USDCn_PRICE_ORACLE_ADAPTER = 0xac6cE7600DD7a1Ed19658Fe40883f88f13541Ffe;
@@ -171,9 +165,31 @@ library AaveAppPreProdArbitrumAssets {
 
   uint8 internal constant USDT_DECIMALS = 6;
 
-  // https://arbiscan.io/address/0x51828daBf24a268b4dbFc0CE486c146bBFD3F51F
-  address internal constant USDT_ATOKEN_VAULT = 0x51828daBf24a268b4dbFc0CE486c146bBFD3F51F;
-
   // https://arbiscan.io/address/0x4e554E42E7dE537FA166e105688E964623E8A26c
   address internal constant USDT_PRICE_ORACLE_ADAPTER = 0x4e554E42E7dE537FA166e105688E964623E8A26c;
+}
+library AaveAppPreProdArbitrumGetters {
+  function getStrategiesForAsset(
+    address asset
+  ) internal pure returns (address[] memory strategies) {
+    if (asset == AaveAppPreProdArbitrumAssets.GHO_UNDERLYING) {
+      strategies = new address[](2);
+      strategies[0] = 0xCcBBA93342f1b30fE82bdc991d1279dAdf4a4B90;
+      strategies[1] = 0xD089B4cb88Dacf4e27be869A00e9f7e2E3C18193;
+      return strategies;
+    }
+    if (asset == AaveAppPreProdArbitrumAssets.USDCn_UNDERLYING) {
+      strategies = new address[](2);
+      strategies[0] = 0x035bDeeA7963B7Af85B2bBC635BB91CA1d3E1116;
+      strategies[1] = 0x7F6501d3B98eE91f9b9535E4b0ac710Fb0f9e0bc;
+      return strategies;
+    }
+    if (asset == AaveAppPreProdArbitrumAssets.USDT_UNDERLYING) {
+      strategies = new address[](2);
+      strategies[0] = 0x51828daBf24a268b4dbFc0CE486c146bBFD3F51F;
+      strategies[1] = 0xa6D12574eFB239FC1D2099732bd8b5dC6306897F;
+      return strategies;
+    }
+    revert('AaveAppPreProdArbitrumGetters: unknown asset');
+  }
 }

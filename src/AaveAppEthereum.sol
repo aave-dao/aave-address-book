@@ -113,9 +113,6 @@ library AaveAppEthereumAssets {
 
   uint8 internal constant USDC_DECIMALS = 6;
 
-  // https://etherscan.io/address/0x53485973Afb5F11dfC304776fe762A5F944353C7
-  address internal constant USDC_ATOKEN_VAULT = 0x53485973Afb5F11dfC304776fe762A5F944353C7;
-
   // https://etherscan.io/address/0x10fA07E9F6696474E399381E6C0131C7A698ea12
   address internal constant USDC_PRICE_ORACLE_ADAPTER = 0x10fA07E9F6696474E399381E6C0131C7A698ea12;
 
@@ -124,9 +121,28 @@ library AaveAppEthereumAssets {
 
   uint8 internal constant USDT_DECIMALS = 6;
 
-  // https://etherscan.io/address/0x415E5Ac92aA395427cc287f0510f3a7BeAaC9CaF
-  address internal constant USDT_ATOKEN_VAULT = 0x415E5Ac92aA395427cc287f0510f3a7BeAaC9CaF;
-
   // https://etherscan.io/address/0x12dAD4aAb87243171842261Fd2FAE597d7601C06
   address internal constant USDT_PRICE_ORACLE_ADAPTER = 0x12dAD4aAb87243171842261Fd2FAE597d7601C06;
+}
+library AaveAppEthereumGetters {
+  function getStrategiesForAsset(
+    address asset
+  ) internal pure returns (address[] memory strategies) {
+    if (asset == AaveAppEthereumAssets.GHO_UNDERLYING) {
+      strategies = new address[](1);
+      strategies[0] = 0xE1753F2e00940cC31213dd92013cF019DFE4ca1d;
+      return strategies;
+    }
+    if (asset == AaveAppEthereumAssets.USDC_UNDERLYING) {
+      strategies = new address[](1);
+      strategies[0] = 0x53485973Afb5F11dfC304776fe762A5F944353C7;
+      return strategies;
+    }
+    if (asset == AaveAppEthereumAssets.USDT_UNDERLYING) {
+      strategies = new address[](1);
+      strategies[0] = 0x415E5Ac92aA395427cc287f0510f3a7BeAaC9CaF;
+      return strategies;
+    }
+    revert('AaveAppEthereumGetters: unknown asset');
+  }
 }

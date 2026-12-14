@@ -60,7 +60,6 @@ const ABI = parseAbi([
   'function getTrustedAssets() view returns (address[])',
   'function getStrategiesForAsset(address asset) view returns (address[])',
   'function getOracleAdapterForAsset(address asset) view returns (address)',
-  'function ATOKEN() view returns (address)',
   'function symbol() view returns (string)',
   'function decimals() view returns (uint8)',
   'function ENTRY_POINT() view returns (address)',
@@ -71,8 +70,8 @@ const ABI = parseAbi([
 type AaveAppAsset = {
   decimals: number;
   UNDERLYING: Hex;
-  ATOKEN_VAULT?: Hex;
   PRICE_ORACLE_ADAPTER: Hex;
+  STRATEGIES: Hex[];
 };
 
 const read = <T>(client: Client, address: Hex, functionName: string, args: unknown[] = []) =>
@@ -121,8 +120,8 @@ async function fetchWiring(client: Client, config: AaveAppAddresses): Promise<Re
 }
 
 /**
- * The trusted assets of the AssetRegistry, keyed by symbol (`fixSymbol`, so USD₮0 is USDT). The aToken vault is the
- * Allocator strategy for the asset that exposes `ATOKEN()`; other strategies (e.g. sGHO) are skipped.
+ * The trusted assets of the AssetRegistry, keyed by symbol (`fixSymbol`, so USD₮0 is USDT), with every Allocator
+ * strategy for the asset. The Allocator has no strategy type, so strategies are listed as they are, not classified.
  */
 async function fetchAssets(
   client: Client,
@@ -138,21 +137,12 @@ async function fetchAssets(
       read<Hex>(client, a.PRICE_ORACLE, 'getOracleAdapterForAsset', [underlying]),
       read<Hex[]>(client, a.ALLOCATOR, 'getStrategiesForAsset', [underlying]),
     ]);
-    const vaults: Hex[] = [];
-    for (const strategy of strategies) {
-      try {
-        await read<Hex>(client, strategy, 'ATOKEN');
-        vaults.push(strategy);
-      } catch {}
-    }
-    if (vaults.length > 1)
-      throw new Error(`${config.name}: several aToken vaults for ${symbol}: ${vaults}`);
 
     assets[fixSymbol(symbol, underlying)] = {
       decimals: Number(decimals),
       UNDERLYING: getAddress(underlying),
-      ...(vaults[0] ? {ATOKEN_VAULT: getAddress(vaults[0])} : {}),
       PRICE_ORACLE_ADAPTER: getAddress(oracleAdapter),
+      STRATEGIES: strategies.map((strategy) => getAddress(strategy)),
     };
   }
   return assets;
@@ -168,6 +158,26 @@ async function withImplementations(client: Client, addresses: Record<string, Hex
     if (impl !== zeroAddress) out[`${key}_IMPL`] = impl;
   }
   return out;
+}
+
+/** `getStrategiesForAsset(underlying)`, mirroring the Allocator getter; reverts for an asset that isn't listed. */
+function buildStrategiesGetter(name: string, assets: Record<string, AaveAppAsset>): string {
+  const branches = Object.entries(assets).map(
+    ([symbol, asset]) =>
+      `    if (asset == ${name}Assets.${symbol}_UNDERLYING) {\n` +
+      `      strategies = new address[](${asset.STRATEGIES.length});\n` +
+      asset.STRATEGIES.map((strategy, i) => `      strategies[${i}] = ${strategy};\n`).join('') +
+      `      return strategies;\n` +
+      `    }\n`,
+  );
+  return (
+    `library ${name}Getters {\n` +
+    `  function getStrategiesForAsset(address asset) internal pure returns (address[] memory strategies) {\n` +
+    branches.join('') +
+    `    revert('${name}Getters: unknown asset');\n` +
+    `  }\n` +
+    `}\n`
+  );
 }
 
 export async function generateAaveApp(config: AaveAppAddresses) {
@@ -206,7 +216,6 @@ export async function generateAaveApp(config: AaveAppAddresses) {
   for (const [symbol, asset] of Object.entries(assets)) {
     assetConstants[`${symbol}_UNDERLYING`] = asset.UNDERLYING;
     assetConstants[`${symbol}_DECIMALS`] = {value: asset.decimals, type: 'uint8'};
-    if (asset.ATOKEN_VAULT) assetConstants[`${symbol}_ATOKEN_VAULT`] = asset.ATOKEN_VAULT;
     assetConstants[`${symbol}_PRICE_ORACLE_ADAPTER`] = asset.PRICE_ORACLE_ADAPTER;
   }
 
@@ -231,7 +240,9 @@ export async function generateAaveApp(config: AaveAppAddresses) {
               addresses: assetConstants as Addresses,
             }),
             `${name}Assets`,
-          ),
+          ) +
+          '\n' +
+          buildStrategiesGetter(name, assets),
       ),
     ),
   );
