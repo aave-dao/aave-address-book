@@ -1,0 +1,39 @@
+scripts/configs/stableVault/arbitrum.ts
+  s_0b24878cb597e9::t_9198f15a568471 2,5
+scripts/configs/stableVault/ethereum.ts
+  s_0b24878cb597e9::t_b59750a940ca0e 2,5
+scripts/configs/stableVault/preProdArbitrum.ts
+  s_0b24878cb597e9::t_9b5ba8cb03e60e 2,5
+scripts/configs/stableVault/preProdEthereum.ts
+  s_0b24878cb597e9::t_22ab440300eefb 2,5
+scripts/configs/types.ts
+  s_0b24878cb597e9::t_ce0492b1bf2985 165-166,174,190,201,206,212,217
+scripts/generateAddresses.ts
+  s_0b24878cb597e9::t_3515b8a73527da 51-57,253-257,328
+scripts/generator/stableVaultGenerator.ts
+  s_0b24878cb597e9::t_21a11b557a7d45 5-8,26-31,36-37,50,79,92-93,115,144-145,148,180,199-201,208-210,217-219,226-227,266,271
+src/common/IAccessManager.sol
+  s_0b24878cb597e9::t_547af4530b5914 4
+src/common/IStableVaultPolicies.sol
+  s_0b24878cb597e9::t_007228fd14b50f 4
+src/common/StableVaultTypes.sol
+  s_0b24878cb597e9::t_141723d9d80852 4,7
+tests/sanity/stableVault.spec.ts
+  s_0b24878cb597e9::t_d196d87c35d029 21,37-40,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ba2d4a576b717d40cf66854274e316c27d92899c",
+  "prompts": {},
+  "sessions": {
+    "s_0b24878cb597e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "959e9161-c745-4b45-88d8-f4c0140cc96a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}
