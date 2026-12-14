@@ -1,20 +1,22 @@
+import {Effect} from 'effect';
 import {Address, Client, getContract} from 'viem';
-import {IPool_ABI} from 'src/ts/abis/IPool';
+import {rpcCall} from '@aave-effect/chains';
+import {IPool_ABI} from '@aave-effect/aave';
+import {bitmapToIndexes} from '@aave-effect/evm';
 import {Addresses, EMode, ReserveData} from 'scripts/configs/types';
 import {generateSolidityConstants, wrapIntoSolidityLibrary} from 'scripts/generator/utils';
-import {bitmapToIndexes} from '@aave-dao/toolbox';
 import {fixSymbol} from 'scripts/generator/assetsLibraryGenerator';
 
 /**
  * As eModes are stores in a mapping there is no easy way to fetch "all eModes"
  * Therefore we fetch one after another and simply assume there is no gap > n
  */
-export async function fetchEModes(
+export const fetchEModes = Effect.fn('fetchEModes')(function* (
   client: Client,
   poolAddress: Address,
   reserveData: ReserveData[],
 ) {
-  const poolContract = getContract({address: poolAddress, abi: IPool_ABI, client});
+  const pool = getContract({address: poolAddress, abi: IPool_ABI, client}).read;
 
   const eModes = new Map<
     number,
@@ -23,30 +25,36 @@ export async function fetchEModes(
   let i = 1;
   let emptyCount = 0;
   while (true) {
-    const eModeData = await poolContract.read.getEModeCategoryCollateralConfig([i]);
+    const id = i;
+    const eModeData = yield* rpcCall(`eMode ${id} collateral config`, () =>
+      pool.getEModeCategoryCollateralConfig([id]),
+    );
     if (eModeData.liquidationThreshold === 0) {
       emptyCount++;
     } else {
-      const [collateralBitmap, borrowableBitmap] = await Promise.all([
-        poolContract.read.getEModeCategoryCollateralBitmap([i]),
-        poolContract.read.getEModeCategoryBorrowableBitmap([i]),
-      ]);
-      let ltvzeroBitmap = 0n;
-      try {
-        ltvzeroBitmap = await poolContract.read.getEModeCategoryLtvzeroBitmap([i]);
-      } catch (e) {
-        console.log(`Error fetching ltvzeroBitmap for eMode ${i}, pool ${poolAddress}`);
-      }
-      const collaterals = bitmapToIndexes(collateralBitmap).map(
-        (id) => reserveData.find((r) => r.id === id)!,
+      const [collateralBitmap, borrowableBitmap] = yield* Effect.all(
+        [
+          rpcCall(`eMode ${id} collateral bitmap`, () => pool.getEModeCategoryCollateralBitmap([id])),
+          rpcCall(`eMode ${id} borrowable bitmap`, () => pool.getEModeCategoryBorrowableBitmap([id])),
+        ],
+        {concurrency: 'unbounded'},
       );
-      const borrowables = bitmapToIndexes(borrowableBitmap).map(
-        (id) => reserveData.find((r) => r.id === id)!,
+      const ltvzeroBitmap = yield* rpcCall(`eMode ${id} ltvzero bitmap`, () =>
+        pool.getEModeCategoryLtvzeroBitmap([id]),
+      ).pipe(
+        Effect.catch(() =>
+          Effect.as(
+            Effect.log(`Error fetching ltvzeroBitmap for eMode ${id}, pool ${poolAddress}`),
+            0n,
+          ),
+        ),
       );
-      const ltvzeros = bitmapToIndexes(ltvzeroBitmap).map(
-        (id) => reserveData.find((r) => r.id === id)!,
-      );
-      eModes.set(i, {
+      const reservesOf = (bitmap: bigint) =>
+        bitmapToIndexes(bitmap).map((reserveId) => reserveData.find((r) => r.id === reserveId)!);
+      const collaterals = reservesOf(collateralBitmap);
+      const borrowables = reservesOf(borrowableBitmap);
+      const ltvzeros = reservesOf(ltvzeroBitmap);
+      eModes.set(id, {
         label: `${collaterals.map((a) => fixSymbol(a.symbol, a.UNDERLYING))} / ${borrowables.map((a) => fixSymbol(a.symbol, a.UNDERLYING))}`,
         collateralBitmap,
         collateralAssets: collaterals.map((a) => a.UNDERLYING),
@@ -61,7 +69,7 @@ export async function fetchEModes(
     i++;
   }
   return eModes;
-}
+});
 
 export function generateEmodeLibrary(
   chainId: number,

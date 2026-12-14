@@ -1,6 +1,6 @@
 import {describe, it, expect} from 'vitest';
 import {getContract} from 'viem';
-import {getClient} from 'scripts/clients';
+import {getClient} from 'tests/clients';
 import {AaveSafetyModule, GhoEthereum} from 'src/ts/AaveAddressBook';
 import {IStkAaveToken_ABI} from 'src/ts/abis/IStkAaveToken';
 

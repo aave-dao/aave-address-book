@@ -1,4 +1,4 @@
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 import {PoolConfig} from 'scripts/configs/types';
 
 export const metisProtoV3: PoolConfig = {

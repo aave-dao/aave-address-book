@@ -1,21 +1,18 @@
+import {Effect} from 'effect';
 import {Address, Client, getContract} from 'viem';
-import {IPool_ABI} from 'src/ts/abis/IPool';
+import {rpcCall} from '@aave-effect/chains';
+import {IPool_ABI} from '@aave-effect/aave';
 
-export async function fetchExternalPoolLibraries(client: Client, poolAddress: Address) {
-  const poolContract = getContract({address: poolAddress, abi: IPool_ABI, client});
-  const [FLASHLOAN_LOGIC, BORROW_LOGIC, LIQUIDATION_LOGIC, POOL_LOGIC, SUPPLY_LOGIC] =
-    await Promise.all([
-      poolContract.read.getFlashLoanLogic(),
-      poolContract.read.getBorrowLogic(),
-      poolContract.read.getLiquidationLogic(),
-      poolContract.read.getPoolLogic(),
-      poolContract.read.getSupplyLogic(),
-    ]);
-  return {
-    FLASHLOAN_LOGIC,
-    BORROW_LOGIC,
-    LIQUIDATION_LOGIC,
-    POOL_LOGIC,
-    SUPPLY_LOGIC,
-  };
-}
+export const fetchExternalPoolLibraries = (client: Client, poolAddress: Address) => {
+  const pool = getContract({address: poolAddress, abi: IPool_ABI, client}).read;
+  return Effect.all(
+    {
+      FLASHLOAN_LOGIC: rpcCall('getFlashLoanLogic', () => pool.getFlashLoanLogic()),
+      BORROW_LOGIC: rpcCall('getBorrowLogic', () => pool.getBorrowLogic()),
+      LIQUIDATION_LOGIC: rpcCall('getLiquidationLogic', () => pool.getLiquidationLogic()),
+      POOL_LOGIC: rpcCall('getPoolLogic', () => pool.getPoolLogic()),
+      SUPPLY_LOGIC: rpcCall('getSupplyLogic', () => pool.getSupplyLogic()),
+    },
+    {concurrency: 'unbounded'},
+  );
+};

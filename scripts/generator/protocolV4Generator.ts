@@ -1,6 +1,8 @@
-import {appendFileSync, writeFileSync} from 'fs';
+import {Effect, FileSystem} from 'effect';
+import {Rpc} from '@aave-effect/chains';
 import {Hex, zeroAddress} from 'viem';
 import {Addresses, V4Config} from 'scripts/configs/types';
+import {GeneratorError} from 'scripts/errors';
 import {
   generateJsConstants,
   generateJsObject,
@@ -10,11 +12,16 @@ import {
   prefixWithPragma,
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
-import {getClient} from 'scripts/clients';
-import {fetchHubAssets, FetchedHubAsset} from 'scripts/generator/protocol-v4-generator/fetchHubAssets';
+import {
+  fetchHubAssets,
+  FetchedHubAsset,
+} from 'scripts/generator/protocol-v4-generator/fetchHubAssets';
 import {fetchTokenizationSpokes} from 'scripts/generator/protocol-v4-generator/fetchTokenizationSpokes';
 import {fetchAllSpokes} from 'scripts/generator/protocol-v4-generator/fetchAllSpokes';
-import {fetchPriceFeeds, FetchedPriceFeed} from 'scripts/generator/protocol-v4-generator/fetchPriceFeeds';
+import {
+  fetchPriceFeeds,
+  FetchedPriceFeed,
+} from 'scripts/generator/protocol-v4-generator/fetchPriceFeeds';
 
 const V4_INTERFACE_REGISTRY: Record<string, string> = {
   ACCESS_MANAGER: 'IAccessManagerEnumerable',
@@ -41,15 +48,12 @@ function buildMainLibraryAddresses(config: V4Config): Addresses {
     addresses[key] = interfaceType ? {value, type: interfaceType} : value;
   }
   for (const [key, value] of Object.entries(config.additionalAddresses ?? {})) {
-    if (key in addresses) throw new Error(`duplicate key in additionalAddresses: ${key}`);
     addresses[key] = value;
   }
   return addresses;
 }
 
-function buildHubsAddresses(
-  resolvedHubs: Record<string, ResolvedHub>,
-): Addresses {
+function buildHubsAddresses(resolvedHubs: Record<string, ResolvedHub>): Addresses {
   const addresses: Addresses = {};
   for (const [hubName, hubData] of Object.entries(resolvedHubs)) {
     addresses[`${hubName}_HUB`] = {value: hubData.hub, type: 'IHub'};
@@ -261,11 +265,19 @@ function buildPositionManagersGetter(libraryName: string, pmAddresses: Addresses
   ].join('\n');
 }
 
-export async function generateProtocolV4Library(config: V4Config) {
-  const client = getClient(config.chainId);
-  if (!client) {
-    throw new Error(`client for chain not found for chainId: ${config.chainId}`);
+export const generateProtocolV4Library = Effect.fn('generateProtocolV4Library')(function* (
+  config: V4Config,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const duplicate = Object.keys(config.additionalAddresses ?? {}).find(
+    (key) => key in config.admin,
+  );
+  if (duplicate) {
+    return yield* Effect.fail(
+      new GeneratorError({message: `duplicate key in additionalAddresses: ${duplicate}`}),
+    );
   }
+  const client = yield* (yield* Rpc).client(config.chainId);
 
   const spokesByBaseKey = buildSpokesByBaseKey(config);
 
@@ -281,9 +293,9 @@ export async function generateProtocolV4Library(config: V4Config) {
   const resolvedHubs: Record<string, ResolvedHub> = {};
   const allOnChainSpokes: Hex[] = [];
   for (const [hubName, hubAddress] of Object.entries(config.hubs)) {
-    const assets = await fetchHubAssets(client, hubAddress);
-    const hubSpokes = await fetchAllSpokes(client, hubAddress, assets);
-    const tokSpokes = await fetchTokenizationSpokes(
+    const assets = yield* fetchHubAssets(client, hubAddress);
+    const hubSpokes = yield* fetchAllSpokes(client, hubAddress, assets);
+    const tokSpokes = yield* fetchTokenizationSpokes(
       client,
       hubAddress,
       hubName,
@@ -309,7 +321,7 @@ export async function generateProtocolV4Library(config: V4Config) {
     }
   }
 
-  const {priceFeeds: priceFeedData, oraclesByBaseKey} = await fetchPriceFeeds(
+  const {priceFeeds: priceFeedData, oraclesByBaseKey} = yield* fetchPriceFeeds(
     client,
     spokesByBaseKey,
     hubNameByAddress,
@@ -323,7 +335,7 @@ export async function generateProtocolV4Library(config: V4Config) {
 
   // Main library (core addresses)
   const mainAddresses = buildMainLibraryAddresses(config);
-  writeFileSync(
+  yield* fs.writeFileString(
     `./src/${name}.sol`,
     prefixWithGeneratedWarning(
       prefixWithPragma(
@@ -335,7 +347,7 @@ export async function generateProtocolV4Library(config: V4Config) {
       ),
     ),
   );
-  writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/${name}.ts`,
     prefixWithGeneratedWarning(
       generateJsConstants({
@@ -352,16 +364,18 @@ export async function generateProtocolV4Library(config: V4Config) {
   const hubsAddresses = buildHubsAddresses(resolvedHubs);
   if (Object.keys(hubsAddresses).length > 0) {
     const hubsLibraryName = `${name}Hubs`;
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       wrapIntoSolidityLibrary(
         generateSolidityConstants({chainId, addresses: hubsAddresses}),
         hubsLibraryName,
       ),
+      {flag: 'a'},
     );
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/ts/${name}.ts`,
       `\nexport const HUBS = ${generateJsObject(hubsAddresses)} as const;\n`,
+      {flag: 'a'},
     );
   }
 
@@ -369,16 +383,18 @@ export async function generateProtocolV4Library(config: V4Config) {
   const spokesAddresses = buildSpokesAddresses(spokesByBaseKey, treasurySpoke, oraclesByBaseKey);
   if (Object.keys(spokesAddresses).length > 0) {
     const spokesLibraryName = `${name}Spokes`;
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       wrapIntoSolidityLibrary(
         generateSolidityConstants({chainId, addresses: spokesAddresses}),
         spokesLibraryName,
       ),
+      {flag: 'a'},
     );
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/ts/${name}.ts`,
       `\nexport const SPOKES = ${generateJsObject(spokesAddresses)} as const;\n`,
+      {flag: 'a'},
     );
   }
 
@@ -386,16 +402,18 @@ export async function generateProtocolV4Library(config: V4Config) {
   const spokePriceFeedsAddresses = buildSpokePriceFeedsAddresses(spokesByBaseKey, priceFeedData);
   if (Object.keys(spokePriceFeedsAddresses).length > 0) {
     const spokePriceFeedsLibraryName = `${name}SpokePriceFeeds`;
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       wrapIntoSolidityLibrary(
         generateSolidityConstants({chainId, addresses: spokePriceFeedsAddresses}),
         spokePriceFeedsLibraryName,
       ),
+      {flag: 'a'},
     );
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/ts/${name}.ts`,
       `\nexport const SPOKE_PRICE_FEEDS = ${generateJsObject(spokePriceFeedsAddresses)} as const;\n`,
+      {flag: 'a'},
     );
   }
 
@@ -403,16 +421,18 @@ export async function generateProtocolV4Library(config: V4Config) {
   const tokenSpokesAddresses = buildTokenizationSpokesAddresses(resolvedHubs);
   if (Object.keys(tokenSpokesAddresses).length > 0) {
     const tokenSpokesLibraryName = `${name}TokenizationSpokes`;
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       wrapIntoSolidityLibrary(
         generateSolidityConstants({chainId, addresses: tokenSpokesAddresses}),
         tokenSpokesLibraryName,
       ),
+      {flag: 'a'},
     );
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/ts/${name}.ts`,
       `\nexport const TOKENIZATION_SPOKES = ${generateJsObject(tokenSpokesAddresses)} as const;\n`,
+      {flag: 'a'},
     );
   }
 
@@ -420,16 +440,18 @@ export async function generateProtocolV4Library(config: V4Config) {
   const irStrategiesAddresses = buildIRStrategiesAddresses(resolvedHubs);
   if (Object.keys(irStrategiesAddresses).length > 0) {
     const irStrategiesLibraryName = `${name}IRStrategies`;
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       wrapIntoSolidityLibrary(
         generateSolidityConstants({chainId, addresses: irStrategiesAddresses}),
         irStrategiesLibraryName,
       ),
+      {flag: 'a'},
     );
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/ts/${name}.ts`,
       `\nexport const IR_STRATEGIES = ${generateJsObject(irStrategiesAddresses)} as const;\n`,
+      {flag: 'a'},
     );
   }
 
@@ -437,16 +459,18 @@ export async function generateProtocolV4Library(config: V4Config) {
   const pmAddresses = buildPositionManagersAddresses(config);
   if (Object.keys(pmAddresses).length > 0) {
     const pmLibraryName = `${name}PositionManagers`;
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       wrapIntoSolidityLibrary(
         generateSolidityConstants({chainId, addresses: pmAddresses}),
         pmLibraryName,
       ),
+      {flag: 'a'},
     );
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/ts/${name}.ts`,
       `\nexport const POSITION_MANAGERS = ${generateJsObject(pmAddresses)} as const;\n`,
+      {flag: 'a'},
     );
   }
 
@@ -454,16 +478,18 @@ export async function generateProtocolV4Library(config: V4Config) {
   const extLibAddresses = buildExternalLibrariesAddresses(config);
   if (Object.keys(extLibAddresses).length > 0) {
     const extLibraryName = `${name}ExternalLibraries`;
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       wrapIntoSolidityLibrary(
         generateSolidityConstants({chainId, addresses: extLibAddresses}),
         extLibraryName,
       ),
+      {flag: 'a'},
     );
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/ts/${name}.ts`,
       `\nexport const EXTERNAL_LIBRARIES = ${generateJsObject(extLibAddresses)} as const;\n`,
+      {flag: 'a'},
     );
   }
 
@@ -472,7 +498,7 @@ export async function generateProtocolV4Library(config: V4Config) {
     buildAssetsAddresses(resolvedHubs);
   if (assetsSolAddresses.length > 0) {
     const assetsLibraryName = `${name}Assets`;
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       wrapIntoSolidityLibrary(
         assetsSolAddresses
@@ -480,10 +506,12 @@ export async function generateProtocolV4Library(config: V4Config) {
           .flat(),
         assetsLibraryName,
       ),
+      {flag: 'a'},
     );
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/ts/${name}.ts`,
       `\nexport const ASSETS = ${JSON.stringify(assetsJsObject, null, 2)} as const;\n`,
+      {flag: 'a'},
     );
   }
 
@@ -572,11 +600,14 @@ export async function generateProtocolV4Library(config: V4Config) {
   }
 
   if (solGetterFns.length > 0) {
-    appendFileSync(
+    yield* fs.writeFileString(
       `./src/${name}.sol`,
       `\nlibrary ${name}Getters {\n${solGetterFns.join('\n\n')}\n}\n`,
+      {flag: 'a'},
     );
-    appendFileSync(`./src/ts/${name}.ts`, `\n${tsGetterLines.join('\n')}\n`);
+    yield* fs.writeFileString(`./src/ts/${name}.ts`, `\n${tsGetterLines.join('\n')}\n`, {
+      flag: 'a',
+    });
   }
 
   return {
@@ -584,4 +615,4 @@ export async function generateProtocolV4Library(config: V4Config) {
     chainId,
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

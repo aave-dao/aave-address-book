@@ -1,17 +1,17 @@
+import {Effect, FileSystem} from 'effect';
 import {Client, getContract} from 'viem';
-import {appendFileSync, writeFileSync} from 'fs';
+import {Rpc, rpcCall} from '@aave-effect/chains';
+import {IUmbrella_ABI} from '@aave-effect/aave';
 import {
   generateJsConstants,
   generateSolidityConstants,
+  getImplementation,
   prefixWithGeneratedWarning,
   prefixWithPragma,
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
 import {generateUmbrellaStakeAssetsLibrary} from 'scripts/generator/assetsLibraryGenerator';
-import {bytes32toAddress, getImplementationStorageSlot} from 'scripts/generator/utils';
 import {AddressInfo, Addresses, UmbrellaConfig, UmbrellaStakeData} from 'scripts/configs/types';
-import {getClient} from 'scripts/clients';
-import {IUmbrella_ABI} from 'src/ts/abis/IUmbrella';
 import {IUmbrellaStakeToken_ABI} from 'src/ts/abis/IUmbrellaStakeToken';
 import {fetchV3ExecutorAddresses} from 'scripts/generator/governanceV3Generator';
 
@@ -27,96 +27,103 @@ export interface UmbrellaAddresses {
   externalLibraries: null | Record<string, AddressInfo>;
 }
 
-async function fetchUmbrellaStakeTokens(client: Client, umbrellaConfig: UmbrellaConfig) {
-  const umbrellaContract = getContract({
-    address: umbrellaConfig.UMBRELLA,
-    abi: IUmbrella_ABI,
-    client,
-  });
-
-  const stakeTokens = await umbrellaContract.read.getStkTokens();
-  const stakeTokenData: UmbrellaStakeData[] = await Promise.all(
-    stakeTokens.map(async (stakeToken) => {
-      const stakeTokenContract = getContract({
-        address: stakeToken,
-        abi: IUmbrellaStakeToken_ABI,
-        client,
-      });
-      const [symbol, decimals, underlying] = await Promise.all([
-        stakeTokenContract.read.symbol(),
-        stakeTokenContract.read.decimals(),
-        stakeTokenContract.read.asset(),
-      ]);
-      const result: UmbrellaStakeData = {
-        STAKE_TOKEN: stakeToken,
-        UNDERLYING: underlying,
-        symbol,
-        decimals,
-      };
-      return result;
-    }),
+const fetchUmbrellaStakeTokens = Effect.fn('fetchUmbrellaStakeTokens')(function* (
+  client: Client,
+  umbrellaConfig: UmbrellaConfig,
+) {
+  const stakeTokens = yield* rpcCall('getStkTokens', () =>
+    getContract({address: umbrellaConfig.UMBRELLA, abi: IUmbrella_ABI, client}).read.getStkTokens(),
   );
-  return stakeTokenData;
-}
+  return yield* Effect.forEach(
+    stakeTokens,
+    (stakeToken) => {
+      const token = getContract({address: stakeToken, abi: IUmbrellaStakeToken_ABI, client}).read;
+      return Effect.all(
+        [
+          rpcCall(`symbol of ${stakeToken}`, () => token.symbol()),
+          rpcCall(`decimals of ${stakeToken}`, () => token.decimals()),
+          rpcCall(`asset of ${stakeToken}`, () => token.asset()),
+        ],
+        {concurrency: 'unbounded'},
+      ).pipe(
+        Effect.map(
+          ([symbol, decimals, underlying]): UmbrellaStakeData => ({
+            STAKE_TOKEN: stakeToken,
+            UNDERLYING: underlying,
+            symbol,
+            decimals,
+          }),
+        ),
+      );
+    },
+    {concurrency: 'unbounded'},
+  );
+});
 
-async function fetchUmbrellaAddresses(client: Client, umbrellaConfig: UmbrellaConfig) {
-  const umbrellaContract = getContract({
-    address: umbrellaConfig.UMBRELLA,
-    abi: IUmbrella_ABI,
-    client,
-  });
-
-  const UMBRELLA_STAKE_TOKEN_IMPL = await umbrellaContract.read.UMBRELLA_STAKE_TOKEN_IMPL();
-  const umbrellaStakeContract = getContract({
-    address: UMBRELLA_STAKE_TOKEN_IMPL,
-    abi: IUmbrellaStakeToken_ABI,
-    client,
-  });
-  const UMBRELLA_REWARDS_CONTROLLER = await umbrellaStakeContract.read.REWARDS_CONTROLLER();
-  const [UMBRELLA_IMPL, UMBRELLA_REWARDS_CONTROLLER_IMPL] = await Promise.all([
-    getImplementationStorageSlot(client, umbrellaConfig.UMBRELLA),
-    getImplementationStorageSlot(client, UMBRELLA_REWARDS_CONTROLLER),
-  ]);
+const fetchUmbrellaAddresses = Effect.fn('fetchUmbrellaAddresses')(function* (
+  client: Client,
+  umbrellaConfig: UmbrellaConfig,
+) {
+  const UMBRELLA_STAKE_TOKEN_IMPL = yield* rpcCall('UMBRELLA_STAKE_TOKEN_IMPL', () =>
+    getContract({
+      address: umbrellaConfig.UMBRELLA,
+      abi: IUmbrella_ABI,
+      client,
+    }).read.UMBRELLA_STAKE_TOKEN_IMPL(),
+  );
+  const UMBRELLA_REWARDS_CONTROLLER = yield* rpcCall('REWARDS_CONTROLLER', () =>
+    getContract({
+      address: UMBRELLA_STAKE_TOKEN_IMPL,
+      abi: IUmbrellaStakeToken_ABI,
+      client,
+    }).read.REWARDS_CONTROLLER(),
+  );
+  const [UMBRELLA_IMPL, UMBRELLA_REWARDS_CONTROLLER_IMPL] = yield* Effect.all(
+    [
+      getImplementation(client, umbrellaConfig.UMBRELLA),
+      getImplementation(client, UMBRELLA_REWARDS_CONTROLLER),
+    ],
+    {concurrency: 'unbounded'},
+  );
 
   let addresses: Addresses = {
     UMBRELLA: {
       value: umbrellaConfig.UMBRELLA,
       type: 'IUmbrella',
     },
-    UMBRELLA_IMPL: bytes32toAddress(UMBRELLA_IMPL),
+    UMBRELLA_IMPL,
     UMBRELLA_STAKE_TOKEN_IMPL,
     UMBRELLA_REWARDS_CONTROLLER,
-    UMBRELLA_REWARDS_CONTROLLER_IMPL: bytes32toAddress(UMBRELLA_REWARDS_CONTROLLER_IMPL),
+    UMBRELLA_REWARDS_CONTROLLER_IMPL,
   };
 
-  if (umbrellaConfig.additionalAddresses?.PERMISSIONED_PAYLOADS_CONTROLLER) {
-    const executors = await fetchV3ExecutorAddresses(
-      client,
-      umbrellaConfig.additionalAddresses.PERMISSIONED_PAYLOADS_CONTROLLER,
-    );
+  const permissionedPayloadsController =
+    umbrellaConfig.additionalAddresses?.PERMISSIONED_PAYLOADS_CONTROLLER;
+  if (permissionedPayloadsController) {
+    const executors = yield* fetchV3ExecutorAddresses(client, permissionedPayloadsController);
     addresses = {
       ...addresses,
       PERMISSIONED_PAYLOADS_CONTROLLER: {
-        value: umbrellaConfig.additionalAddresses.PERMISSIONED_PAYLOADS_CONTROLLER,
+        value: permissionedPayloadsController,
         type: 'IPayloadsControllerCore',
       },
       PERMISSIONED_PAYLOADS_CONTROLLER_EXECUTOR: executors.EXECUTOR_LVL_1,
     };
   }
   return addresses;
-}
+});
 
-export async function generateUmbrellaLibrary(umbrellaConfig: UmbrellaConfig) {
-  const client = getClient(umbrellaConfig.chainId);
-  if (!client) {
-    throw new Error(`client for chain not found for chainId: ${umbrellaConfig.chainId}`);
-  }
-  const umbrellaAddresses = await fetchUmbrellaAddresses(client, umbrellaConfig);
-  const umbrellaStakeTokens = await fetchUmbrellaStakeTokens(client, umbrellaConfig);
+export const generateUmbrellaLibrary = Effect.fn('generateUmbrellaLibrary')(function* (
+  umbrellaConfig: UmbrellaConfig,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const client = yield* (yield* Rpc).client(umbrellaConfig.chainId);
+  const umbrellaAddresses = yield* fetchUmbrellaAddresses(client, umbrellaConfig);
+  const umbrellaStakeTokens = yield* fetchUmbrellaStakeTokens(client, umbrellaConfig);
   const name = `Umbrella${umbrellaConfig.name}`;
 
   // generate main library
-  writeFileSync(
+  yield* fs.writeFileString(
     `./src/${name}.sol`,
     prefixWithGeneratedWarning(
       prefixWithPragma(
@@ -135,7 +142,7 @@ export async function generateUmbrellaLibrary(umbrellaConfig: UmbrellaConfig) {
       ),
     ),
   );
-  writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/${name}.ts`,
     prefixWithGeneratedWarning(
       generateJsConstants({
@@ -156,8 +163,8 @@ export async function generateUmbrellaLibrary(umbrellaConfig: UmbrellaConfig) {
     umbrellaStakeTokens,
     assetsLibraryName,
   );
-  appendFileSync(`./src/${name}.sol`, assetsLibrary.solidity);
-  appendFileSync(`./src/ts/${name}.ts`, assetsLibrary.js);
+  yield* fs.writeFileString(`./src/${name}.sol`, assetsLibrary.solidity, {flag: 'a'});
+  yield* fs.writeFileString(`./src/ts/${name}.ts`, assetsLibrary.js, {flag: 'a'});
 
   return {
     umbrella: umbrellaConfig.UMBRELLA,
@@ -166,4 +173,4 @@ export async function generateUmbrellaLibrary(umbrellaConfig: UmbrellaConfig) {
     chainId: umbrellaConfig.chainId,
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

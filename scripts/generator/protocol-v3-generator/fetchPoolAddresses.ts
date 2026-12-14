@@ -1,15 +1,19 @@
+import {Effect} from 'effect';
 import {Address, Client, getContract, zeroAddress} from 'viem';
+import {rpcCall} from '@aave-effect/chains';
+import {IPoolAddressesProvider_ABI, IRewardsController_ABI} from '@aave-effect/aave';
 import {PoolConfig} from 'scripts/configs/types';
-import {IPoolAddressesProvider_ABI} from 'src/ts/abis/IPoolAddressesProvider';
-import {IRewardsController_ABI} from 'src/ts/abis/IRewardsController';
-import {bytes32toAddress, getImplementationStorageSlot} from 'scripts/generator/utils';
+import {getImplementation} from 'scripts/generator/utils';
 
-export async function fetchPoolAddresses(client: Client, poolConfig: PoolConfig) {
-  const addressProviderContract = getContract({
+export const fetchPoolAddresses = Effect.fn('fetchPoolAddressesV3')(function* (
+  client: Client,
+  poolConfig: PoolConfig,
+) {
+  const provider = getContract({
     address: poolConfig.POOL_ADDRESSES_PROVIDER,
     abi: IPoolAddressesProvider_ABI,
     client,
-  });
+  }).read;
 
   const [
     POOL,
@@ -19,35 +23,44 @@ export async function fetchPoolAddresses(client: Client, poolConfig: PoolConfig)
     ACL_ADMIN,
     ACL_MANAGER,
     AAVE_PROTOCOL_DATA_PROVIDER,
-  ] = await Promise.all([
-    addressProviderContract.read.getPool(),
-    addressProviderContract.read.getPoolConfigurator(),
-    addressProviderContract.read.getPriceOracle(),
-    addressProviderContract.read.getPriceOracleSentinel(),
-    addressProviderContract.read.getACLAdmin(),
-    addressProviderContract.read.getACLManager(),
-    addressProviderContract.read.getPoolDataProvider(),
-  ]);
+  ] = yield* Effect.all(
+    [
+      rpcCall('getPool', () => provider.getPool()),
+      rpcCall('getPoolConfigurator', () => provider.getPoolConfigurator()),
+      rpcCall('getPriceOracle', () => provider.getPriceOracle()),
+      rpcCall('getPriceOracleSentinel', () => provider.getPriceOracleSentinel()),
+      rpcCall('getACLAdmin', () => provider.getACLAdmin()),
+      rpcCall('getACLManager', () => provider.getACLManager()),
+      rpcCall('getPoolDataProvider', () => provider.getPoolDataProvider()),
+    ],
+    {concurrency: 'unbounded'},
+  );
 
-  const [POOL_IMPL, POOL_CONFIGURATOR_IMPL, DEFAULT_INCENTIVES_CONTROLLER] = await Promise.all([
-    getImplementationStorageSlot(client, POOL),
-    getImplementationStorageSlot(client, POOL_CONFIGURATOR),
-    addressProviderContract.read.getAddress([
-      '0x703c2c8634bed68d98c029c18f310e7f7ec0e5d6342c590190b3cb8b3ba54532',
-    ]),
-  ]);
+  const [POOL_IMPL, POOL_CONFIGURATOR_IMPL, DEFAULT_INCENTIVES_CONTROLLER] = yield* Effect.all(
+    [
+      getImplementation(client, POOL),
+      getImplementation(client, POOL_CONFIGURATOR),
+      rpcCall('getAddress INCENTIVES_CONTROLLER', () =>
+        provider.getAddress(['0x703c2c8634bed68d98c029c18f310e7f7ec0e5d6342c590190b3cb8b3ba54532']),
+      ),
+    ],
+    {concurrency: 'unbounded'},
+  );
 
-  let EMISSION_MANAGER: Address = zeroAddress;
-  try {
-    const incentivesControllerContract = getContract({
+  const EMISSION_MANAGER: Address = yield* rpcCall('getEmissionManager', () =>
+    getContract({
       address: DEFAULT_INCENTIVES_CONTROLLER,
       abi: IRewardsController_ABI,
       client,
-    });
-    EMISSION_MANAGER = await incentivesControllerContract.read.getEmissionManager();
-  } catch (e) {
-    console.log(`old version of incentives controller deployed on ${poolConfig.name}`);
-  }
+    }).read.getEmissionManager(),
+  ).pipe(
+    Effect.catch(() =>
+      Effect.as(
+        Effect.log(`old version of incentives controller deployed on ${poolConfig.name}`),
+        zeroAddress,
+      ),
+    ),
+  );
 
   return {
     POOL_ADDRESSES_PROVIDER: {
@@ -67,9 +80,9 @@ export async function fetchPoolAddresses(client: Client, poolConfig: PoolConfig)
     ACL_ADMIN,
     ACL_MANAGER: {value: ACL_MANAGER, type: 'IACLManager'},
     AAVE_PROTOCOL_DATA_PROVIDER: {value: AAVE_PROTOCOL_DATA_PROVIDER, type: 'IPoolDataProvider'},
-    POOL_IMPL: bytes32toAddress(POOL_IMPL),
-    POOL_CONFIGURATOR_IMPL: bytes32toAddress(POOL_CONFIGURATOR_IMPL),
+    POOL_IMPL,
+    POOL_CONFIGURATOR_IMPL,
     DEFAULT_INCENTIVES_CONTROLLER,
     EMISSION_MANAGER,
   };
-}
+});

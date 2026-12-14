@@ -1,19 +1,18 @@
-import {schema, TokenInfo, TokenList} from '@uniswap/token-lists';
+import {schema} from '@uniswap/token-lists';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
+import {Effect, FileSystem, Schema} from 'effect';
 import {ReserveData, UmbrellaStakeData} from 'scripts/configs/types';
-import {readFileSync, existsSync, writeFileSync} from 'fs';
 import {cwd} from 'process';
 import {join} from 'path';
 import prettier from 'prettier';
 import {Address, getContract, Hex, zeroAddress} from 'viem';
-import {IERC20Detailed_ABI} from 'src/ts/abis/IERC20Detailed';
-import {IStataTokenV2_ABI} from 'src/ts/abis/IStataTokenV2';
-import {fixSymbol} from 'scripts/generator/assetsLibraryGenerator';
+import {Rpc, rpcCall} from '@aave-effect/chains';
+import {IERC20Metadata_ABI} from '@aave-effect/evm';
+import {IStataTokenV2_ABI} from '@aave-effect/aave';
 import {getSymbolUri, getUmbrellaStkVariant, VARIANT} from 'scripts/generator/svgUtils';
-import {getClient} from 'scripts/clients';
-import {ChainList} from '@aave-dao/toolbox';
-import {getTokenSymbol} from 'scripts/generator/utils';
+import {chainById, getTokenSymbol} from 'scripts/generator/utils';
+import {GeneratorError} from 'scripts/errors';
 
 const TAGS = {
   underlying: 'underlying',
@@ -40,25 +39,50 @@ type UmbrellaTokenListParams = {
   umbrellaStakeData: UmbrellaStakeData[];
 };
 
-function findInList(tokens: TokenInfo[], address: Address, chainId: number) {
+const TokenInfo = Schema.Struct({
+  chainId: Schema.Number,
+  address: Schema.String,
+  name: Schema.String,
+  decimals: Schema.Number,
+  symbol: Schema.String,
+  tags: Schema.Array(Schema.String),
+  logoURI: Schema.optional(Schema.String),
+  extensions: Schema.optional(Schema.Record(Schema.String, Schema.String)),
+});
+type TokenInfo = typeof TokenInfo.Type;
+
+const CachedTokenList = Schema.fromJsonString(
+  Schema.Struct({
+    tokens: Schema.Array(TokenInfo),
+    version: Schema.optional(
+      Schema.Struct({major: Schema.Number, minor: Schema.Number, patch: Schema.Number}),
+    ),
+    timestamp: Schema.optional(Schema.String),
+  }),
+);
+
+function findInList(tokens: ReadonlyArray<TokenInfo>, address: Address, chainId: number) {
   return tokens.find((x) => x.address === address && x.chainId === chainId);
 }
 
-export async function generateTokenList(
+export const generateTokenList = Effect.fn('generateTokenList')(function* (
   tokenSources: (ReserveTokenListParams | UmbrellaTokenListParams)[],
 ) {
+  const fs = yield* FileSystem.FileSystem;
+  const rpc = yield* Rpc;
   const path = join(cwd(), 'tokenlist.json');
-  const cachedList: TokenList = existsSync(path)
-    ? JSON.parse(readFileSync(path, 'utf-8'))
-    : {tokens: []};
+  const cachedList = (yield* fs.exists(path))
+    ? yield* fs.readFileString(path).pipe(Effect.flatMap(Schema.decodeUnknownEffect(CachedTokenList)))
+    : {tokens: [], version: undefined, timestamp: undefined};
 
   const tokens: TokenInfo[] = [];
 
   for (const source of tokenSources) {
     const chainId = source.chainId;
-    if (ChainList[chainId].testnet) continue;
+    if (chainById(chainId).testnet) continue;
+    const client = yield* rpc.client(chainId);
 
-    async function addToken(
+    const addToken = Effect.fnUntraced(function* (
       token: Address,
       variant: VARIANT,
       tags: string[],
@@ -68,33 +92,32 @@ export async function generateTokenList(
       const alreadyInList = findInList(tokens, token, chainId);
       if (alreadyInList) return;
       const cache = findInList(cachedList.tokens, token, chainId);
-      const client = getClient(chainId);
 
-      const erc20contract = getContract({
-        abi: IERC20Detailed_ABI,
-        address: token,
-        client,
-      });
+      const erc20 = getContract({abi: IERC20Metadata_ABI, address: token, client}).read;
       const [name, symbol] = cache
         ? [cache.name, cache.symbol]
         : token == '0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2'
           ? ['Maker', 'MKR']
-          : await Promise.all([erc20contract.read.name(), erc20contract.read.symbol()]);
+          : yield* Effect.all(
+              [
+                rpcCall(`name of ${token}`, () => erc20.name()),
+                rpcCall(`symbol of ${token}`, () => erc20.symbol()),
+              ],
+              {concurrency: 'unbounded'},
+            );
 
       let reserveSymbol = dataItem.symbol;
       if (variant == VARIANT.UMBRELLA_STAKE_TOKEN) {
-        reserveSymbol = await getTokenSymbol(client, dataItem.UNDERLYING);
+        reserveSymbol = yield* getTokenSymbol(client, dataItem.UNDERLYING);
       } else if (variant == VARIANT.UMBRELLA_STAKE_STATA_TOKEN) {
-        const umbrellaUnderlyingContract = getContract({
-          abi: IStataTokenV2_ABI,
-          address: dataItem.UNDERLYING,
-          client,
-        });
-        reserveSymbol = await getTokenSymbol(client, await umbrellaUnderlyingContract.read.asset());
+        const stataToken = yield* rpcCall(`asset of ${dataItem.UNDERLYING}`, () =>
+          getContract({abi: IStataTokenV2_ABI, address: dataItem.UNDERLYING, client}).read.asset(),
+        );
+        reserveSymbol = yield* getTokenSymbol(client, stataToken);
       }
-      const symbolUri = await getSymbolUri(reserveSymbol, variant);
+      const symbolUri = getSymbolUri(reserveSymbol, variant);
 
-      return tokens.push({
+      tokens.push({
         chainId: chainId,
         address: token,
         name,
@@ -104,13 +127,13 @@ export async function generateTokenList(
         ...(symbolUri ? {logoURI: symbolUri} : {}),
         ...(extensions ? {extensions} : {}),
       });
-    }
+    });
 
     if ('reservesData' in source && source.reservesData) {
       const {reservesData, name: poolName} = source;
       for (const reserve of reservesData) {
-        await addToken(reserve.UNDERLYING, VARIANT.UNDERLYING, [TAGS.underlying], reserve);
-        await addToken(
+        yield* addToken(reserve.UNDERLYING, VARIANT.UNDERLYING, [TAGS.underlying], reserve);
+        yield* addToken(
           reserve.A_TOKEN,
           VARIANT.A_TOKEN,
           /V2/.test(poolName) ? [TAGS.aTokenV2, TAGS.aaveV2] : [TAGS.aTokenV3, TAGS.aaveV3],
@@ -118,7 +141,7 @@ export async function generateTokenList(
           {pool: source.pool, underlying: reserve.UNDERLYING},
         );
         if (reserve.STATIC_A_TOKEN && reserve.STATIC_A_TOKEN != zeroAddress)
-          await addToken(
+          yield* addToken(
             reserve.STATIC_A_TOKEN,
             VARIANT.STATIC_A_TOKEN,
             [/V2/.test(poolName) ? TAGS.aaveV3 : TAGS.aaveV3, TAGS.staticAToken],
@@ -130,7 +153,7 @@ export async function generateTokenList(
             },
           );
         if (reserve.STATA_TOKEN && reserve.STATA_TOKEN != zeroAddress)
-          await addToken(
+          yield* addToken(
             reserve.STATA_TOKEN,
             VARIANT.STATA_TOKEN,
             [/V2/.test(poolName) ? TAGS.aaveV3 : TAGS.aaveV3, TAGS.stataToken],
@@ -146,7 +169,7 @@ export async function generateTokenList(
     if ('umbrellaStakeData' in source && source.umbrellaStakeData) {
       const {umbrellaStakeData, umbrella} = source;
       for (const stakeData of umbrellaStakeData) {
-        await addToken(
+        yield* addToken(
           stakeData.STAKE_TOKEN,
           getUmbrellaStkVariant(stakeData.symbol),
           [TAGS.umbrellaStkToken],
@@ -215,22 +238,18 @@ export async function generateTokenList(
   const validator = ajv.compile(schema);
   validator(tokenList);
 
-  writeFileSync(
-    path,
-    await prettier.format(JSON.stringify(tokenList), {
-      filepath: path,
-    }),
-  );
+  const formatted = yield* Effect.tryPromise({
+    try: () => prettier.format(JSON.stringify(tokenList), {filepath: path}),
+    catch: (cause) => new GeneratorError({message: `formatting tokenlist: ${cause}`}),
+  });
+  yield* fs.writeFileString(path, formatted);
 
-  if (validator.errors) {
-    for (const error of validator.errors) {
-      if (error.keyword !== 'maxLength') {
-        console.log(validator.errors);
-        throw new Error('error creating tokenlist');
-      }
-    }
+  const errors = (validator.errors ?? []).filter((error) => error.keyword !== 'maxLength');
+  if (errors.length > 0) {
+    yield* Effect.logError(validator.errors);
+    return yield* Effect.fail(new GeneratorError({message: 'error creating tokenlist'}));
   }
   return {
     js: [],
   };
-}
+});

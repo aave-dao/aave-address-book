@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import * as addressBook from 'src/ts/AaveAddressBook';
 import {getContract} from 'viem';
-import {getClient} from 'scripts/clients';
+import {getClient} from 'tests/clients';
 import {getGovernance, getWhiteLabelGovernance, isPoolWhiteLabel} from 'tests/utils';
 
 export async function checkGetters(address, addresses: Record<string, any>) {

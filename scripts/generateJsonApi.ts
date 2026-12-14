@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {mkdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
+import {Schema} from 'effect';
 import * as addressBook from '../src/ts/AaveAddressBook';
 
 export type JsonValue = null | boolean | number | string | JsonValue[] | {[key: string]: JsonValue};
@@ -99,15 +100,12 @@ function describeFile(path: string, contents: string): JsonApiFile {
   };
 }
 
-function readPackageVersion(): string {
-  const packageJson = JSON.parse(readFileSync(join(REPOSITORY_ROOT, 'package.json'), 'utf8')) as {
-    version?: unknown;
-  };
+const PackageJson = Schema.fromJsonString(Schema.Struct({version: Schema.NonEmptyString}));
 
-  if (typeof packageJson.version !== 'string' || !packageJson.version) {
-    throw new Error('The root package.json does not contain a valid version');
-  }
-  return packageJson.version;
+function readPackageVersion(): string {
+  return Schema.decodeUnknownSync(PackageJson)(
+    readFileSync(join(REPOSITORY_ROOT, 'package.json'), 'utf8'),
+  ).version;
 }
 
 function resolveCommit(): string {

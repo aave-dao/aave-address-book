@@ -1,5 +1,7 @@
 import 'dotenv/config';
-import {appendFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync} from 'fs';
+import {Effect, FileSystem} from 'effect';
+import {NodeRuntime} from '@effect/platform-node';
+import {GeneratorLive} from 'scripts/runtime';
 import {governanceConfigMainnet} from 'scripts/configs/governance/ethereum';
 import {arbitrumProtoV3, arbitrumSepoliaProtoV3} from 'scripts/configs/pools/arbitrum';
 import {
@@ -130,20 +132,24 @@ import {monadAddresses} from 'scripts/configs/networks/monad';
 import {arcAddresses} from 'scripts/configs/networks/arc';
 import {hyperEvmAddresses} from 'scripts/configs/networks/hyperEvm';
 
-async function main() {
+const all = <A, E, R>(effects: ReadonlyArray<Effect.Effect<A, E, R>>) =>
+  Effect.all(effects, {concurrency: 'unbounded'});
+
+const main = Effect.gen(function* () {
+  const fs = yield* FileSystem.FileSystem;
   // cleanup ts artifacts
-  if (existsSync('./src/ts')) {
-    const files = readdirSync('./src/ts');
+  if (yield* fs.exists('./src/ts')) {
+    const files = yield* fs.readDirectory('./src/ts');
     for (const file of files) {
       if (file !== 'abis' && file !== 'AaveV3Harmony.ts' && file !== 'utils.ts')
-        rmSync(`./src/ts/${file}`);
+        yield* fs.remove(`./src/ts/${file}`);
     }
   } else {
-    mkdirSync('./src/ts');
+    yield* fs.makeDirectory('./src/ts');
   }
 
   // generate files
-  const governanceNames = await Promise.all(
+  const governanceNames = yield* all(
     [
       // governanceConfigSepolia,
       governanceConfigMainnet,
@@ -172,8 +178,8 @@ async function main() {
       governanceConfigMonad,
     ].map((config) => generateGovernanceLibrary(config)),
   );
-  const v1Library = generateAaveV1();
-  const v2LibraryNames = await Promise.all(
+  const v1Library = yield* generateAaveV1();
+  const v2LibraryNames = yield* all(
     [
       mainnetAmmV2Pool,
       mainnetArcV2Pool,
@@ -184,7 +190,7 @@ async function main() {
     ].map((config) => generateProtocolV2Library(config)),
   );
 
-  const v3LibraryNames = await Promise.all(
+  const v3LibraryNames = yield* all(
     [
       mainnetProtoV3Pool,
       sepoliaProtoV3,
@@ -222,7 +228,7 @@ async function main() {
       monadProtoV3,
     ].map((config) => generateProtocolV3Library(config)),
   );
-  const v4LibraryNames = await Promise.all(
+  const v4LibraryNames = yield* all(
     [
       mainnetV4Config,
       avalancheV4Config,
@@ -233,85 +239,89 @@ async function main() {
     ].map((config) => generateProtocolV4Library(config)),
   );
 
-  const ghoAddresses = [
-    ghoEthereum,
-    ghoArbitrum,
-    ghoBase,
-    ghoAvalanche,
-    ghoGnosis,
-    ghoInk,
-    ghoPlasma,
-    ghoMantle,
-    ghoMonad,
-    ghoXLayer,
-  ].map((config) => generateGho(config));
-  const umbrellaAddresses = await Promise.all(
+  const ghoAddresses = yield* all(
+    [
+      ghoEthereum,
+      ghoArbitrum,
+      ghoBase,
+      ghoAvalanche,
+      ghoGnosis,
+      ghoInk,
+      ghoPlasma,
+      ghoMantle,
+      ghoMonad,
+      ghoXLayer,
+    ].map((config) => generateGho(config)),
+  );
+  const umbrellaAddresses = yield* all(
     [umbrellaMainnetConfig, umbrellaBaseSepoliaConfig].map((config) =>
       generateUmbrellaLibrary(config),
     ),
   );
-  const stableVaultAddresses = await Promise.all([
+  const stableVaultAddresses = yield* all([
     generateStableVaultAccountingChain(stableVaultArbitrum),
     generateStableVaultEarningChain(stableVaultEthereum),
     generateStableVaultAccountingChain(stableVaultPreProdArbitrum),
     generateStableVaultEarningChain(stableVaultPreProdEthereum),
   ]);
-  const tokenListImports = await generateTokenList([
+  const tokenListImports = yield* generateTokenList([
     ...v2LibraryNames,
     ...v3LibraryNames,
     ...umbrellaAddresses,
   ]);
-  console.log('✅ Tokens list generation finished');
+  yield* Effect.log('✅ Tokens list generation finished');
 
-  const networkAddresses = [
-    arbitrumAddresses,
-    arbitrumSepoliaAddresses,
-    avalancheAddresses,
-    avalancheFujiAddresses,
-    baseAddresses,
-    baseSepoliaAddresses,
-    ethereumAddresses,
-    fantomAddresses,
-    optimismAddresses,
-    optimismSepoliaAddresses,
-    polygonAddresses,
-    metisAddresses,
-    gnosisAddresses,
-    bnbAddresses,
-    celoAddresses,
-    scrollAddresses,
-    sepoliaAddresses,
-    zkSyncAddresses,
-    lineaAddresses,
-    mantleAddresses,
-    sonicAddresses,
-    soneiumAddresses,
-    bobAddresses,
-    inkAddresses,
-    inkWhiteLabelAddresses,
-    inkSepoliaAddresses,
-    plasmaAddresses,
-    megaEthAddresses,
-    xLayerAddresses,
-    monadAddresses,
-    arcAddresses,
-    hyperEvmAddresses,
-  ].map((addresses) =>
-    generateNetworkAddresses(
-      addresses,
-      v3LibraryNames.find((v3) => v3.name === `AaveV3${addresses.name}`)?.networkAddresses,
+  const networkAddresses = yield* all(
+    [
+      arbitrumAddresses,
+      arbitrumSepoliaAddresses,
+      avalancheAddresses,
+      avalancheFujiAddresses,
+      baseAddresses,
+      baseSepoliaAddresses,
+      ethereumAddresses,
+      fantomAddresses,
+      optimismAddresses,
+      optimismSepoliaAddresses,
+      polygonAddresses,
+      metisAddresses,
+      gnosisAddresses,
+      bnbAddresses,
+      celoAddresses,
+      scrollAddresses,
+      sepoliaAddresses,
+      zkSyncAddresses,
+      lineaAddresses,
+      mantleAddresses,
+      sonicAddresses,
+      soneiumAddresses,
+      bobAddresses,
+      inkAddresses,
+      inkWhiteLabelAddresses,
+      inkSepoliaAddresses,
+      plasmaAddresses,
+      megaEthAddresses,
+      xLayerAddresses,
+      monadAddresses,
+      arcAddresses,
+      hyperEvmAddresses,
+    ].map((addresses) =>
+      generateNetworkAddresses(
+        addresses,
+        v3LibraryNames.find((v3) => v3.name === `AaveV3${addresses.name}`)?.networkAddresses,
+      ),
     ),
   );
 
-  const govImports = generateGovV2();
+  const govImports = yield* generateGovV2();
 
-  const smImports = generateSafetyModule();
+  const smImports = yield* generateSafetyModule();
 
   const abis = generateABIImports();
 
-  const cl = generateChainlink();
+  const cl = yield* generateChainlink();
 
-  writeFileSync('./src/ts/abis/index.ts', abis.join('\n'));
+  yield* fs.writeFileString('./src/ts/abis/index.ts', abis.join('\n'));
 
   const imports = [
     governanceNames,
@@ -330,9 +340,11 @@ async function main() {
   ].flat();
 
   const jsExports = imports.map((f) => f.js).flat();
-  writeFileSync(`./src/ts/AaveAddressBook.ts`, prefixWithGeneratedWarning(''));
-  jsExports.map((jsExport) => appendFileSync('./src/ts/AaveAddressBook.ts', `${jsExport}\n`));
-  console.log('✅ Generation finished');
-}
+  yield* fs.writeFileString(
+    `./src/ts/AaveAddressBook.ts`,
+    prefixWithGeneratedWarning('') + jsExports.map((jsExport) => `${jsExport}\n`).join(''),
+  );
+  yield* Effect.log('✅ Generation finished');
+});
 
-main();
+main.pipe(Effect.provide(GeneratorLive), NodeRuntime.runMain);

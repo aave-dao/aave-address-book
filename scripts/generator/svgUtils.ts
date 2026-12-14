@@ -22,7 +22,7 @@ const VARIANT_TAGS: Record<VARIANT, AssetTag | undefined> = {
   [VARIANT.UMBRELLA_STAKE_STATA_TOKEN]: 'stkStata',
 };
 
-export async function getSymbolUri(symbol: string, variant: VARIANT): Promise<string | undefined> {
+export function getSymbolUri(symbol: string, variant: VARIANT): string | undefined {
   const assetName = getAssetName({symbol});
   const {iconPathToRepo} = getAssetIconNameAndPath({
     symbol,

@@ -1,12 +1,18 @@
-import {Client, Hex, getAddress, getContract, zeroAddress} from 'viem';
-import {IERC20Detailed_ABI} from 'src/ts/abis/IERC20Detailed';
+import {Effect} from 'effect';
+import {Chain, Client, Hex, getAddress, getContract, zeroAddress} from 'viem';
+import {ChainList, getImplementationSlot, rpcCall} from '@aave-effect/chains';
+import {IERC20Metadata_ABI} from '@aave-effect/evm';
 import {AddressInfo, Addresses} from 'scripts/configs/types';
-import {getStorageAt} from 'viem/actions';
-import {ChainList} from '@aave-dao/toolbox';
+import {GeneratorError} from 'scripts/errors';
+
+export function chainById(chainId: number): Chain {
+  const chain = Object.values(ChainList).find((chain) => chain.id === chainId);
+  if (!chain) throw new Error(`chainId ${chainId} is not in ChainList`);
+  return chain;
+}
 
 function getExplorerLink(chainId: number, address: Hex) {
-  const chain = ChainList[chainId];
-  let url = chain.blockExplorers?.default.url;
+  let url = chainById(chainId).blockExplorers?.default.url;
   if (url && url.endsWith('/')) {
     url = url.slice(0, -1); // sanitize explorer url
   }
@@ -132,12 +138,14 @@ export const bytes32toAddress = (bytes32: Hex) => {
   return getAddress(`0x${bytes32.slice(26)}`);
 };
 
-export const getImplementationStorageSlot = async (client: Client, address: Hex) => {
-  return (await getStorageAt(client, {
-    address,
-    slot: '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc',
-  })) as Hex;
-};
+export const getImplementation = (client: Client, address: Hex) =>
+  getImplementationSlot(client, address).pipe(
+    Effect.flatMap((slot) =>
+      slot
+        ? Effect.succeed(bytes32toAddress(slot))
+        : Effect.fail(new GeneratorError({message: `no implementation slot for ${address}`})),
+    ),
+  );
 
 export function addressOrZero(address?: Hex): Hex {
   if (address) return address;
@@ -148,14 +156,10 @@ export function removeNetworkAbbreviation(symbol: string): string {
   return symbol.replace('BasSep', '').replace('Eth', '');
 }
 
-export async function getTokenSymbol(client: Client, token: Hex): Promise<string> {
-  const tokenContract = getContract({
-    address: token,
-    abi: IERC20Detailed_ABI,
-    client,
-  });
-  return await tokenContract.read.symbol();
-}
+export const getTokenSymbol = (client: Client, token: Hex) =>
+  rpcCall(`symbol of ${token}`, () =>
+    getContract({address: token, abi: IERC20Metadata_ABI, client}).read.symbol(),
+  );
 
 export function extractTypes(addresses: Addresses): string[] {
   const types = new Set<string>();

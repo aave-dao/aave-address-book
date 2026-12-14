@@ -1,8 +1,8 @@
 import {describe, it} from 'vitest';
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 import * as addressBook from 'src/ts/AaveAddressBook';
 import {getContract} from 'viem';
-import {getClient} from 'scripts/clients';
+import {getClient} from 'tests/clients';
 import {getGovernance, getMisc, getWhiteLabelGovernance, isPoolWhiteLabel} from 'tests/utils';
 import {IRiskSteward_ABI} from 'src/ts/abis/IRiskSteward';
 import {IACLManager_ABI} from 'src/ts/abis/IACLManager';

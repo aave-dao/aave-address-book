@@ -1,6 +1,6 @@
-import {Hex, Client, getContract} from 'viem';
+import {Effect, FileSystem} from 'effect';
+import {Rpc} from '@aave-effect/chains';
 import {AddressInfo, PoolConfig, ReserveData} from 'scripts/configs/types';
-import {appendFileSync, writeFileSync} from 'fs';
 import {
   generateJsConstants,
   generateSolidityConstants,
@@ -10,7 +10,6 @@ import {
 } from 'scripts/generator/utils';
 import {generateAssetsLibrary} from 'scripts/generator/assetsLibraryGenerator';
 import {fetchPoolAddresses} from 'scripts/generator/protocol-v2-generator/fetchPoolAddresses';
-import {getClient} from 'scripts/clients';
 import {fetchTokens, inferAdditionalTokenInfo} from 'scripts/generator/protocol-v2-generator/fetchTokens';
 
 export interface PoolV2Addresses {
@@ -31,18 +30,18 @@ export interface PoolV2Addresses {
   reservesData: ReserveData[];
 }
 
-export async function generateProtocolV2Library(poolConfig: PoolConfig) {
-  const client = getClient(poolConfig.chainId);
-  if (!client) {
-    throw new Error(`client for chain not found for chainId: ${poolConfig.chainId}`);
-  }
-  const poolAddresses = await fetchPoolAddresses(client, poolConfig);
-  const reservesData = await fetchTokens(client, poolAddresses);
-  const additionalTokenInfo = await inferAdditionalTokenInfo(client, reservesData);
+export const generateProtocolV2Library = Effect.fn('generateProtocolV2Library')(function* (
+  poolConfig: PoolConfig,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const client = yield* (yield* Rpc).client(poolConfig.chainId);
+  const poolAddresses = yield* fetchPoolAddresses(client, poolConfig);
+  const reservesData = yield* fetchTokens(client, poolAddresses);
+  const additionalTokenInfo = yield* inferAdditionalTokenInfo(client, reservesData);
 
   const name = `AaveV2${poolConfig.name}`;
 
-  writeFileSync(
+  yield* fs.writeFileString(
     `./src/${name}.sol`,
     prefixWithGeneratedWarning(
       prefixWithPragma(
@@ -62,7 +61,7 @@ export async function generateProtocolV2Library(poolConfig: PoolConfig) {
       ),
     ),
   );
-  writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/${name}.ts`,
     prefixWithGeneratedWarning(
       generateJsConstants({
@@ -80,8 +79,8 @@ export async function generateProtocolV2Library(poolConfig: PoolConfig) {
   // generate assets library
   const assetsLibraryName = name + 'Assets';
   const assetsLibrary = generateAssetsLibrary(poolConfig.chainId, reservesData, assetsLibraryName);
-  appendFileSync(`./src/${name}.sol`, assetsLibrary.solidity);
-  appendFileSync(`./src/ts/${name}.ts`, assetsLibrary.js);
+  yield* fs.writeFileString(`./src/${name}.sol`, assetsLibrary.solidity, {flag: 'a'});
+  yield* fs.writeFileString(`./src/ts/${name}.ts`, assetsLibrary.js, {flag: 'a'});
   return {
     pool: poolAddresses.POOL.value,
     name,
@@ -89,4 +88,4 @@ export async function generateProtocolV2Library(poolConfig: PoolConfig) {
     chainId: poolConfig.chainId,
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

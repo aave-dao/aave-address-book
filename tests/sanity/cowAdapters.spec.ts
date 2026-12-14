@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import * as addressBook from 'src/ts/AaveAddressBook';
 import {getContract, parseAbi} from 'viem';
-import {getClient} from 'scripts/clients';
+import {getClient} from 'tests/clients';
 
 const ADAPTERS = [
   'COW_COLLATERAL_SWAP_ADAPTER',

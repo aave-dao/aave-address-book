@@ -1,5 +1,7 @@
-import {writeFileSync} from 'fs';
-import {Hex, getContract, Address, Client} from 'viem';
+import {Effect, FileSystem} from 'effect';
+import {Address, Client, Hex, getContract} from 'viem';
+import {Rpc, rpcCall} from '@aave-effect/chains';
+import {IGovernance_ABI, IPayloadsController_ABI} from '@aave-effect/governance';
 import {Addresses, GovernanceConfig} from 'scripts/configs/types';
 import {
   extractTypes,
@@ -9,84 +11,61 @@ import {
   prefixWithPragma,
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
-import {IGovernanceCore_ABI} from 'src/ts/abis/IGovernanceCore';
-import {IPayloadsControllerCore_ABI} from 'src/ts/abis/IPayloadsControllerCore';
 import {IVotingStrategy_ABI} from 'src/ts/abis/IVotingStrategy';
 import {IVotingMachineWithProofs_ABI} from 'src/ts/abis/IVotingMachineWithProofs';
-import {getClient} from 'scripts/clients';
 
 type ExecutorsV3 = {
   EXECUTOR_LVL_1: Hex;
   EXECUTOR_LVL_2?: Hex;
 };
 
-export async function fetchV3ExecutorAddresses(
+export const fetchV3ExecutorAddresses = (client: Client, payloadsController: Hex) => {
+  const contract = getContract({address: payloadsController, abi: IPayloadsController_ABI, client});
+  const executor = (accessLevel: number) =>
+    rpcCall(`executor ${accessLevel} of ${payloadsController}`, () =>
+      contract.read.getExecutorSettingsByAccessControl([accessLevel]),
+    ).pipe(Effect.map((settings) => settings.executor));
+  return Effect.all([executor(1), executor(2)], {concurrency: 'unbounded'}).pipe(
+    Effect.map(([lvl1, lvl2]): ExecutorsV3 => ({EXECUTOR_LVL_1: lvl1, EXECUTOR_LVL_2: lvl2})),
+  );
+};
+
+const getVotingStrategyAndWarehouse = Effect.fn('getVotingStrategyAndWarehouse')(function* (
+  votingMachine: Address,
   client: Client,
-  payloadsController: Hex,
-): Promise<ExecutorsV3> {
-  const payloadsControllerContract = getContract({
-    address: payloadsController,
-    abi: IPayloadsControllerCore_ABI,
-    client,
-  });
-
-  const [executorLvl1, executorLvl2] = await Promise.all([
-    payloadsControllerContract.read.getExecutorSettingsByAccessControl([1]),
-    payloadsControllerContract.read.getExecutorSettingsByAccessControl([2]),
-  ]);
-  return {
-    EXECUTOR_LVL_1: executorLvl1.executor,
-    EXECUTOR_LVL_2: executorLvl2.executor,
-  };
-}
-
-async function getVotingStrategyAndWarehouse(votingMachine: Address, client: Client) {
-  const votingMachineContract = getContract({
-    address: votingMachine,
-    abi: IVotingMachineWithProofs_ABI,
-    client,
-  });
-
-  const votingStrategy = await votingMachineContract.read.VOTING_STRATEGY();
-  const votingStrategyContract = getContract({
-    address: votingStrategy,
-    abi: IVotingStrategy_ABI,
-    client,
-  });
-  const warehouse = await votingStrategyContract.read.DATA_WAREHOUSE();
+) {
+  const votingStrategy = yield* rpcCall(`VOTING_STRATEGY of ${votingMachine}`, () =>
+    getContract({
+      address: votingMachine,
+      abi: IVotingMachineWithProofs_ABI,
+      client,
+    }).read.VOTING_STRATEGY(),
+  );
+  const warehouse = yield* rpcCall(`DATA_WAREHOUSE of ${votingStrategy}`, () =>
+    getContract({address: votingStrategy, abi: IVotingStrategy_ABI, client}).read.DATA_WAREHOUSE(),
+  );
   return {
     VOTING_STRATEGY: {value: votingStrategy, type: 'IVotingStrategy'},
     DATA_WAREHOUSE: {value: warehouse, type: 'IDataWarehouse'},
   };
-}
+});
 
-function getGovernancePowerStrategy(governance: Address, client: Client) {
-  if (!governance) throw new Error('trying to fetch power strategy from address 0');
-
-  const governanceContract = getContract({
-    address: governance,
-    abi: IGovernanceCore_ABI,
-    client,
-  });
-
-  return governanceContract.read.getPowerStrategy();
-}
-
-async function getGovernanceV3Addresses({CHAIN_ID, ADDRESSES}: GovernanceConfig) {
+const getGovernanceV3Addresses = Effect.fn('getGovernanceV3Addresses')(function* ({
+  CHAIN_ID,
+  ADDRESSES,
+}: GovernanceConfig) {
+  const client = yield* (yield* Rpc).client(CHAIN_ID);
   let addresses: Addresses = {...ADDRESSES};
   if (ADDRESSES.GOVERNANCE) {
-    addresses.GOVERNANCE_POWER_STRATEGY = await getGovernancePowerStrategy(
-      ADDRESSES.GOVERNANCE,
-      getClient(CHAIN_ID),
+    const governance = ADDRESSES.GOVERNANCE;
+    addresses.GOVERNANCE_POWER_STRATEGY = yield* rpcCall(`power strategy of ${governance}`, () =>
+      getContract({address: governance, abi: IGovernance_ABI, client}).read.getPowerStrategy(),
     );
-    addresses.GOVERNANCE = {value: addresses.GOVERNANCE, type: 'IGovernanceCore'};
+    addresses.GOVERNANCE = {value: governance, type: 'IGovernanceCore'};
   }
 
   if (ADDRESSES.PAYLOADS_CONTROLLER) {
-    const executors = await fetchV3ExecutorAddresses(
-      getClient(CHAIN_ID),
-      ADDRESSES.PAYLOADS_CONTROLLER,
-    );
+    const executors = yield* fetchV3ExecutorAddresses(client, ADDRESSES.PAYLOADS_CONTROLLER);
     addresses.PAYLOADS_CONTROLLER = {
       value: ADDRESSES.PAYLOADS_CONTROLLER,
       type: 'IPayloadsControllerCore',
@@ -94,8 +73,8 @@ async function getGovernanceV3Addresses({CHAIN_ID, ADDRESSES}: GovernanceConfig)
     addresses = {...addresses, ...executors};
   }
   if (ADDRESSES.PERMISSIONED_PAYLOADS_CONTROLLER) {
-    const executors = await fetchV3ExecutorAddresses(
-      getClient(CHAIN_ID),
+    const executors = yield* fetchV3ExecutorAddresses(
+      client,
       ADDRESSES.PERMISSIONED_PAYLOADS_CONTROLLER,
     );
     addresses.PERMISSIONED_PAYLOADS_CONTROLLER = {
@@ -108,20 +87,23 @@ async function getGovernanceV3Addresses({CHAIN_ID, ADDRESSES}: GovernanceConfig)
     };
   }
   if (ADDRESSES.VOTING_MACHINE) {
-    const strategyAndWareHouse = await getVotingStrategyAndWarehouse(
+    const strategyAndWareHouse = yield* getVotingStrategyAndWarehouse(
       ADDRESSES.VOTING_MACHINE,
-      getClient(CHAIN_ID),
+      client,
     );
     addresses = {...addresses, ...strategyAndWareHouse};
   }
   return addresses;
-}
+});
 
-export async function generateGovernanceLibrary(config: GovernanceConfig) {
-  const addresses = await getGovernanceV3Addresses(config);
+export const generateGovernanceLibrary = Effect.fn('generateGovernanceLibrary')(function* (
+  config: GovernanceConfig,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const addresses = yield* getGovernanceV3Addresses(config);
   const name = `GovernanceV3${config.name}`;
 
-  writeFileSync(
+  yield* fs.writeFileString(
     `./src/${name}.sol`,
     prefixWithPragma(
       prefixWithGeneratedWarning(
@@ -133,7 +115,7 @@ export async function generateGovernanceLibrary(config: GovernanceConfig) {
       ),
     ),
   );
-  writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/${name}.ts`,
     generateJsConstants({
       chainId: config.CHAIN_ID,
@@ -143,4 +125,4 @@ export async function generateGovernanceLibrary(config: GovernanceConfig) {
   return {
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

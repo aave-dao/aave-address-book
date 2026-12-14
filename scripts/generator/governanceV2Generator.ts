@@ -1,4 +1,4 @@
-import * as fs from 'fs';
+import {Effect, FileSystem} from 'effect';
 import {Addresses} from 'scripts/configs/types';
 import {
   generateJsConstants,
@@ -7,7 +7,7 @@ import {
   prefixWithPragma,
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 
 const govV2Addresses: Addresses = {
   SHORT_EXECUTOR: '0xEE56e2B3D491590B5b31738cC34d5232F378a8D5',
@@ -20,10 +20,11 @@ const govV2Addresses: Addresses = {
   CROSSCHAIN_FORWARDER_BASE: '0x3215225538da1546FE0DA88ee13019f402078942',
 };
 
-export function generateGovV2() {
+export const generateGovV2 = Effect.fn('generateGovV2')(function* () {
+  const fs = yield* FileSystem.FileSystem;
   const name = 'AaveGovernanceV2';
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/AaveGovernanceV2.sol`,
     prefixWithGeneratedWarning(
       prefixWithPragma(
@@ -35,7 +36,7 @@ export function generateGovV2() {
     ),
   );
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/AaveGovernanceV2.ts`,
     prefixWithGeneratedWarning(
       generateJsConstants({
@@ -48,4 +49,4 @@ export function generateGovV2() {
   return {
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

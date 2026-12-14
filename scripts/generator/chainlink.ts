@@ -1,4 +1,7 @@
-import * as fs from 'fs';
+import {Effect, FileSystem} from 'effect';
+import {ChainId, chainlinkFeeds} from '@aave-effect/chains';
+import {Hex} from 'viem';
+import {GeneratorError} from 'scripts/errors';
 import {
   generateJsConstants,
   generateSolidityConstants,
@@ -6,9 +9,8 @@ import {
   prefixWithPragma,
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
-import {ChainId, chainlinkFeeds} from '@aave-dao/toolbox';
 
-const CHAIN_ID_TO_NAME = {
+const CHAIN_ID_TO_NAME: Record<number, string> = {
   [ChainId.mainnet]: 'Ethereum',
   [ChainId.polygon]: 'Polygon',
   [ChainId.avalanche]: 'Avalanche',
@@ -28,46 +30,49 @@ const CHAIN_ID_TO_NAME = {
   [ChainId.arc]: 'Arc',
 };
 
-export function generateChainlink() {
-  return {
-    js: Object.keys(chainlinkFeeds).map((chainId) => {
-      if (!CHAIN_ID_TO_NAME[chainId]) throw new Error(`Skipped chainId: ${chainId} on chainlink`);
-      const name = `Chainlink${CHAIN_ID_TO_NAME[chainId]}`;
-      const addresses = chainlinkFeeds[chainId as keyof typeof chainlinkFeeds].reduce(
-        (acc, feed) => {
-          // the name is not unique as there are multiple feeds e.g. for USDC / USDC
-          // therefore we prefix svr feeds with `SVR_` and suffix the underlying base feed with `_BASE`
-          if ((feed as any).secondaryProxyAddress) {
-            acc[feed.name] = (feed as any).secondaryProxyAddress;
-            acc[feed.name + '_BASE'] = (feed as any).proxyAddress;
-          } else if (feed.proxyAddress) acc[feed.name] = feed.proxyAddress;
-          return acc;
-        },
-        {},
+export const generateChainlink = Effect.fn('generateChainlink')(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const js: string[] = [];
+  for (const [chainId, feeds] of Object.entries(chainlinkFeeds)) {
+    const chainName = CHAIN_ID_TO_NAME[Number(chainId)];
+    if (!chainName) {
+      return yield* Effect.fail(
+        new GeneratorError({message: `Skipped chainId: ${chainId} on chainlink`}),
       );
+    }
+    const name = `Chainlink${chainName}`;
+    const addresses: Record<string, Hex> = {};
+    for (const feed of feeds) {
+      // the name is not unique as there are multiple feeds e.g. for USDC / USDC
+      // therefore we prefix svr feeds with `SVR_` and suffix the underlying base feed with `_BASE`
+      if ('secondaryProxyAddress' in feed && feed.secondaryProxyAddress) {
+        addresses[feed.name] = feed.secondaryProxyAddress;
+        addresses[feed.name + '_BASE'] = feed.proxyAddress;
+      } else if (feed.proxyAddress) addresses[feed.name] = feed.proxyAddress;
+    }
 
-      let solidityLibrary = wrapIntoSolidityLibrary(
-        generateSolidityConstants({
+    const solidityLibrary = wrapIntoSolidityLibrary(
+      generateSolidityConstants({
+        chainId: Number(chainId),
+        addresses,
+      }),
+      name,
+    );
+
+    yield* fs.writeFileString(
+      `./src/${name}.sol`,
+      prefixWithGeneratedWarning(prefixWithPragma(solidityLibrary)),
+    );
+    yield* fs.writeFileString(
+      `./src/ts/${name}.ts`,
+      prefixWithGeneratedWarning(
+        generateJsConstants({
           chainId: Number(chainId),
-          addresses,
-        }),
-        name,
-      );
-
-      fs.writeFileSync(
-        `./src/${name}.sol`,
-        prefixWithGeneratedWarning(prefixWithPragma(solidityLibrary)),
-      );
-      fs.writeFileSync(
-        `./src/ts/${name}.ts`,
-        prefixWithGeneratedWarning(
-          generateJsConstants({
-            chainId: Number(chainId),
-            addresses: {...addresses, CHAIN_ID: {value: Number(chainId), type: 'uint256'}},
-          }).join('\n'),
-        ),
-      );
-      return `export * as ${name} from './${name}';`;
-    }),
-  };
-}
+          addresses: {...addresses, CHAIN_ID: {value: Number(chainId), type: 'uint256'}},
+        }).join('\n'),
+      ),
+    );
+    js.push(`export * as ${name} from './${name}';`);
+  }
+  return {js};
+});

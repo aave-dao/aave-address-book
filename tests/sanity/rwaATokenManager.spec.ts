@@ -1,8 +1,9 @@
 import {describe, it, expect} from 'vitest';
 import * as addressBook from 'src/ts/AaveAddressBook';
 import {getContract, keccak256, toBytes} from 'viem';
-import {getClient} from 'scripts/clients';
-import {bytes32toAddress, getImplementationStorageSlot} from 'scripts/generator/utils';
+import {getClient} from 'tests/clients';
+import {Effect} from 'effect';
+import {getImplementation} from 'scripts/generator/utils';
 
 // roles as defined in RwaAToken and RwaATokenManager of aave-v3-horizon
 const ATOKEN_ADMIN_ROLE = keccak256(toBytes('ATOKEN_ADMIN'));
@@ -73,9 +74,7 @@ async function checkImpl(addresses: Record<string, any>) {
 
   const client = getClient(addresses.CHAIN_ID);
   for (const asset of Object.keys(addresses.ASSETS)) {
-    const impl = bytes32toAddress(
-      await getImplementationStorageSlot(client, addresses.ASSETS[asset].A_TOKEN),
-    );
+    const impl = await Effect.runPromise(getImplementation(client, addresses.ASSETS[asset].A_TOKEN));
     const expectedImpl = RWA_ASSETS.includes(asset)
       ? addresses.RWA_A_TOKEN_IMPL
       : addresses.DEFAULT_A_TOKEN_IMPL;

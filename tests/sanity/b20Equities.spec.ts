@@ -1,9 +1,9 @@
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 import {describe, expect, it} from 'vitest';
 import {flattenedAddresses} from 'ui/src/utils/getAddresses';
 import {getAddress, getContract, Hex, PublicClient} from 'viem';
 import {getCode} from 'viem/actions';
-import {getClient} from 'scripts/clients';
+import {getClient} from 'tests/clients';
 
 // https://docs.base.org/specifications/b20/reference/constants
 const B20_FACTORY = getAddress('0xb20f000000000000000000000000000000000000');

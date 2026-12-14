@@ -1,15 +1,20 @@
-import {Address, Client, getContract, zeroAddress} from 'viem';
+import {Effect} from 'effect';
+import {Client, getContract} from 'viem';
+import {rpcCall} from '@aave-effect/chains';
 import {PoolConfig} from 'scripts/configs/types';
-import {bytes32toAddress, getImplementationStorageSlot} from 'scripts/generator/utils';
+import {getImplementation} from 'scripts/generator/utils';
 import {ILendingPoolAddressesProvider_ABI} from 'src/ts/abis/ILendingPoolAddressesProvider';
 import {mainnetAmmV2Pool} from 'scripts/configs/pools/ethereum';
 
-export async function fetchPoolAddresses(client: Client, poolConfig: PoolConfig) {
-  const addressProviderContract = getContract({
+export const fetchPoolAddresses = Effect.fn('fetchPoolAddressesV2')(function* (
+  client: Client,
+  poolConfig: PoolConfig,
+) {
+  const provider = getContract({
     address: poolConfig.POOL_ADDRESSES_PROVIDER,
     abi: ILendingPoolAddressesProvider_ABI,
     client,
-  });
+  }).read;
 
   const [
     POOL,
@@ -20,25 +25,30 @@ export async function fetchPoolAddresses(client: Client, poolConfig: PoolConfig)
     EMERGENCY_ADMIN,
     AAVE_PROTOCOL_DATA_PROVIDER,
     LENDING_POOL_COLLATERAL_MANAGER,
-  ] = await Promise.all([
-    addressProviderContract.read.getLendingPool(),
-    addressProviderContract.read.getLendingRateOracle(),
-    addressProviderContract.read.getLendingPoolConfigurator(),
-    addressProviderContract.read.getPriceOracle(),
-    addressProviderContract.read.getPoolAdmin(),
-    addressProviderContract.read.getEmergencyAdmin(),
-    addressProviderContract.read.getAddress([
-      poolConfig.name === mainnetAmmV2Pool.name
-        ? '0x1000000000000000000000000000000000000000000000000000000000000000'
-        : '0x0100000000000000000000000000000000000000000000000000000000000000',
-    ]),
-    addressProviderContract.read.getLendingPoolCollateralManager(),
-  ]);
+  ] = yield* Effect.all(
+    [
+      rpcCall('getLendingPool', () => provider.getLendingPool()),
+      rpcCall('getLendingRateOracle', () => provider.getLendingRateOracle()),
+      rpcCall('getLendingPoolConfigurator', () => provider.getLendingPoolConfigurator()),
+      rpcCall('getPriceOracle', () => provider.getPriceOracle()),
+      rpcCall('getPoolAdmin', () => provider.getPoolAdmin()),
+      rpcCall('getEmergencyAdmin', () => provider.getEmergencyAdmin()),
+      rpcCall('getAddress', () =>
+        provider.getAddress([
+          poolConfig.name === mainnetAmmV2Pool.name
+            ? '0x1000000000000000000000000000000000000000000000000000000000000000'
+            : '0x0100000000000000000000000000000000000000000000000000000000000000',
+        ]),
+      ),
+      rpcCall('getLendingPoolCollateralManager', () => provider.getLendingPoolCollateralManager()),
+    ],
+    {concurrency: 'unbounded'},
+  );
 
-  const [POOL_IMPL, POOL_CONFIGURATOR_IMPL] = await Promise.all([
-    getImplementationStorageSlot(client, POOL),
-    getImplementationStorageSlot(client, POOL_CONFIGURATOR),
-  ]);
+  const [POOL_IMPL, POOL_CONFIGURATOR_IMPL] = yield* Effect.all(
+    [getImplementation(client, POOL), getImplementation(client, POOL_CONFIGURATOR)],
+    {concurrency: 'unbounded'},
+  );
 
   return {
     POOL_ADDRESSES_PROVIDER: {
@@ -46,12 +56,12 @@ export async function fetchPoolAddresses(client: Client, poolConfig: PoolConfig)
       type: 'ILendingPoolAddressesProvider',
     },
     POOL: {value: POOL, type: 'ILendingPool'},
-    POOL_IMPL: bytes32toAddress(POOL_IMPL),
+    POOL_IMPL,
     POOL_CONFIGURATOR: {
       value: POOL_CONFIGURATOR,
       type: 'ILendingPoolConfigurator',
     },
-    POOL_CONFIGURATOR_IMPL: bytes32toAddress(POOL_CONFIGURATOR_IMPL),
+    POOL_CONFIGURATOR_IMPL,
     ORACLE: {
       value: ORACLE,
       type: 'IAaveOracle',
@@ -65,4 +75,4 @@ export async function fetchPoolAddresses(client: Client, poolConfig: PoolConfig)
     POOL_ADMIN,
     EMERGENCY_ADMIN,
   };
-}
+});

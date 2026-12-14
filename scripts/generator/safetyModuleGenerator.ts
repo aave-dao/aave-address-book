@@ -1,4 +1,4 @@
-import fs from 'fs';
+import {Effect, FileSystem} from 'effect';
 import {
   generateJsConstants,
   generateSolidityConstants,
@@ -6,7 +6,7 @@ import {
   prefixWithPragma,
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 
 export const SAFETY_MODULE = {
   STK_AAVE: '0x4da27a545c0c5B758a6BA100e3a049001de870f5',
@@ -18,10 +18,11 @@ export const SAFETY_MODULE = {
   STK_AAVE_WSTETH_BPTV2_ORACLE: '0xADf86b537eF08591c2777E144322E8b0Ca7E82a7',
 } as const;
 
-export function generateSafetyModule() {
+export const generateSafetyModule = Effect.fn('generateSafetyModule')(function* () {
+  const fs = yield* FileSystem.FileSystem;
   const name = 'AaveSafetyModule';
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/AaveSafetyModule.sol`,
     prefixWithGeneratedWarning(
       prefixWithPragma(
@@ -33,7 +34,7 @@ export function generateSafetyModule() {
     ),
   );
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/AaveSafetyModule.ts`,
     prefixWithGeneratedWarning(
       generateJsConstants({
@@ -46,4 +47,4 @@ export function generateSafetyModule() {
   return {
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

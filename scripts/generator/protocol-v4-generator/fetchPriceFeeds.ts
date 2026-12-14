@@ -1,5 +1,7 @@
+import {Effect} from 'effect';
 import {Client, Hex, getAddress} from 'viem';
 import {multicall} from 'viem/actions';
+import {rpcCall} from '@aave-effect/chains';
 import {ISpokeV4_ABI} from 'src/ts/abis/ISpokeV4';
 import {IAaveOracleV4_ABI} from 'src/ts/abis/IAaveOracleV4';
 
@@ -15,12 +17,12 @@ export interface FetchPriceFeedsResult {
   oraclesByBaseKey: Map<string, Hex>;
 }
 
-export async function fetchPriceFeeds(
+export const fetchPriceFeeds = Effect.fn('fetchPriceFeeds')(function* (
   client: Client,
   spokesByBaseKey: Record<string, Hex>,
   hubNameByAddress: Map<string, string>,
   symbolByHubAsset: Map<string, string>,
-): Promise<FetchPriceFeedsResult> {
+) {
   const priceFeeds: FetchedPriceFeed[] = [];
   const oraclesByBaseKey = new Map<string, Hex>();
 
@@ -32,10 +34,12 @@ export async function fetchPriceFeeds(
     {address: addr, abi: ISpokeV4_ABI, functionName: 'ORACLE'} as const,
     {address: addr, abi: ISpokeV4_ABI, functionName: 'getReserveCount'} as const,
   ]);
-  const headResults = await multicall(client, {
-    allowFailure: false,
-    contracts: headContracts,
-  });
+  const headResults = yield* rpcCall('spoke ORACLE and getReserveCount', () =>
+    multicall(client, {
+      allowFailure: false,
+      contracts: headContracts,
+    }),
+  );
 
   const spokeHeads = entries.map(([key, addr], i) => {
     const oracle = getAddress(headResults[i * 2] as Hex);
@@ -59,30 +63,34 @@ export async function fetchPriceFeeds(
     })),
   );
 
-  const reserveResults = await multicall(client, {
-    allowFailure: false,
-    contracts: tasks.map(
-      (t) =>
-        ({
-          address: t.spokeAddr,
-          abi: ISpokeV4_ABI,
-          functionName: 'getReserve',
-          args: [BigInt(t.reserveId)],
-        }) as const,
-    ),
-  });
-  const priceFeedResults = await multicall(client, {
-    allowFailure: false,
-    contracts: tasks.map(
-      (t) =>
-        ({
-          address: t.oracle,
-          abi: IAaveOracleV4_ABI,
-          functionName: 'getReserveSource',
-          args: [BigInt(t.reserveId)],
-        }) as const,
-    ),
-  });
+  const reserveResults = yield* rpcCall('getReserve', () =>
+    multicall(client, {
+      allowFailure: false,
+      contracts: tasks.map(
+        (t) =>
+          ({
+            address: t.spokeAddr,
+            abi: ISpokeV4_ABI,
+            functionName: 'getReserve',
+            args: [BigInt(t.reserveId)],
+          }) as const,
+      ),
+    }),
+  );
+  const priceFeedResults = yield* rpcCall('getReserveSource', () =>
+    multicall(client, {
+      allowFailure: false,
+      contracts: tasks.map(
+        (t) =>
+          ({
+            address: t.oracle,
+            abi: IAaveOracleV4_ABI,
+            functionName: 'getReserveSource',
+            args: [BigInt(t.reserveId)],
+          }) as const,
+      ),
+    }),
+  );
 
   for (let i = 0; i < tasks.length; i++) {
     const t = tasks[i];
@@ -96,5 +104,6 @@ export async function fetchPriceFeeds(
     }
   }
 
-  return {priceFeeds, oraclesByBaseKey};
-}
+  const result: FetchPriceFeedsResult = {priceFeeds, oraclesByBaseKey};
+  return result;
+});

@@ -1,4 +1,4 @@
-import * as fs from 'fs';
+import {Effect, FileSystem} from 'effect';
 import {Addresses} from 'scripts/configs/types';
 import {
   generateJsConstants,
@@ -7,7 +7,7 @@ import {
   prefixWithPragma,
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 
 const v1Addresses: Addresses = {
   ADDRESSES_PROVIDER: '0x24a42fD28C976A61Df5D00D0599C34c4f90748c8',
@@ -15,10 +15,11 @@ const v1Addresses: Addresses = {
   POOL: '0x398eC7346DcD622eDc5ae82352F02bE94C62d119',
 };
 
-export function generateAaveV1() {
+export const generateAaveV1 = Effect.fn('generateAaveV1')(function* () {
+  const fs = yield* FileSystem.FileSystem;
   const name = 'AaveV1';
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/AaveV1.sol`,
     prefixWithGeneratedWarning(
       prefixWithPragma(
@@ -30,7 +31,7 @@ export function generateAaveV1() {
     ),
   );
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/AaveV1.ts`,
     prefixWithGeneratedWarning(
       generateJsConstants({
@@ -43,4 +44,4 @@ export function generateAaveV1() {
   return {
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

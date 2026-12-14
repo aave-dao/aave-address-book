@@ -1,11 +1,17 @@
-import {ChainId, ChainList, getExplorer, getSourceCode} from '@aave-dao/toolbox';
+import {Effect, ManagedRuntime} from 'effect';
+import {ChainId} from '@aave-effect/chains';
+import {Explorers, getExplorer} from '@aave-effect/explorers';
 import {describe, expect, it} from 'vitest';
 import {flattenedAddresses, ListItem} from 'ui/src/utils/getAddresses';
 import verified from 'tests/cache/verified.json';
 import {writeFileSync} from 'fs';
 import {Address, Hex, PublicClient, zeroAddress} from 'viem';
 import {getCode} from 'viem/actions';
-import {getClient} from 'scripts/clients';
+import {getClient} from 'tests/clients';
+import {ExplorersLive} from 'scripts/runtime';
+import {chainById} from 'scripts/generator/utils';
+
+const explorers = ManagedRuntime.make(ExplorersLive);
 
 const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY as string;
 
@@ -22,7 +28,7 @@ async function checkProxyVerification(item: ListItem, guid: string) {
     guid,
   };
   const formattedParams = new URLSearchParams(params).toString();
-  const url = `${getApiUrl(item.chainId)}?${formattedParams}`;
+  const url = `${await explorers.runPromise(getApiUrl(item.chainId))}?${formattedParams}`;
   try {
     const request = await fetch(url);
     const {status} = await request.json();
@@ -41,7 +47,7 @@ async function verifyProxy(item: ListItem) {
     action: 'verifyproxycontract',
   };
   const formattedParams = new URLSearchParams(params).toString();
-  const url = `${getApiUrl(item.chainId)}?${formattedParams}`;
+  const url = `${await explorers.runPromise(getApiUrl(item.chainId))}?${formattedParams}`;
   try {
     const request = await fetch(url, {
       method: 'POST',
@@ -60,44 +66,53 @@ async function verifyProxy(item: ListItem) {
 }
 
 async function checkVerified(item: ListItem) {
-  try {
-    await sleep(1000);
-    const source = await getSourceCode({
-      chainId: item.chainId,
-      apiKey: process.env.ETHERSCAN_API_KEY,
-      address: item.value as Address,
-      apiUrl: getApiUrl(item.chainId),
-    });
+  await sleep(1000);
+  const lookup = Effect.gen(function* () {
+    const apiUrl = yield* getApiUrl(item.chainId);
+    const source = yield* Explorers.use((explorers) =>
+      explorers.getSourceCode({
+        chainId: item.chainId,
+        apiKey: process.env.ETHERSCAN_API_KEY,
+        address: item.value as Address,
+        apiUrl,
+      }),
+    ).pipe(
+      Effect.catchTag('ContractNotVerifiedError', () =>
+        Effect.succeed({ContractName: '', SourceCode: ''}),
+      ),
+    );
     if (!source.ContractName) {
       // etherscan returns proxy contracts as non verified if the proxy is not manually assigned
       // therefore we try to manually assign it
       if (['S_TOKEN', 'V_TOKEN', 'A_TOKEN'].includes(item.path[item.path.length - 1])) {
-        await verifyProxy(item);
+        yield* Effect.promise(() => verifyProxy(item));
       }
     }
     return {status: '1', result: source};
-  } catch (e) {
-    // Etherscan V2 rejects chains not covered by the caller's API-key tier with
-    // "Missing or unsupported chainid parameter". That is an env/credential
-    // limitation, not a verification failure, so skip rather than flagging the
-    // address as unverified.
-    const msg = e instanceof Error ? e.message : String(e);
-    if (msg.includes('unsupported chainid')) {
-      console.warn(`skipping ${item.value} on chain ${item.chainId}: ${msg}`);
-      return {status: 'skip', result: e};
-    }
-    console.error(e);
-    return {status: '0', result: e};
-  }
+  }).pipe(
+    Effect.catchTag('ExplorerError', (e) => {
+      // Etherscan V2 rejects chains not covered by the caller's API-key tier with
+      // "Missing or unsupported chainid parameter". That is an env/credential
+      // limitation, not a verification failure, so skip rather than flagging the
+      // address as unverified.
+      if (e.message.includes('unsupported chainid')) {
+        console.warn(`skipping ${item.value} on chain ${item.chainId}: ${e.message}`);
+        return Effect.succeed({status: 'skip', result: e});
+      }
+      console.error(e);
+      return Effect.succeed({status: '0', result: e});
+    }),
+  );
+  return explorers.runPromise(lookup);
 }
 
 function getApiUrl(chainId: number) {
-  if (chainId === ChainId.soneium) return `https://soneium.blockscout.com/api`;
-  if (chainId === ChainId.bob) return `https://explorer.gobob.xyz/api`;
-  if (chainId === ChainId.ink) return `https://explorer.inkonchain.com/api/`;
-  if (chainId === ChainId.scroll) return `https://scroll.blockscout.com/api`;
-  if (chainId === ChainId.xLayer) return `https://www.oklink.com/api`;
-  return getExplorer(chainId).api;
+  if (chainId === ChainId.soneium) return Effect.succeed(`https://soneium.blockscout.com/api`);
+  if (chainId === ChainId.bob) return Effect.succeed(`https://explorer.gobob.xyz/api`);
+  if (chainId === ChainId.ink) return Effect.succeed(`https://explorer.inkonchain.com/api/`);
+  if (chainId === ChainId.scroll) return Effect.succeed(`https://scroll.blockscout.com/api`);
+  if (chainId === ChainId.xLayer) return Effect.succeed(`https://www.oklink.com/api`);
+  return getExplorer(chainId).pipe(Effect.map((explorer) => explorer.api));
 }
 
 const knownErrors = {
@@ -153,7 +168,7 @@ describe('verification', {timeout: 500_000}, () => {
         ![ChainId.harmony, ChainId.fantom, ChainId.zksync, ChainId.arc].includes(
           item.chainId as any,
         ) &&
-        !ChainList[item.chainId].testnet &&
+        !chainById(item.chainId).testnet &&
         !knownErrors[item.chainId]?.[item.value] &&
         (!verified[item.chainId]?.[item.value] ||
           verified[item.chainId]?.[item.value] === zeroAddress),

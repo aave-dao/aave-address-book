@@ -1,4 +1,4 @@
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 import {V4Config} from 'scripts/configs/types';
 
 export const baseV4Config: V4Config = {

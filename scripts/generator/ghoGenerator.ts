@@ -1,4 +1,4 @@
-import * as fs from 'fs';
+import {Effect, FileSystem} from 'effect';
 import {GhoAddresses, NetworkAddresses} from 'scripts/configs/types';
 import {
   generateJsConstants,
@@ -8,7 +8,8 @@ import {
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
 
-export function generateGho(config: GhoAddresses) {
+export const generateGho = Effect.fn('generateGho')(function* (config: GhoAddresses) {
+  const fs = yield* FileSystem.FileSystem;
   const name = `Gho${config.name}`;
 
   let solidityLibrary = wrapIntoSolidityLibrary(
@@ -16,11 +17,11 @@ export function generateGho(config: GhoAddresses) {
     name,
   );
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/${name}.sol`,
     prefixWithGeneratedWarning(prefixWithPragma(solidityLibrary)),
   );
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/${name}.ts`,
     prefixWithGeneratedWarning(
       generateJsConstants({
@@ -32,4 +33,4 @@ export function generateGho(config: GhoAddresses) {
   return {
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

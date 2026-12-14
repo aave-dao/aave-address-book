@@ -1,4 +1,4 @@
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 import {UmbrellaConfig} from 'scripts/configs/types';
 
 export const umbrellaMainnetConfig: UmbrellaConfig = {

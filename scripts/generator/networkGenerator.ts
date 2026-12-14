@@ -1,4 +1,5 @@
-import * as fs from 'fs';
+import {Effect, FileSystem} from 'effect';
+import {GeneratorError} from 'scripts/errors';
 import {Addresses, NetworkAddresses} from 'scripts/configs/types';
 import {
   extractTypes,
@@ -9,15 +10,20 @@ import {
   wrapIntoSolidityLibrary,
 } from 'scripts/generator/utils';
 
-export function generateNetworkAddresses(
+export const generateNetworkAddresses = Effect.fn('generateNetworkAddresses')(function* (
   config: NetworkAddresses<any>,
   v3Addresses: Addresses = {},
 ) {
+  const fs = yield* FileSystem.FileSystem;
   const name = `Misc${config.name}`;
 
   for (const key of Object.keys(v3Addresses)) {
     if (key in config.addresses)
-      throw new Error(`${name}: ${key} is fetched from the V3 pool, remove it from the config`);
+      return yield* Effect.fail(
+        new GeneratorError({
+          message: `${name}: ${key} is fetched from the V3 pool, remove it from the config`,
+        }),
+      );
   }
   const addresses = {...v3Addresses, ...config.addresses};
 
@@ -28,13 +34,14 @@ export function generateNetworkAddresses(
 
   const types = extractTypes(addresses);
   if (types.includes('IAaveEcosystemReserveController')) types.push('IStreamable');
-  if (types.length) solidityLibrary = `import {${types.join(', ')}} from './Misc.sol';\n` + solidityLibrary;
+  if (types.length)
+    solidityLibrary = `import {${types.join(', ')}} from './Misc.sol';\n` + solidityLibrary;
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/${name}.sol`,
     prefixWithGeneratedWarning(prefixWithPragma(solidityLibrary)),
   );
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/${name}.ts`,
     prefixWithGeneratedWarning(
       generateJsConstants({
@@ -46,4 +53,4 @@ export function generateNetworkAddresses(
   return {
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

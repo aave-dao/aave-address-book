@@ -1,6 +1,6 @@
-import {Client, Hex, getAddress, parseAbi, zeroAddress} from 'viem';
-import {readContract} from 'viem/actions';
-import * as fs from 'fs';
+import {Effect, FileSystem} from 'effect';
+import {Client, Hex, getAddress, getContract, parseAbi, zeroAddress} from 'viem';
+import {Rpc, rpcCall} from '@aave-effect/chains';
 import {
   StableVaultAccountingConfig,
   StableVaultChainKind,
@@ -8,13 +8,11 @@ import {
   StableVaultEarningConfig,
   Addresses,
 } from 'scripts/configs/types';
-import {getClient} from 'scripts/clients';
 import {fixSymbol} from 'scripts/generator/assetsLibraryGenerator';
 import {
-  bytes32toAddress,
   generateJsConstants,
   generateSolidityConstants,
-  getImplementationStorageSlot,
+  getImplementation,
   prefixWithGeneratedWarning,
   prefixWithPragma,
   wrapIntoSolidityLibrary,
@@ -103,70 +101,80 @@ type StableVaultAsset = {
   STRATEGIES: Hex[];
 };
 
-const read = <T>(client: Client, address: Hex, functionName: string, args: unknown[] = []) =>
-  readContract(client, {address, abi: ABI, functionName, args} as any) as Promise<T>;
+const at = (client: Client, address: Hex) => getContract({address, abi: ABI, client}).read;
 
-async function fetchWiring(
+const fetchWiring = Effect.fn('fetchWiring')(function* (
   client: Client,
   kind: StableVaultChainKind,
   config: StableVaultConfig,
   gateway: Hex,
-): Promise<Record<string, Hex>> {
+) {
   const a = config.addresses;
   const wiring: Record<string, Hex> = {};
   for (const [key, id] of Object.entries(POLICY_IDS[kind])) {
-    wiring[key] = await read<Hex>(client, a.POLICY_REGISTRY, 'getPolicy', [id]);
+    wiring[key] = yield* rpcCall(`getPolicy ${key}`, () =>
+      at(client, a.POLICY_REGISTRY).getPolicy([id]),
+    );
   }
-  wiring.IOU_TOKEN_MANAGER = await read<Hex>(client, gateway, 'getIouTokenManager');
-  wiring.IOU_TOKEN = await read<Hex>(client, wiring.IOU_TOKEN_MANAGER, 'getAsset');
-  wiring.SLIPPAGE_COVERAGE_VAULT = await read<Hex>(client, a.SWAPPER, 'getSlippageVault');
-  wiring.ADI_CROSS_CHAIN_CONTROLLER = await read<Hex>(
-    client,
-    a.ADI_ADAPTER,
-    'getCrossChainController',
+  const iouTokenManager = yield* rpcCall('getIouTokenManager', () =>
+    at(client, gateway).getIouTokenManager(),
+  );
+  wiring.IOU_TOKEN_MANAGER = iouTokenManager;
+  wiring.IOU_TOKEN = yield* rpcCall('getAsset', () => at(client, iouTokenManager).getAsset());
+  wiring.SLIPPAGE_COVERAGE_VAULT = yield* rpcCall('getSlippageVault', () =>
+    at(client, a.SWAPPER).getSlippageVault(),
+  );
+  wiring.ADI_CROSS_CHAIN_CONTROLLER = yield* rpcCall('getCrossChainController', () =>
+    at(client, a.ADI_ADAPTER).getCrossChainController(),
   );
   return wiring;
-}
+});
 
-async function fetchAccountingWiring(
+const fetchAccountingWiring = Effect.fn('fetchAccountingWiring')(function* (
   client: Client,
   config: StableVaultAccountingConfig,
-): Promise<Record<string, Hex>> {
+) {
   const a = config.addresses;
+  const factory = at(client, a.ACCOUNT_FACTORY);
   const wiring: Record<string, Hex> = {};
-  wiring.FUNDS_HANDLER = await read<Hex>(client, a.ACCOUNTING_CHAIN_GATEWAY, 'getFundsHandler');
-  wiring.ENTRY_POINT = await read<Hex>(client, a.ACCOUNT_FACTORY, 'ENTRY_POINT');
-  wiring.ACCOUNT_IMPL = await read<Hex>(client, a.ACCOUNT_FACTORY, 'ACCOUNT_IMPL');
-  wiring.SINGLE_SIGNER_VALIDATION_MODULE = await read<Hex>(
-    client,
-    a.ACCOUNT_FACTORY,
-    'SINGLE_SIGNER_VALIDATION_MODULE',
+  wiring.FUNDS_HANDLER = yield* rpcCall('getFundsHandler', () =>
+    at(client, a.ACCOUNTING_CHAIN_GATEWAY).getFundsHandler(),
+  );
+  wiring.ENTRY_POINT = yield* rpcCall('ENTRY_POINT', () => factory.ENTRY_POINT());
+  wiring.ACCOUNT_IMPL = yield* rpcCall('ACCOUNT_IMPL', () => factory.ACCOUNT_IMPL());
+  wiring.SINGLE_SIGNER_VALIDATION_MODULE = yield* rpcCall('SINGLE_SIGNER_VALIDATION_MODULE', () =>
+    factory.SINGLE_SIGNER_VALIDATION_MODULE(),
   );
   for (const [name, chainId] of Object.entries(config.earningChains)) {
-    wiring[`CHAIN_BALANCE_ORACLE_ADAPTER_${name}`] = await read<Hex>(
-      client,
-      a.CHAIN_BALANCE_ORACLE,
-      'getChainBalanceOracleAdapter',
-      [BigInt(chainId)],
+    wiring[`CHAIN_BALANCE_ORACLE_ADAPTER_${name}`] = yield* rpcCall(
+      `getChainBalanceOracleAdapter ${name}`,
+      () => at(client, a.CHAIN_BALANCE_ORACLE).getChainBalanceOracleAdapter([BigInt(chainId)]),
     );
   }
   return wiring;
-}
+});
 
-async function fetchAssets(
-  client: Client,
-  config: StableVaultConfig,
-): Promise<Record<string, StableVaultAsset>> {
+const fetchAssets = Effect.fn('fetchAssets')(function* (client: Client, config: StableVaultConfig) {
   const a = config.addresses;
-  const underlyings = await read<Hex[]>(client, a.ASSET_REGISTRY, 'getRegisteredAssets');
+  const underlyings = yield* rpcCall('getRegisteredAssets', () =>
+    at(client, a.ASSET_REGISTRY).getRegisteredAssets(),
+  );
   const assets: Record<string, StableVaultAsset> = {};
   for (const underlying of underlyings) {
-    const [symbol, decimals, oracleAdapter, strategies] = await Promise.all([
-      read<string>(client, underlying, 'symbol'),
-      read<number>(client, underlying, 'decimals'),
-      read<Hex>(client, a.PRICE_ORACLE, 'getOracleAdapterForAsset', [underlying]),
-      read<Hex[]>(client, a.ALLOCATOR, 'getStrategiesForAsset', [underlying]),
-    ]);
+    const token = at(client, underlying);
+    const [symbol, decimals, oracleAdapter, strategies] = yield* Effect.all(
+      [
+        rpcCall(`symbol of ${underlying}`, () => token.symbol()),
+        rpcCall(`decimals of ${underlying}`, () => token.decimals()),
+        rpcCall(`getOracleAdapterForAsset ${underlying}`, () =>
+          at(client, a.PRICE_ORACLE).getOracleAdapterForAsset([underlying]),
+        ),
+        rpcCall(`getStrategiesForAsset ${underlying}`, () =>
+          at(client, a.ALLOCATOR).getStrategiesForAsset([underlying]),
+        ),
+      ],
+      {concurrency: 'unbounded'},
+    );
 
     assets[fixSymbol(symbol, underlying)] = {
       decimals: Number(decimals),
@@ -176,18 +184,21 @@ async function fetchAssets(
     };
   }
   return assets;
-}
+});
 
-async function withImplementations(client: Client, addresses: Record<string, Hex>) {
+const withImplementations = Effect.fn('withImplementations')(function* (
+  client: Client,
+  addresses: Record<string, Hex>,
+) {
   const out: Record<string, Hex> = {};
   for (const [key, value] of Object.entries(addresses)) {
     out[key] = value;
     if (key === 'MAIN_ADMIN' || key === 'SECONDARY_ADMIN' || value === zeroAddress) continue;
-    const impl = bytes32toAddress(await getImplementationStorageSlot(client, value));
+    const impl = yield* getImplementation(client, value);
     if (impl !== zeroAddress) out[`${key}_IMPL`] = impl;
   }
   return out;
-}
+});
 
 export function generateStableVaultAccountingChain(config: StableVaultAccountingConfig) {
   return generateStableVault(
@@ -203,30 +214,30 @@ export function generateStableVaultEarningChain(config: StableVaultEarningConfig
     StableVaultChainKind.Earning,
     config,
     config.addresses.EARNING_CHAIN_GATEWAY,
-    async () => ({}),
+    () => Effect.succeed({}),
   );
 }
 
-async function generateStableVault(
+const generateStableVault = Effect.fn('generateStableVault')(function* <E>(
   chainKind: StableVaultChainKind,
   config: StableVaultConfig,
   gateway: Hex,
-  fetchChainKindWiring: (client: Client) => Promise<Record<string, Hex>>,
+  fetchChainKindWiring: (client: Client) => Effect.Effect<Record<string, Hex>, E>,
 ) {
-  const client = getClient(config.chainId);
-  if (!client) throw new Error(`client for chain not found for chainId: ${config.chainId}`);
+  const fs = yield* FileSystem.FileSystem;
+  const client = yield* (yield* Rpc).client(config.chainId);
 
   const name = `StableVault${config.name}`;
   const kind = StableVaultChainKind[chainKind];
   const {MAIN_ADMIN, SECONDARY_ADMIN, ...roots} = config.addresses;
-  const all = await withImplementations(client, {
+  const all = yield* withImplementations(client, {
     ...roots,
-    ...(await fetchWiring(client, chainKind, config, gateway)),
-    ...(await fetchChainKindWiring(client)),
+    ...(yield* fetchWiring(client, chainKind, config, gateway)),
+    ...(yield* fetchChainKindWiring(client)),
     MAIN_ADMIN,
     SECONDARY_ADMIN,
   });
-  const assets = await fetchAssets(client, config);
+  const assets = yield* fetchAssets(client, config);
 
   const addresses: Addresses = Object.fromEntries(
     Object.entries(all).map(([key, value]) => [
@@ -252,7 +263,7 @@ async function generateStableVault(
     assetConstants[`${symbol}_PRICE_ORACLE_ADAPTER`] = asset.PRICE_ORACLE_ADAPTER;
   }
 
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/${name}.sol`,
     prefixWithGeneratedWarning(
       prefixWithPragma(
@@ -277,7 +288,7 @@ async function generateStableVault(
       ),
     ),
   );
-  fs.writeFileSync(
+  yield* fs.writeFileString(
     `./src/ts/${name}.ts`,
     prefixWithGeneratedWarning(
       `export const CHAIN_KIND = '${kind}' as const;\n\n` +
@@ -292,4 +303,4 @@ async function generateStableVault(
   return {
     js: [`export * as ${name} from './${name}';`],
   };
-}
+});

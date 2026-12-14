@@ -1,5 +1,5 @@
 import {GovernanceConfig} from 'scripts/configs/types';
-import {ChainId} from '@aave-dao/toolbox';
+import {ChainId} from '@aave-effect/chains';
 
 export const governanceConfigBase: GovernanceConfig = {
   name: 'Base',

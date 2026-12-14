@@ -2,7 +2,7 @@ import {describe, it, expect} from 'vitest';
 import {Hex, parseAbi} from 'viem';
 import {readContract} from 'viem/actions';
 import * as addressBook from 'src/ts/AaveAddressBook';
-import {getClient} from 'scripts/clients';
+import {getClient} from 'tests/clients';
 
 const ABI = parseAbi([
   'function authority() view returns (address)',

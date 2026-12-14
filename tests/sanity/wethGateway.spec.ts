@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest';
 import * as addressBook from 'src/ts/AaveAddressBook';
 import {getContract} from 'viem';
-import {getClient} from 'scripts/clients';
+import {getClient} from 'tests/clients';
 import {IOwnable_ABI} from 'src/ts/abis/IOwnable';
 import {IWrappedTokenGatewayV3_ABI} from 'src/ts/abis/IWrappedTokenGatewayV3';
 import {getGovernance, getWhiteLabelGovernance, isPoolWhiteLabel} from 'tests/utils';

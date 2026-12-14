@@ -1,5 +1,8 @@
+import {Effect} from 'effect';
 import {Client, Hex, getAddress} from 'viem';
 import {multicall} from 'viem/actions';
+import {rpcCall} from '@aave-effect/chains';
+import {GeneratorError} from 'scripts/errors';
 import {ITokenizationSpokeV4_ABI} from 'src/ts/abis/ITokenizationSpokeV4';
 import {FetchedHubAsset} from 'scripts/generator/protocol-v4-generator/fetchHubAssets';
 
@@ -14,14 +17,14 @@ function normalizeForMatch(str: string): string {
   return str.replace(/[^a-z0-9]/gi, '').toLowerCase();
 }
 
-export async function fetchTokenizationSpokes(
+export const fetchTokenizationSpokes = Effect.fn('fetchTokenizationSpokes')(function* (
   client: Client,
   hubAddress: Hex,
   hubName: string,
   assets: FetchedHubAsset[],
   spokesByAssetId: Map<number, Hex[]>,
   knownNonTokenizationSpokes: Set<string>,
-): Promise<Map<number, Hex>> {
+) {
   const hub = getAddress(hubAddress);
   const results = new Map<number, Hex>();
   const hubLabel = toTitleCase(hubName);
@@ -49,10 +52,12 @@ export async function fetchTokenizationSpokes(
       {address: candidate, abi: ITokenizationSpokeV4_ABI, functionName: 'name'} as const,
     ]);
 
-    const validationResults = await multicall(client, {
-      allowFailure: true,
-      contracts: validationContracts,
-    });
+    const validationResults = yield* rpcCall('tokenization spoke candidates', () =>
+      multicall(client, {
+        allowFailure: true,
+        contracts: validationContracts,
+      }),
+    );
 
     // Using TokenizationSpoke name against Hub label and asset symbol for verification, can be replaced by
     // a more robust method in the future.
@@ -90,11 +95,13 @@ export async function fetchTokenizationSpokes(
   }
   for (const {asset} of pendingCandidates) {
     if (!results.has(asset.assetId) && candidateCounts.get(asset.assetId)! > 1) {
-      throw new Error(
-        `Could not identify tokenization spoke for asset ${asset.symbol} (id=${asset.assetId}) on hub ${hubAddress}`,
+      return yield* Effect.fail(
+        new GeneratorError({
+          message: `Could not identify tokenization spoke for asset ${asset.symbol} (id=${asset.assetId}) on hub ${hubAddress}`,
+        }),
       );
     }
   }
 
   return results;
-}
+});
