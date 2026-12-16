@@ -53,8 +53,6 @@ import {
 } from 'scripts/generator/stableVaultGenerator';
 import {stableVaultArbitrum} from 'scripts/configs/stableVault/arbitrum';
 import {stableVaultEthereum} from 'scripts/configs/stableVault/ethereum';
-import {stableVaultPreProdArbitrum} from 'scripts/configs/stableVault/preProdArbitrum';
-import {stableVaultPreProdEthereum} from 'scripts/configs/stableVault/preProdEthereum';
 import {generateGovV2} from 'scripts/generator/governanceV2Generator';
 import {prefixWithGeneratedWarning} from 'scripts/generator/utils';
 import {generateSafetyModule} from 'scripts/generator/safetyModuleGenerator';
@@ -253,8 +251,6 @@ async function main() {
   const stableVaultAddresses = await Promise.all([
     generateStableVaultAccountingChain(stableVaultArbitrum),
     generateStableVaultEarningChain(stableVaultEthereum),
-    generateStableVaultAccountingChain(stableVaultPreProdArbitrum),
-    generateStableVaultEarningChain(stableVaultPreProdEthereum),
   ]);
   const tokenListImports = await generateTokenList([
     ...v2LibraryNames,
