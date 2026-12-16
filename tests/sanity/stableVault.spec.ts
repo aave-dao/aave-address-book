@@ -34,6 +34,7 @@ const ACCESS_MANAGED = [
 const LIBRARIES = {
   StableVaultArbitrum: addressBook.StableVaultArbitrum,
   StableVaultEthereum: addressBook.StableVaultEthereum,
+  StableVaultAvalanche: addressBook.StableVaultAvalanche,
 };
 
 describe('stable vault', () => {
@@ -54,7 +55,9 @@ describe('stable vault', () => {
     it(`${name}: bridge adapters point to the gateway`, async () => {
       const gateway = addresses.ACCOUNTING_CHAIN_GATEWAY ?? addresses.EARNING_CHAIN_GATEWAY;
       expect(await read(addresses.CCIP_ADAPTER, 'getGateway')).toEqual(gateway);
-      expect(await read(addresses.ADI_ADAPTER, 'getGateway')).toEqual(gateway);
+      if (addresses.ADI_ADAPTER) {
+        expect(await read(addresses.ADI_ADAPTER, 'getGateway')).toEqual(gateway);
+      }
     });
 
     if (addresses.PAYMASTER) {

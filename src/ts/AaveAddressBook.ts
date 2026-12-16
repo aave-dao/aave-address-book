@@ -115,6 +115,7 @@ export * as UmbrellaEthereum from './UmbrellaEthereum';
 export * as UmbrellaBaseSepolia from './UmbrellaBaseSepolia';
 export * as StableVaultArbitrum from './StableVaultArbitrum';
 export * as StableVaultEthereum from './StableVaultEthereum';
+export * as StableVaultAvalanche from './StableVaultAvalanche';
 export * as ChainlinkEthereum from './ChainlinkEthereum';
 export * as ChainlinkOptimism from './ChainlinkOptimism';
 export * as ChainlinkBNB from './ChainlinkBNB';
