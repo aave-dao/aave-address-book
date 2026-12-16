@@ -5375,6 +5375,21 @@
     },
     "0x205e795336610f5131Be52F09218AF19f0f3eC60": {
       "name": "GnosisSafeProxy"
+    },
+    "0x07041776f5007ACa2A54844F50503a18A72A8b68": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x63a03E790bE63292A4407D9eeA2D42BbB1d40B4c": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0x351b9C92b058a4046df797a5FD5458C8567c59f1": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0xD9428a9151946F7CCbDBb2Cb7809955373aDDa90": {
+      "name": "OneUSDFixedAdapter"
+    },
+    "0x099dE2AE0b5122112549Dc4bB868edb66631e937": {
+      "name": "TransparentUpgradeableProxy"
     }
   },
   "10": {
@@ -13243,6 +13258,9 @@
     },
     "0xeD1706A278980ea6d12c2415cA2Fd538351a80F7": {
       "name": "ACLManager"
+    },
+    "0x74516924b6385F7F2290c5d8edd809aFeAe88429": {
+      "name": "Executor"
     }
   },
   "4326": {

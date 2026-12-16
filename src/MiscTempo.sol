@@ -21,6 +21,10 @@ library MiscTempo {
   // https://explore.tempo.xyz/address/0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9
   address internal constant V4_SECURITY_COUNCIL = 0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9;
 
+  // https://explore.tempo.xyz/address/0x74516924b6385F7F2290c5d8edd809aFeAe88429
+  address internal constant V4_SECURITY_COUNCIL_EXECUTOR =
+    0x74516924b6385F7F2290c5d8edd809aFeAe88429;
+
   // https://explore.tempo.xyz/address/0x66Ac7223048037826e12cef9a848199e31AEFabE
   address internal constant BUDGET_INCENTIVE_SAFE = 0x66Ac7223048037826e12cef9a848199e31AEFabE;
 
