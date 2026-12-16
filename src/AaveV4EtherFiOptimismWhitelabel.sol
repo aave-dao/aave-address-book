@@ -122,9 +122,9 @@ library AaveV4EtherFiOptimismWhitelabelSpokePriceFeeds {
   address internal constant CASH_SPOKE_iwQQQx_PRICE_FEED =
     0x7106e8D7f272BAa57dbB99372FBBC7FDD06D29DC;
 
-  // https://optimistic.etherscan.io/address/0x81D0305B9DC94f8f177Bbf6DbEB0278D7afF22Df
+  // https://optimistic.etherscan.io/address/0x7298Cdc4802B0D5C10220f572F69C6CFFCa0A9fd
   address internal constant CASH_SPOKE_iwTBLLx_PRICE_FEED =
-    0x81D0305B9DC94f8f177Bbf6DbEB0278D7afF22Df;
+    0x7298Cdc4802B0D5C10220f572F69C6CFFCa0A9fd;
 
   // https://optimistic.etherscan.io/address/0x7579977643ee68946DB95d9Cb5fF582674619025
   address internal constant CASH_SPOKE_USD_0_PRICE_FEED =
@@ -145,9 +145,9 @@ library AaveV4EtherFiOptimismWhitelabelSpokePriceFeeds {
   address internal constant CASH_SPOKE_wQQQx_PRICE_FEED =
     0xEE10AC041AD60e3db1a3DfbDa36dE6AEE8765135;
 
-  // https://optimistic.etherscan.io/address/0xB52601150b362cd78c3eA63BA1b565E7727fFbfC
+  // https://optimistic.etherscan.io/address/0x7298Cdc4802B0D5C10220f572F69C6CFFCa0A9fd
   address internal constant CASH_SPOKE_wTBLLx_PRICE_FEED =
-    0xB52601150b362cd78c3eA63BA1b565E7727fFbfC;
+    0x7298Cdc4802B0D5C10220f572F69C6CFFCa0A9fd;
 
   // https://optimistic.etherscan.io/address/0x71CDe3FA526ac8CaF6659bCB236730F0c7e7dA4a
   address internal constant CASH_SPOKE_liquidDeFi_PRICE_FEED =
