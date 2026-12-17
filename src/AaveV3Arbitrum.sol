@@ -588,6 +588,24 @@ library AaveV3ArbitrumAssets {
   // https://arbiscan.io/address/0x429F16dBA3B9e1900087Cbaa7b50D38Bc60fB73F
   address internal constant tBTC_INTEREST_RATE_STRATEGY =
     0x429F16dBA3B9e1900087Cbaa7b50D38Bc60fB73F;
+
+  // https://arbiscan.io/address/0x004B506865409877C9fA29bfb1ebA929984B9bbC
+  address internal constant USDG_UNDERLYING = 0x004B506865409877C9fA29bfb1ebA929984B9bbC;
+
+  uint8 internal constant USDG_DECIMALS = 6;
+
+  // https://arbiscan.io/address/0xf59036CAEBeA7dC4b86638DFA2E3C97dA9FcCd40
+  address internal constant USDG_A_TOKEN = 0xf59036CAEBeA7dC4b86638DFA2E3C97dA9FcCd40;
+
+  // https://arbiscan.io/address/0x173e54325AE58B072985DbF232436961981EA000
+  address internal constant USDG_V_TOKEN = 0x173e54325AE58B072985DbF232436961981EA000;
+
+  // https://arbiscan.io/address/0xf6bDD632625425cE368Bb19Af5A01C3C0344EB1D
+  address internal constant USDG_ORACLE = 0xf6bDD632625425cE368Bb19Af5A01C3C0344EB1D;
+
+  // https://arbiscan.io/address/0x429F16dBA3B9e1900087Cbaa7b50D38Bc60fB73F
+  address internal constant USDG_INTEREST_RATE_STRATEGY =
+    0x429F16dBA3B9e1900087Cbaa7b50D38Bc60fB73F;
 }
 library AaveV3ArbitrumEModes {
   uint8 internal constant NONE = 0;

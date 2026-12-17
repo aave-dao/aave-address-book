@@ -1517,6 +1517,24 @@ library AaveV3EthereumAssets {
   // https://etherscan.io/address/0x9ec6F08190DeA04A54f8Afc53Db96134e5E3FdFB
   address internal constant cirBTC_INTEREST_RATE_STRATEGY =
     0x9ec6F08190DeA04A54f8Afc53Db96134e5E3FdFB;
+
+  // https://etherscan.io/address/0x07041776f5007ACa2A54844F50503a18A72A8b68
+  address internal constant USAT_UNDERLYING = 0x07041776f5007ACa2A54844F50503a18A72A8b68;
+
+  uint8 internal constant USAT_DECIMALS = 6;
+
+  // https://etherscan.io/address/0x63a03E790bE63292A4407D9eeA2D42BbB1d40B4c
+  address internal constant USAT_A_TOKEN = 0x63a03E790bE63292A4407D9eeA2D42BbB1d40B4c;
+
+  // https://etherscan.io/address/0x351b9C92b058a4046df797a5FD5458C8567c59f1
+  address internal constant USAT_V_TOKEN = 0x351b9C92b058a4046df797a5FD5458C8567c59f1;
+
+  // https://etherscan.io/address/0xD9428a9151946F7CCbDBb2Cb7809955373aDDa90
+  address internal constant USAT_ORACLE = 0xD9428a9151946F7CCbDBb2Cb7809955373aDDa90;
+
+  // https://etherscan.io/address/0x9ec6F08190DeA04A54f8Afc53Db96134e5E3FdFB
+  address internal constant USAT_INTEREST_RATE_STRATEGY =
+    0x9ec6F08190DeA04A54f8Afc53Db96134e5E3FdFB;
 }
 library AaveV3EthereumEModes {
   uint8 internal constant NONE = 0;
