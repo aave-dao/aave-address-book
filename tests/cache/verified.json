@@ -5588,6 +5588,21 @@
     },
     "0x8E2E0b82046B6eB4E7970E3a7fE646a86E1aD616": {
       "name": "CapsBorrowForwarder"
+    },
+    "0x07041776f5007ACa2A54844F50503a18A72A8b68": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x63a03E790bE63292A4407D9eeA2D42BbB1d40B4c": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0x351b9C92b058a4046df797a5FD5458C8567c59f1": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0xD9428a9151946F7CCbDBb2Cb7809955373aDDa90": {
+      "name": "OneUSDFixedAdapter"
+    },
+    "0x099dE2AE0b5122112549Dc4bB868edb66631e937": {
+      "name": "TransparentUpgradeableProxy"
     }
   },
   "10": {
@@ -15746,6 +15761,24 @@
     },
     "0x8B220a1bDd6A0f0f275DB7a10f4a37afE81bF8C2": {
       "name": "AaveGhoCcipBridge"
+    },
+    "0x47B87f45bD4b579c39384BfDEc9B22aF43946E23": {
+      "name": "EACAggregatorProxy"
+    },
+    "0xA38eE6B67F266FdAcAcf7555226C792c75104687": {
+      "name": "EACAggregatorProxy"
+    },
+    "0xe4A7ae370fbaed5B05F9bA1af56D2B5E10c8A0a5": {
+      "name": "EACAggregatorProxy"
+    },
+    "0xCF5fc199F6Fd382c06268Eb68205C134E533baF1": {
+      "name": "EACAggregatorProxy"
+    },
+    "0x5DC18AD2c67B136f56B17352fFEC2B7685691269": {
+      "name": "EACAggregatorProxy"
+    },
+    "0xeEDc7412E991a3F2BD693eb2aC7fB0F27d4660dA": {
+      "name": "EACAggregatorProxy"
     }
   },
   "9745": {
@@ -18495,6 +18528,18 @@
     },
     "0x51828daBf24a268b4dbFc0CE486c146bBFD3F51F": {
       "name": "TransparentUpgradeableProxy"
+    },
+    "0x004B506865409877C9fA29bfb1ebA929984B9bbC": {
+      "name": "ERC1967Proxy"
+    },
+    "0xf59036CAEBeA7dC4b86638DFA2E3C97dA9FcCd40": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0x173e54325AE58B072985DbF232436961981EA000": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0xf6bDD632625425cE368Bb19Af5A01C3C0344EB1D": {
+      "name": "PriceCapAdapterStable"
     }
   },
   "42220": {

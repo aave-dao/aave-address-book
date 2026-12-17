@@ -3682,6 +3682,26 @@
       }
     },
     {
+      "chainId": 1,
+      "address": "0x07041776f5007ACa2A54844F50503a18A72A8b68",
+      "name": "Tether America USD",
+      "decimals": 6,
+      "symbol": "USAT",
+      "tags": ["underlying"]
+    },
+    {
+      "chainId": 1,
+      "address": "0x63a03E790bE63292A4407D9eeA2D42BbB1d40B4c",
+      "name": "Aave Ethereum USAT",
+      "decimals": 6,
+      "symbol": "aEthUSAT",
+      "tags": ["aTokenV3", "aaveV3"],
+      "extensions": {
+        "pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+        "underlying": "0x07041776f5007ACa2A54844F50503a18A72A8b68"
+      }
+    },
+    {
       "chainId": 137,
       "address": "0x82E64f49Ed5EC1bC6e43DAD4FC8Af9bb3A2312EE",
       "name": "Aave Polygon DAI",
@@ -7362,6 +7382,26 @@
       "extensions": {
         "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
         "underlying": "0x6c84a8f1c29108F47a79964b5Fe888D4f4D0dE40"
+      }
+    },
+    {
+      "chainId": 42161,
+      "address": "0x004B506865409877C9fA29bfb1ebA929984B9bbC",
+      "name": "Global Dollar",
+      "decimals": 6,
+      "symbol": "USDG",
+      "tags": ["underlying"]
+    },
+    {
+      "chainId": 42161,
+      "address": "0xf59036CAEBeA7dC4b86638DFA2E3C97dA9FcCd40",
+      "name": "Aave Arbitrum USDG",
+      "decimals": 6,
+      "symbol": "aArbUSDG",
+      "tags": ["aTokenV3", "aaveV3"],
+      "extensions": {
+        "pool": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+        "underlying": "0x004B506865409877C9fA29bfb1ebA929984B9bbC"
       }
     },
     {
@@ -11688,6 +11728,6 @@
       }
     }
   ],
-  "version": { "major": 3, "minor": 0, "patch": 196 },
-  "timestamp": "2026-11-16T06:32:34.854Z"
+  "version": { "major": 3, "minor": 0, "patch": 197 },
+  "timestamp": "2026-12-17T00:11:19.356Z"
 }
