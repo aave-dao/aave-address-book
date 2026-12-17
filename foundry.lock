@@ -2,7 +2,7 @@
   "lib/aave-v3-origin": {
     "branch": {
       "name": "main",
-      "rev": "8305565ae342f1773c42cd2e4593f175fe5968a0"
+      "rev": "f4fa186815d1ef3578144ece359e4737e1052b2b"
     }
   },
   "lib/aave-v4": {
