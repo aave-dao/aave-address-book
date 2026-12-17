@@ -157,6 +157,12 @@ const knownErrors = {
     '0x66Ac7223048037826e12cef9a848199e31AEFabE': true, // Budget Incentive Safe proxy, not on Tempo's Sourcify
     '0x9DE1d45e2786b03498289959203F25b29B4D1193': true, // TokenLogic Execution Safe proxy, not on Tempo's Sourcify
     '0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D': true, // Merkl Distribution Safe proxy, not on Tempo's Sourcify
+    '0x2D076d4715b34DB795F9E0F3440DBB8a40177a6B': true, // V4 Risk Council Safe proxy, not on Tempo's Sourcify
+    '0x09025C12E6aA648a209f68B82839b786fbAea2d1': true, // Chainlink cbBTC / USD feed, not on Tempo's Sourcify
+    // TIP-20 tokens: their code is a single 0xef byte handled natively by the Tempo client, so
+    // there is no source to verify
+    '0x20C000000000000000000000c412Ec89D0c08be5': true, // cbBTC
+    '0x20c0000000000000000000006a37DA5C996874BE': true, // OUSD
   },
   196: {
     '0x64768bE1b925Eb04a2Caa2E1F9ffEC2f959cAC9c': true, // PT_USDG_29OCT2026 A_TOKEN, not yet verified on explorer

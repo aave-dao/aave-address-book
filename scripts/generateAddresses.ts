@@ -40,6 +40,7 @@ import { mainnetV4Config } from 'scripts/configs/v4/ethereum';
 import { avalancheV4Config } from 'scripts/configs/v4/avalanche';
 import { arcV4Config } from 'scripts/configs/v4/arc';
 import { baseV4Config } from 'scripts/configs/v4/base';
+import { tempoV4Config } from 'scripts/configs/v4/tempo';
 import { etherFiOptimismWhitelabelV4Config } from 'scripts/configs/v4/etherFiOptimism';
 import { ethereumSentoraCuratedV4Config } from 'scripts/configs/v4/ethereumSentoraCurated';
 import { generateProtocolV4Library } from 'scripts/generator/protocolV4Generator';
@@ -216,6 +217,7 @@ async function main() {
       avalancheV4Config,
       arcV4Config,
       baseV4Config,
+      tempoV4Config,
       etherFiOptimismWhitelabelV4Config,
       ethereumSentoraCuratedV4Config,
     ].map((config) => generateProtocolV4Library(config)),
