@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.2.0](https://github.com/aave-dao/aave-address-book/compare/v5.1.2...v5.2.0) (2026-12-17)
+
+
+### Features
+
+* add the LlamaGuard caps addresses on Ethereum ([#1751](https://github.com/aave-dao/aave-address-book/issues/1751)) ([fb9c385](https://github.com/aave-dao/aave-address-book/commit/fb9c38502c5d3bbc82949ac1baf30d96f6e60c60))
+
 ## [5.1.2](https://github.com/aave-dao/aave-address-book/compare/v5.1.1...v5.1.2) (2026-12-17)
 
 
