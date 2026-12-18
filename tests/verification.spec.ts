@@ -59,9 +59,23 @@ async function verifyProxy(item: ListItem) {
   }
 }
 
+// Tempo has no Etherscan-compatible explorer API: contracts are verified on its Sourcify instance
+async function getTempoSourcifyName(address: Address) {
+  const res = await fetch(
+    `https://contracts.tempo.xyz/v2/contract/${ChainId.tempo}/${address}?fields=compilation`,
+  );
+  if (res.status === 404) return {ContractName: ''};
+  if (!res.ok) throw new Error(`sourcify ${res.status} for ${address}`);
+  const body = (await res.json()) as {compilation?: {name?: string}};
+  return {ContractName: body.compilation?.name ?? ''};
+}
+
 async function checkVerified(item: ListItem) {
   try {
     await sleep(1000);
+    if (item.chainId === ChainId.tempo) {
+      return {status: '1', result: await getTempoSourcifyName(item.value as Address)};
+    }
     const source = await getSourceCode({
       chainId: item.chainId,
       apiKey: process.env.ETHERSCAN_API_KEY,
@@ -135,6 +149,18 @@ const knownErrors = {
     '0x30559E3d35e33AB69399a3fe9F383d32bd3c016E': true, // PT_sUSDE_18JUN2026 verified but not detecting
     '0x23B17d3944742ACe3d0C71586FcB320d1e4a1Ed2': true, // PT_USDe_18JUN2026 verified but not detecting
     '0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871': true, // ETHENA_SAFE_DAO_WALLET_INCENTIVES, Safe v1.5.0 proxy not yet verified on explorer
+  },
+  4217: {
+    '0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9': true, // V4 Security Council Safe proxy, not on Tempo's Sourcify
+    '0x66Ac7223048037826e12cef9a848199e31AEFabE': true, // Budget Incentive Safe proxy, not on Tempo's Sourcify
+    '0x9DE1d45e2786b03498289959203F25b29B4D1193': true, // TokenLogic Execution Safe proxy, not on Tempo's Sourcify
+    '0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D': true, // Merkl Distribution Safe proxy, not on Tempo's Sourcify
+    '0x2D076d4715b34DB795F9E0F3440DBB8a40177a6B': true, // V4 Risk Council Safe proxy, not on Tempo's Sourcify
+    '0x09025C12E6aA648a209f68B82839b786fbAea2d1': true, // Chainlink cbBTC / USD feed, not on Tempo's Sourcify
+    // TIP-20 tokens: their code is a single 0xef byte handled natively by the Tempo client, so
+    // there is no source to verify
+    '0x20C000000000000000000000c412Ec89D0c08be5': true, // cbBTC
+    '0x20c0000000000000000000006a37DA5C996874BE': true, // OUSD
   },
   196: {
     '0x64768bE1b925Eb04a2Caa2E1F9ffEC2f959cAC9c': true, // PT_USDG_29OCT2026 A_TOKEN, not yet verified on explorer
