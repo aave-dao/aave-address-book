@@ -34,8 +34,6 @@ const ACCESS_MANAGED = [
 const LIBRARIES = {
   StableVaultArbitrum: addressBook.StableVaultArbitrum,
   StableVaultEthereum: addressBook.StableVaultEthereum,
-  StableVaultPreProdArbitrum: addressBook.StableVaultPreProdArbitrum,
-  StableVaultPreProdEthereum: addressBook.StableVaultPreProdEthereum,
 };
 
 describe('stable vault', () => {
