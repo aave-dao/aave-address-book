@@ -151,8 +151,6 @@ const knownErrors = {
     '0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871': true, // ETHENA_SAFE_DAO_WALLET_INCENTIVES, Safe v1.5.0 proxy not yet verified on explorer
   },
   4217: {
-    '0xC275a4243AfBF3Eeb4A6AB1D335F8A9cBb206F3F': true, // Governance Guardian Safe proxy, not on Tempo's Sourcify
-    '0x0Bd931F734D4fA4F6e7566225Ce02B19996D8Ff4': true, // Chainlink emergency oracle, not on Tempo's Sourcify
     '0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9': true, // V4 Security Council Safe proxy, not on Tempo's Sourcify
     '0x66Ac7223048037826e12cef9a848199e31AEFabE': true, // Budget Incentive Safe proxy, not on Tempo's Sourcify
     '0x9DE1d45e2786b03498289959203F25b29B4D1193': true, // TokenLogic Execution Safe proxy, not on Tempo's Sourcify

@@ -5376,6 +5376,219 @@
     "0x205e795336610f5131Be52F09218AF19f0f3eC60": {
       "name": "GnosisSafeProxy"
     },
+    "0xC011104eBC0b784A6DA60CE70CE3875AACc2ec8d": {
+      "name": "AccessManager"
+    },
+    "0x7C569A3533c0a71cCAA0Ed58D27d28ead2a68B42": {
+      "name": "TransferHelper"
+    },
+    "0x7D138e25D4e5798184b3B2A33D00fEE4e27ec000": {
+      "name": "PolicyRegistry"
+    },
+    "0x023bdA72445376AD5F7a8BcC613A5e1e0376441e": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xE30b22962a52a7f7AB3C367E284FD060A499cC0c": {
+      "name": "AssetRegistry"
+    },
+    "0x57807f2626a75C64b000250Ba4A9651126FeA271": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x062788c292326Be1F07Dba75f226720455F82208": {
+      "name": "PriceOracle"
+    },
+    "0x12cECfc7cA3bE747553590b12b0315EA3b4E8b92": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x54a986ef3e1125662ff707BFcD8D1AeB36E4601D": {
+      "name": "Allocator"
+    },
+    "0x097dC08F9db46C4B693Ca7FD292b3dDedDA92993": {
+      "name": "Swapper"
+    },
+    "0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072": {
+      "name": "CcipAdapter"
+    },
+    "0xa9DCDEC8eC46e76eb33552e823b50A992b670443": {
+      "name": "AdiAdapter"
+    },
+    "0x045F6313D8870230B0217FC5773A0B479AdA3e32": {
+      "name": "OwnedMulticall"
+    },
+    "0x481AF6B96c4565392C53E0546109E368Bb67007e": {
+      "name": "OwnedMulticall"
+    },
+    "0xe8170C6819978511131BfCA0482C83615bfFf69F": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xe4dba4d6a4A552A4e2296e959C8B46A3f73C2A21": {
+      "name": "EarningChainGateway"
+    },
+    "0x16b14635AcbC44Ac263431CfAD1ecf545608db08": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x5A955942199f1130Ce114c3BDFcad84506D871d0": {
+      "name": "EarningChainStateProvider"
+    },
+    "0x5A77D1D6290E7375617E3E2e59f2d5Ea652A2D46": {
+      "name": "WithdrawalExecutionPolicy"
+    },
+    "0xb2696bFCcF4e8aD2ab5752436C7dd5691F7FaF8C": {
+      "name": "FundsBridgingPolicy"
+    },
+    "0xd966E10b28e923Ef2e96c35043691F390c375f06": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xa0839b14D0D6a34c778Dd1e00f0B4D457484D4dA": {
+      "name": "IouTokenManager"
+    },
+    "0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A": {
+      "name": "IouToken"
+    },
+    "0xD9A3D38fAef0ac716e1a7e50A2C3aF6B0337c209": {
+      "name": "SlippageCoverageVault"
+    },
+    "0x7E3056E458192063AFBaBeAd8D6E0ea3930DBd60": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x3e1fa4E74CEd5bD49804e161F7290c950236c25a": {
+      "name": "CrossChainController"
+    },
+    "0xadf71875E1897c2cF176a35C60aac3398D5e9C3F": {
+      "name": "SafeProxy"
+    },
+    "0x0C8F8fA4899E3E2776E4e5d163cd5bd64505CD3a": {
+      "name": "SafeProxy"
+    },
+    "0x5DBb2287c92A5C7B291124F77b6C6fda92968786": {
+      "name": "ChainlinkPriceOracleAdapter"
+    },
+    "0x10fA07E9F6696474E399381E6C0131C7A698ea12": {
+      "name": "ChainlinkPriceOracleAdapter"
+    },
+    "0x53485973Afb5F11dfC304776fe762A5F944353C7": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x12dAD4aAb87243171842261Fd2FAE597d7601C06": {
+      "name": "ChainlinkPriceOracleAdapter"
+    },
+    "0x415E5Ac92aA395427cc287f0510f3a7BeAaC9CaF": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x0cA5A1F7F75C3F3294769C2B87a01E512e5e920B": {
+      "name": "AccessManager"
+    },
+    "0x2f2C74890958f6C850d931E902e7bBb80750bA09": {
+      "name": "TransferHelper"
+    },
+    "0x52Ce0f80E1E30999787de2F2B8019D35cae2A31e": {
+      "name": "PolicyRegistry"
+    },
+    "0xb8Ef31efe7B2cb126A3c66b06D2F36272Bf53a81": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x5AA387B7d59AE738d6D922B0091e07d107cfF943": {
+      "name": "AssetRegistry"
+    },
+    "0xfAA61Fe73Cc9f8Cd023cBd5F1ec7d41BF3b29Dcb": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xbb204A72d1527325376d9F2b59E345910D505629": {
+      "name": "PriceOracle"
+    },
+    "0x5Df7EdfeBae44DA66B2302a9a7934B1E178988f1": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x5D98ec1d0EF1047e7cE6D50f743669673510D725": {
+      "name": "Allocator"
+    },
+    "0xF102Beb20006B3bE080B4254e8f6fd544171f91f": {
+      "name": "Swapper"
+    },
+    "0xDE5D9572aEa59fab25100920093b5D233A9c1A18": {
+      "name": "CcipAdapter"
+    },
+    "0xaA9269672489e9D39fb11d8e9717681c23Da8696": {
+      "name": "AdiAdapter"
+    },
+    "0x3fb05A739e391eb9ab57C6393373AD486A97169D": {
+      "name": "OwnedMulticall"
+    },
+    "0x18820b8BCE5945dD3EEE6B6dD3082AE0F3e6003F": {
+      "name": "OwnedMulticall"
+    },
+    "0x8738690b2900f6097F4BE466638281b6613A8695": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x1dd1417B30E25f8C81CD9eEd1C03D7f8EEA071Ca": {
+      "name": "EarningChainGateway"
+    },
+    "0x3698fE55bCbF43AE2b6823a6cE613FC355509057": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xaC7EA45b7E9d226EaD1836DF476a6251A582b393": {
+      "name": "EarningChainStateProvider"
+    },
+    "0xd24051fCe1b216fD95C0999CD0B0F64050dc2be3": {
+      "name": "WithdrawalExecutionPolicy"
+    },
+    "0x9A83c7cC21ECFD412eD52274aE2dEf238E190a9A": {
+      "name": "FundsBridgingPolicy"
+    },
+    "0x1710a3EF22E1CAf05ecb897c4a086AD419605a47": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x16B10302061a88430320Ff838f1c6110dc75396E": {
+      "name": "IouTokenManager"
+    },
+    "0xc85D851746Deffd2B04Bf995E5a576f95695D386": {
+      "name": "IouToken"
+    },
+    "0xA0f659B4544C1F58e040B107Fb7723E9B5A21d9E": {
+      "name": "SlippageCoverageVault"
+    },
+    "0x61061a159dAdd1635B7B5D2bc68b8a2E3EFbD749": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xE2D6d761f9d92fc1321143A7723Fb1EE8955c5aD": {
+      "name": "CrossChainController"
+    },
+    "0xEfF6B8d2a28BE77fD9C209DC02556A49E8209273": {
+      "name": "ChainlinkPriceOracleAdapter"
+    },
+    "0x2eab2895000Bf11350D84Acda66baa1139BE0E6f": {
+      "name": "ChainlinkPriceOracleAdapter"
+    },
+    "0x34E0ed1044c382572381afCBFBF55C5588862272": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x114B7A0054761eAA7Ce0C90786eCe25C4834e295": {
+      "name": "ChainlinkPriceOracleAdapter"
+    },
+    "0x24BAe66440AAAd6c46a39C5668D43A7b06f392b6": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x1dc77289a6f6A03419d6773047A479b1A42dfE41": {
+      "name": "RiskOracle"
+    },
+    "0xf2482741fD460ED5177eF252B0BD33641D721019": {
+      "name": "CapsParameterRegistry"
+    },
+    "0x0668c12F4B50FFb124CCB0aDD2f3C0E5097fEEcE": {
+      "name": "CapsRangeValidationModuleV3"
+    },
+    "0x4523904BC22C54468C9D5622705Bf507a8cd3420": {
+      "name": "CapsReducerOracle"
+    },
+    "0xC85f0960d56C4634F3BE6dd3630533995210ce32": {
+      "name": "AaveBorrowCapAgent"
+    },
+    "0x6e73d99Ff60384771e04091Eb9d16C165FD5cf17": {
+      "name": "AaveBorrowCapAgent"
+    },
+    "0x8E2E0b82046B6eB4E7970E3a7fE646a86E1aD616": {
+      "name": "CapsBorrowForwarder"
+    },
     "0x07041776f5007ACa2A54844F50503a18A72A8b68": {
       "name": "TransparentUpgradeableProxy"
     },
@@ -13234,86 +13447,6 @@
       "name": "EACAggregatorProxy"
     }
   },
-  "4217": {
-    "0x913020De1C53903d53f29eeD57468448C8CD9442": {
-      "name": "TransparentUpgradeableProxy"
-    },
-    "0x63B16946b47B0B76d0819CaF05CDA3824ad4D98f": {
-      "name": "TransparentUpgradeableProxy"
-    },
-    "0xF4415793b70BB9CF3fB39DEba995f2F8d1e95A1D": {
-      "name": "PayloadsControllerDataHelper"
-    },
-    "0xa0A8c560982F1CefA05EDe49e85CB69CDbe785B2": {
-      "name": "GranularGuardianAccessControl"
-    },
-    "0x502fDdcC5586cf94BD0D313798f2006984D53DAF": {
-      "name": "Executor"
-    },
-    "0xEB0682d148e874553008730f0686ea89db7DA412": {
-      "name": "TransparentProxyFactory"
-    },
-    "0x1847569b129f6f494E9Af445128601B084150834": {
-      "name": "PoolAddressesProvider"
-    },
-    "0xeD1706A278980ea6d12c2415cA2Fd538351a80F7": {
-      "name": "ACLManager"
-    },
-    "0x74516924b6385F7F2290c5d8edd809aFeAe88429": {
-      "name": "Executor"
-    },
-    "0x0a5E3925ba7d67013d3041297AB904A2204c011a": {
-      "name": "AccessManagerEnumerable"
-    },
-    "0xBc4aF653F60Ca0be24AcB34A8738dFeA65c4d55E": {
-      "name": "HubConfigurator"
-    },
-    "0x5c3ffB984c2eea678E0457f9F1403B8052caBb69": {
-      "name": "SpokeConfigurator"
-    },
-    "0xC80fdca153c7f09f4599a584847299BADc29859F": {
-      "name": "TransparentUpgradeableProxy"
-    },
-    "0x17a200Af33bb06511b1F89709659E1807BD13957": {
-      "name": "AaveV4ConfigEngine"
-    },
-    "0x2Ce400703dAcc37b7edFA99D228b8E70a4d3831B": {
-      "name": "RiskSteward"
-    },
-    "0x75c61FC40bB17f74008ae035996842Fa734228bC": {
-      "name": "TransparentUpgradeableProxy"
-    },
-    "0x4BD03a51f49E67eD111Fa4BE31c0a3896296ae12": {
-      "name": "TransparentUpgradeableProxy"
-    },
-    "0x732e410699824B3BCf0101b965C8A7997CC7F1F9": {
-      "name": "AaveOracle"
-    },
-    "0xCcE4d712CA51098e89F26f79F114132942DE9134": {
-      "name": "OneUSDFixedAdapter"
-    },
-    "0x9970c662ebfffE0A1c765071739D839979F9FB1F": {
-      "name": "TransparentUpgradeableProxy"
-    },
-    "0x28c4F10c7582b57A251c386937336BF850921cc4": {
-      "name": "AssetInterestRateStrategy"
-    },
-    "0x8Cfa9d40A4C9CfdfF65ae3778B042594b1cbCDD0": {
-      "name": "GiverPositionManager"
-    },
-    "0x5fD307C0B29cf3AF8d5173Ab6f30E5a67aF1ffCB": {
-      "name": "TakerPositionManager"
-    },
-    "0x68e27377d6C09DE95C8334Fd447357a5685A9304": {
-      "name": "ConfigPositionManager"
-    },
-    "0xAFF381A71495dF64bFa64E4043E2e2c9C85EC4C4": {
-      "name": "SignatureGateway"
-    },
-    "0x818E84198224535FAeaEc1b583d3Ff6b812A5AF3": {
-      "name": "LiquidationLogic"
-    }
-  },
   "4326": {
     "0x5EE63ACb37AeCDc7e23ACA283098f8ffD9677BBe": {
       "name": "TransparentUpgradeableProxy"
@@ -18132,6 +18265,270 @@
     "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
       "name": "SafeProxy"
     },
+    "0xC011104eBC0b784A6DA60CE70CE3875AACc2ec8d": {
+      "name": "AccessManager"
+    },
+    "0x7C569A3533c0a71cCAA0Ed58D27d28ead2a68B42": {
+      "name": "TransferHelper"
+    },
+    "0x7D138e25D4e5798184b3B2A33D00fEE4e27ec000": {
+      "name": "PolicyRegistry"
+    },
+    "0x023bdA72445376AD5F7a8BcC613A5e1e0376441e": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xE30b22962a52a7f7AB3C367E284FD060A499cC0c": {
+      "name": "AssetRegistry"
+    },
+    "0x57807f2626a75C64b000250Ba4A9651126FeA271": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x062788c292326Be1F07Dba75f226720455F82208": {
+      "name": "PriceOracle"
+    },
+    "0x12cECfc7cA3bE747553590b12b0315EA3b4E8b92": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xa6401e8A3eb95a58092E5A7CDf3a9d58Ee471104": {
+      "name": "Allocator"
+    },
+    "0x097dC08F9db46C4B693Ca7FD292b3dDedDA92993": {
+      "name": "Swapper"
+    },
+    "0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072": {
+      "name": "CcipAdapter"
+    },
+    "0xa9DCDEC8eC46e76eb33552e823b50A992b670443": {
+      "name": "AdiAdapter"
+    },
+    "0x045F6313D8870230B0217FC5773A0B479AdA3e32": {
+      "name": "OwnedMulticall"
+    },
+    "0x481AF6B96c4565392C53E0546109E368Bb67007e": {
+      "name": "OwnedMulticall"
+    },
+    "0x893cd19936E606B6bEaB03580Af4518Ec2BD0599": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xe4dba4d6a4A552A4e2296e959C8B46A3f73C2A21": {
+      "name": "StableVault"
+    },
+    "0xe8170C6819978511131BfCA0482C83615bfFf69F": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x5A955942199f1130Ce114c3BDFcad84506D871d0": {
+      "name": "AccountingChainGateway"
+    },
+    "0x3ef4c44265EcAfB04Ecc80E1d7555802e10545f7": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x54a986ef3e1125662ff707BFcD8D1AeB36E4601D": {
+      "name": "ChainBalanceOracle"
+    },
+    "0x8868e32EE123aADE2eABB6e6cD76202f7dac35d3": {
+      "name": "VerifyingPaymaster"
+    },
+    "0x00000000000017c61b5bEe81050EC8eFc9c6fecd": {
+      "name": "AccountFactory"
+    },
+    "0xB0BFd3C203bcFFfD06d1Da3Fb50cAbA0c27357be": {
+      "name": "AddressBookModule"
+    },
+    "0xcbECFAD4196836b5185Dac5C2F3c81B19ed7a3e6": {
+      "name": "MultiSigValidationModule"
+    },
+    "0x0000000000002311EEE9A2B887af1F144dbb4F6e": {
+      "name": "AllowlistModule"
+    },
+    "0x7A837ae4Aaf025d4EcaCFCc5Ee91F67B8d4CfE36": {
+      "name": "DepositPolicy"
+    },
+    "0x5A77D1D6290E7375617E3E2e59f2d5Ea652A2D46": {
+      "name": "WithdrawalExecutionPolicy"
+    },
+    "0xb2696bFCcF4e8aD2ab5752436C7dd5691F7FaF8C": {
+      "name": "FundsBridgingPolicy"
+    },
+    "0xd966E10b28e923Ef2e96c35043691F390c375f06": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xa0839b14D0D6a34c778Dd1e00f0B4D457484D4dA": {
+      "name": "IouTokenManager"
+    },
+    "0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A": {
+      "name": "IouToken"
+    },
+    "0xD9A3D38fAef0ac716e1a7e50A2C3aF6B0337c209": {
+      "name": "SlippageCoverageVault"
+    },
+    "0x96E968bCaC60E16bE57F4EB2d19f85299FF2A9Ab": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x3e1fa4E74CEd5bD49804e161F7290c950236c25a": {
+      "name": "CrossChainController"
+    },
+    "0x6fBa394510293CCafde9fEc014469EB32abcEC7E": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x0aA3fEDD43b698dc375367a676711f06749374Db": {
+      "name": "FundsHandler"
+    },
+    "0x0000000071727De22E5E9d8BAf0edAc6f37da032": {
+      "name": "EntryPoint"
+    },
+    "0x00000000000002377B26b1EdA7b0BC371C60DD4f": {
+      "name": "ModularAccount"
+    },
+    "0x00000000000099DE0BF6fA90dEB851E2A2df7d83": {
+      "name": "SingleSignerValidationModule"
+    },
+    "0x2D66F350C0Bb2159fAE9B1a04B71A6d41FFfB39C": {
+      "name": "ChainlinkL2ChainBalanceOracleAdapter"
+    },
+    "0xadf71875E1897c2cF176a35C60aac3398D5e9C3F": {
+      "name": "SafeProxy"
+    },
+    "0x0C8F8fA4899E3E2776E4e5d163cd5bd64505CD3a": {
+      "name": "SafeProxy"
+    },
+    "0x4d888D4A38B92df0112D3f8b3B64f59a7c553341": {
+      "name": "ChainlinkL2PriceOracleAdapter"
+    },
+    "0xFfA8a407F067f44FB06DE7FAE075c8857346a94e": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x2bE8B25Ed0e5728F8dd1Bf7ffC2FBC33FA27F28d": {
+      "name": "ChainlinkL2PriceOracleAdapter"
+    },
+    "0x68f30a3f6b95c0E7c526D7C480590D86952C7fd9": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xA8386A27aC7434604eE8b607F1396133A126978B": {
+      "name": "ChainlinkL2PriceOracleAdapter"
+    },
+    "0x03EE88c9769F2C61a93F1cbafFE89549A9405Df1": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x0cA5A1F7F75C3F3294769C2B87a01E512e5e920B": {
+      "name": "AccessManager"
+    },
+    "0x2f2C74890958f6C850d931E902e7bBb80750bA09": {
+      "name": "TransferHelper"
+    },
+    "0x52Ce0f80E1E30999787de2F2B8019D35cae2A31e": {
+      "name": "PolicyRegistry"
+    },
+    "0xb8Ef31efe7B2cb126A3c66b06D2F36272Bf53a81": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x5AA387B7d59AE738d6D922B0091e07d107cfF943": {
+      "name": "AssetRegistry"
+    },
+    "0xfAA61Fe73Cc9f8Cd023cBd5F1ec7d41BF3b29Dcb": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xbb204A72d1527325376d9F2b59E345910D505629": {
+      "name": "PriceOracle"
+    },
+    "0x5Df7EdfeBae44DA66B2302a9a7934B1E178988f1": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x1543963BfA6F8F2e243d619aA0f20574b6Fa15A2": {
+      "name": "Allocator"
+    },
+    "0xF102Beb20006B3bE080B4254e8f6fd544171f91f": {
+      "name": "Swapper"
+    },
+    "0xDE5D9572aEa59fab25100920093b5D233A9c1A18": {
+      "name": "CcipAdapter"
+    },
+    "0xaA9269672489e9D39fb11d8e9717681c23Da8696": {
+      "name": "AdiAdapter"
+    },
+    "0x3fb05A739e391eb9ab57C6393373AD486A97169D": {
+      "name": "OwnedMulticall"
+    },
+    "0x18820b8BCE5945dD3EEE6B6dD3082AE0F3e6003F": {
+      "name": "OwnedMulticall"
+    },
+    "0xD7609570EB7F2a02Bb80a16521eFB2e0708f5dDf": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x0a033A514F2b78873eB4368166F90C6F144F6747": {
+      "name": "StableVault"
+    },
+    "0x8738690b2900f6097F4BE466638281b6613A8695": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xaC7EA45b7E9d226EaD1836DF476a6251A582b393": {
+      "name": "AccountingChainGateway"
+    },
+    "0xBd136C970050475908f8D7D9F71bFC5BeeBf2b81": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x5D98ec1d0EF1047e7cE6D50f743669673510D725": {
+      "name": "ChainBalanceOracle"
+    },
+    "0xa60d3ba35E27C09789cdCBDD69646160587Fa086": {
+      "name": "VerifyingPaymaster"
+    },
+    "0x7a4Df9d5E364d73a039d5fA027483221b38B35c9": {
+      "name": "AddressBookModule"
+    },
+    "0xAfF90C1636862479a16421F8d5e40C8d4149d244": {
+      "name": "DepositPolicy"
+    },
+    "0xd24051fCe1b216fD95C0999CD0B0F64050dc2be3": {
+      "name": "WithdrawalExecutionPolicy"
+    },
+    "0x9A83c7cC21ECFD412eD52274aE2dEf238E190a9A": {
+      "name": "FundsBridgingPolicy"
+    },
+    "0x1710a3EF22E1CAf05ecb897c4a086AD419605a47": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x16B10302061a88430320Ff838f1c6110dc75396E": {
+      "name": "IouTokenManager"
+    },
+    "0xc85D851746Deffd2B04Bf995E5a576f95695D386": {
+      "name": "IouToken"
+    },
+    "0xA0f659B4544C1F58e040B107Fb7723E9B5A21d9E": {
+      "name": "SlippageCoverageVault"
+    },
+    "0xFEB932b3e01E587eceCebC62C91b554073AfFE86": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xE2D6d761f9d92fc1321143A7723Fb1EE8955c5aD": {
+      "name": "CrossChainController"
+    },
+    "0xdd993b42128AAAB292006E7D1399aea9936b87ed": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x615cF17A5A3e5E2A2722d1f6Ed9bC076DAe67952": {
+      "name": "FundsHandler"
+    },
+    "0x08F2427614Ff2746b4e8C7ba4a81442e10A6eAda": {
+      "name": "ChainlinkL2ChainBalanceOracleAdapter"
+    },
+    "0xAec86820AF33098538246D61c75BDbCCa7E032EE": {
+      "name": "ChainlinkL2PriceOracleAdapter"
+    },
+    "0xCcBBA93342f1b30fE82bdc991d1279dAdf4a4B90": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xac6cE7600DD7a1Ed19658Fe40883f88f13541Ffe": {
+      "name": "ChainlinkL2PriceOracleAdapter"
+    },
+    "0x035bDeeA7963B7Af85B2bBC635BB91CA1d3E1116": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x4e554E42E7dE537FA166e105688E964623E8A26c": {
+      "name": "ChainlinkL2PriceOracleAdapter"
+    },
+    "0x51828daBf24a268b4dbFc0CE486c146bBFD3F51F": {
+      "name": "TransparentUpgradeableProxy"
+    },
     "0x004B506865409877C9fA29bfb1ebA929984B9bbC": {
       "name": "ERC1967Proxy"
     },
@@ -22019,6 +22416,71 @@
     },
     "0xe90AA642db69c78959aFF4FC7d0E47866233BF43": {
       "name": "FixedPriceAdapter"
+    }
+  },
+  "4217": {
+    "0xEB0682d148e874553008730f0686ea89db7DA412": {
+      "name": "TransparentProxyFactory"
+    },
+    "0x1847569b129f6f494E9Af445128601B084150834": {
+      "name": "PoolAddressesProvider"
+    },
+    "0xeD1706A278980ea6d12c2415cA2Fd538351a80F7": {
+      "name": "ACLManager"
+    },
+    "0x74516924b6385F7F2290c5d8edd809aFeAe88429": {
+      "name": "Executor"
+    },
+    "0x0a5E3925ba7d67013d3041297AB904A2204c011a": {
+      "name": "AccessManagerEnumerable"
+    },
+    "0xBc4aF653F60Ca0be24AcB34A8738dFeA65c4d55E": {
+      "name": "HubConfigurator"
+    },
+    "0x5c3ffB984c2eea678E0457f9F1403B8052caBb69": {
+      "name": "SpokeConfigurator"
+    },
+    "0xC80fdca153c7f09f4599a584847299BADc29859F": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x17a200Af33bb06511b1F89709659E1807BD13957": {
+      "name": "AaveV4ConfigEngine"
+    },
+    "0x2Ce400703dAcc37b7edFA99D228b8E70a4d3831B": {
+      "name": "RiskSteward"
+    },
+    "0x75c61FC40bB17f74008ae035996842Fa734228bC": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x4BD03a51f49E67eD111Fa4BE31c0a3896296ae12": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x732e410699824B3BCf0101b965C8A7997CC7F1F9": {
+      "name": "AaveOracle"
+    },
+    "0xCcE4d712CA51098e89F26f79F114132942DE9134": {
+      "name": "OneUSDFixedAdapter"
+    },
+    "0x9970c662ebfffE0A1c765071739D839979F9FB1F": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x28c4F10c7582b57A251c386937336BF850921cc4": {
+      "name": "AssetInterestRateStrategy"
+    },
+    "0x8Cfa9d40A4C9CfdfF65ae3778B042594b1cbCDD0": {
+      "name": "GiverPositionManager"
+    },
+    "0x5fD307C0B29cf3AF8d5173Ab6f30E5a67aF1ffCB": {
+      "name": "TakerPositionManager"
+    },
+    "0x68e27377d6C09DE95C8334Fd447357a5685A9304": {
+      "name": "ConfigPositionManager"
+    },
+    "0xAFF381A71495dF64bFa64E4043E2e2c9C85EC4C4": {
+      "name": "SignatureGateway"
+    },
+    "0x818E84198224535FAeaEc1b583d3Ff6b812A5AF3": {
+      "name": "LiquidationLogic"
     }
   }
 }

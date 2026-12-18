@@ -334,9 +334,9 @@ export const E_MODES = {
     ],
     ltvzeroBitmap: '0',
     ltvzeroAssets: [],
-    ltv: 9332,
-    liquidationThreshold: 9532,
-    liquidationBonus: 10263,
+    ltv: 9342,
+    liquidationThreshold: 9542,
+    liquidationBonus: 10261,
   },
   '10': {
     label: 'USDe / USDT,USDG,GHO,USDC',

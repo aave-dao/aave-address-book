@@ -98,6 +98,31 @@ library AaveV4BaseSpokePriceFeeds {
   // https://basescan.org/address/0x6A634B235903C4ad6376892180d6fF8612e3Fa68
   address internal constant MAG7_SPOKE_SPCXc_PRICE_FEED =
     0x6A634B235903C4ad6376892180d6fF8612e3Fa68;
+
+  // https://basescan.org/address/0x47B87f45bD4b579c39384BfDEc9B22aF43946E23
+  address internal constant MAG7_SPOKE_NFLXc_PRICE_FEED =
+    0x47B87f45bD4b579c39384BfDEc9B22aF43946E23;
+
+  // https://basescan.org/address/0xA38eE6B67F266FdAcAcf7555226C792c75104687
+  address internal constant MAG7_SPOKE_ORCLc_PRICE_FEED =
+    0xA38eE6B67F266FdAcAcf7555226C792c75104687;
+
+  // https://basescan.org/address/0xe4A7ae370fbaed5B05F9bA1af56D2B5E10c8A0a5
+  address internal constant MAG7_SPOKE_PLTRc_PRICE_FEED =
+    0xe4A7ae370fbaed5B05F9bA1af56D2B5E10c8A0a5;
+
+  // https://basescan.org/address/0xCF5fc199F6Fd382c06268Eb68205C134E533baF1
+  address internal constant MAG7_SPOKE_AMDc_PRICE_FEED = 0xCF5fc199F6Fd382c06268Eb68205C134E533baF1;
+
+  // https://basescan.org/address/0x5DC18AD2c67B136f56B17352fFEC2B7685691269
+  address internal constant MAG7_SPOKE_NOWc_PRICE_FEED = 0x5DC18AD2c67B136f56B17352fFEC2B7685691269;
+
+  // https://basescan.org/address/0xB3cE282CD188b35DA0E38D8Bc7d58e33173D202a
+  address internal constant MAG7_SPOKE_MSTRc_PRICE_FEED =
+    0xB3cE282CD188b35DA0E38D8Bc7d58e33173D202a;
+
+  // https://basescan.org/address/0xeEDc7412E991a3F2BD693eb2aC7fB0F27d4660dA
+  address internal constant MAG7_SPOKE_ANTc_PRICE_FEED = 0xeEDc7412E991a3F2BD693eb2aC7fB0F27d4660dA;
 }
 library AaveV4BaseTokenizationSpokes {
   // https://basescan.org/address/0x7081CE7EB1282c53CF38EA9B622f6269cb8FeFDc
@@ -139,6 +164,34 @@ library AaveV4BaseIRStrategies {
 
   // https://basescan.org/address/0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770
   IBasicInterestRateStrategy internal constant EQUITIES_SPCXc_IR_STRATEGY =
+    IBasicInterestRateStrategy(0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770);
+
+  // https://basescan.org/address/0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770
+  IBasicInterestRateStrategy internal constant EQUITIES_NFLXc_IR_STRATEGY =
+    IBasicInterestRateStrategy(0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770);
+
+  // https://basescan.org/address/0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770
+  IBasicInterestRateStrategy internal constant EQUITIES_ORCLc_IR_STRATEGY =
+    IBasicInterestRateStrategy(0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770);
+
+  // https://basescan.org/address/0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770
+  IBasicInterestRateStrategy internal constant EQUITIES_PLTRc_IR_STRATEGY =
+    IBasicInterestRateStrategy(0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770);
+
+  // https://basescan.org/address/0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770
+  IBasicInterestRateStrategy internal constant EQUITIES_AMDc_IR_STRATEGY =
+    IBasicInterestRateStrategy(0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770);
+
+  // https://basescan.org/address/0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770
+  IBasicInterestRateStrategy internal constant EQUITIES_NOWc_IR_STRATEGY =
+    IBasicInterestRateStrategy(0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770);
+
+  // https://basescan.org/address/0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770
+  IBasicInterestRateStrategy internal constant EQUITIES_MSTRc_IR_STRATEGY =
+    IBasicInterestRateStrategy(0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770);
+
+  // https://basescan.org/address/0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770
+  IBasicInterestRateStrategy internal constant EQUITIES_ANTc_IR_STRATEGY =
     IBasicInterestRateStrategy(0x3b0c5FbEff9d32fB6bB706bACc988c88b1871770);
 }
 library AaveV4BasePositionManagers {
@@ -211,6 +264,41 @@ library AaveV4BaseAssets {
   address internal constant SPCXc_UNDERLYING = 0xb2000000000000000000007b9fcbd005511aCBd5;
 
   uint8 internal constant SPCXc_DECIMALS = 8;
+
+  // https://basescan.org/address/0xb20000000000000000000058B8c947e44011dFE6
+  address internal constant NFLXc_UNDERLYING = 0xb20000000000000000000058B8c947e44011dFE6;
+
+  uint8 internal constant NFLXc_DECIMALS = 8;
+
+  // https://basescan.org/address/0xb200000000000000000000347AFbA223D7B6b63C
+  address internal constant ORCLc_UNDERLYING = 0xb200000000000000000000347AFbA223D7B6b63C;
+
+  uint8 internal constant ORCLc_DECIMALS = 8;
+
+  // https://basescan.org/address/0xb2000000000000000000007d16372840dF4dAbbe
+  address internal constant PLTRc_UNDERLYING = 0xb2000000000000000000007d16372840dF4dAbbe;
+
+  uint8 internal constant PLTRc_DECIMALS = 8;
+
+  // https://basescan.org/address/0xB2000000000000000000000d8Ce462E99ee7A47B
+  address internal constant AMDc_UNDERLYING = 0xB2000000000000000000000d8Ce462E99ee7A47B;
+
+  uint8 internal constant AMDc_DECIMALS = 8;
+
+  // https://basescan.org/address/0xB20000000000000000000082Cd2C7801305808Df
+  address internal constant NOWc_UNDERLYING = 0xB20000000000000000000082Cd2C7801305808Df;
+
+  uint8 internal constant NOWc_DECIMALS = 8;
+
+  // https://basescan.org/address/0xb2000000000000000000004884b426556b92883d
+  address internal constant MSTRc_UNDERLYING = 0xb2000000000000000000004884b426556b92883d;
+
+  uint8 internal constant MSTRc_DECIMALS = 8;
+
+  // https://basescan.org/address/0xb20000000000000000000016e38FD364d271Ba28
+  address internal constant ANTc_UNDERLYING = 0xb20000000000000000000016e38FD364d271Ba28;
+
+  uint8 internal constant ANTc_DECIMALS = 8;
 }
 library AaveV4BaseGetters {
   function getAllHubs() internal pure returns (IHub[] memory) {

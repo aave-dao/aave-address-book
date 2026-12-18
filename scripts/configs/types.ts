@@ -1,4 +1,4 @@
-import { Hex } from 'viem';
+import {Hex} from 'viem';
 
 interface KnownInterfaces<T extends number | Hex = any> {
   value: T;
@@ -161,6 +161,55 @@ export interface GhoAddresses<T extends Record<string, AddressInfo> = {}> {
   chainId: number;
   addresses: T;
 }
+
+export enum StableVaultChainKind {
+  Accounting = 0,
+  Earning = 1,
+}
+
+export type StableVaultCommonAddresses = {
+  ACCESS_MANAGER: Hex;
+  TRANSFER_HELPER: Hex;
+  POLICY_REGISTRY: Hex;
+  ASSET_REGISTRY: Hex;
+  PRICE_ORACLE: Hex;
+  ALLOCATOR: Hex;
+  SWAPPER: Hex;
+  CCIP_ADAPTER: Hex;
+  ADI_ADAPTER: Hex;
+  REBALANCER_MULTICALL: Hex;
+  DISABLER_MULTICALL: Hex;
+  MAIN_ADMIN: Hex;
+  SECONDARY_ADMIN: Hex;
+};
+
+export type StableVaultAccountingChainAddresses = StableVaultCommonAddresses & {
+  STABLE_VAULT: Hex;
+  ACCOUNTING_CHAIN_GATEWAY: Hex;
+  CHAIN_BALANCE_ORACLE: Hex;
+  PAYMASTER: Hex;
+  ACCOUNT_FACTORY: Hex;
+  ADDRESS_BOOK_MODULE: Hex;
+  MULTISIG_VALIDATION_MODULE: Hex;
+  ALLOWLIST_MODULE: Hex;
+};
+
+export type StableVaultEarningChainAddresses = StableVaultCommonAddresses & {
+  EARNING_CHAIN_GATEWAY: Hex;
+  EARNING_CHAIN_STATE_PROVIDER: Hex;
+};
+
+export type StableVaultConfig<T extends StableVaultCommonAddresses = StableVaultCommonAddresses> = {
+  name: string;
+  chainId: number;
+  addresses: T;
+};
+
+export type StableVaultAccountingConfig = StableVaultConfig<StableVaultAccountingChainAddresses> & {
+  earningChains: Record<string, number>;
+};
+
+export type StableVaultEarningConfig = StableVaultConfig<StableVaultEarningChainAddresses>;
 
 export interface V4Config {
   name: string;
