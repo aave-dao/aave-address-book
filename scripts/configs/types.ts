@@ -176,7 +176,7 @@ export type StableVaultCommonAddresses = {
   ALLOCATOR: Hex;
   SWAPPER: Hex;
   CCIP_ADAPTER: Hex;
-  ADI_ADAPTER: Hex;
+  ADI_ADAPTER?: Hex;
   REBALANCER_MULTICALL: Hex;
   DISABLER_MULTICALL: Hex;
   MAIN_ADMIN: Hex;

@@ -120,11 +120,13 @@ async function fetchWiring(
   wiring.IOU_TOKEN_MANAGER = await read<Hex>(client, gateway, 'getIouTokenManager');
   wiring.IOU_TOKEN = await read<Hex>(client, wiring.IOU_TOKEN_MANAGER, 'getAsset');
   wiring.SLIPPAGE_COVERAGE_VAULT = await read<Hex>(client, a.SWAPPER, 'getSlippageVault');
-  wiring.ADI_CROSS_CHAIN_CONTROLLER = await read<Hex>(
-    client,
-    a.ADI_ADAPTER,
-    'getCrossChainController',
-  );
+  if (a.ADI_ADAPTER) {
+    wiring.ADI_CROSS_CHAIN_CONTROLLER = await read<Hex>(
+      client,
+      a.ADI_ADAPTER,
+      'getCrossChainController',
+    );
+  }
   return wiring;
 }
 

@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.3.2](https://github.com/aave-dao/aave-address-book/compare/v5.3.1...v5.3.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1773](https://github.com/aave-dao/aave-address-book/issues/1773)) ([1e6ad60](https://github.com/aave-dao/aave-address-book/commit/1e6ad603e335c58d9d2d10e682403a44348cf7ce))
+
+## [5.3.1](https://github.com/aave-dao/aave-address-book/compare/v5.3.0...v5.3.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **cache:** automated cache update - updated addresses ([#1770](https://github.com/aave-dao/aave-address-book/issues/1770)) ([c4a14fa](https://github.com/aave-dao/aave-address-book/commit/c4a14fad810547498d5a51f6149ba835beccc9ae))
+
+## [5.3.0](https://github.com/aave-dao/aave-address-book/compare/v5.2.0...v5.3.0) (2026-12-18)
+
+
+### Features
+
+* add Stable Vault Avalanche earning chain addresses ([#1763](https://github.com/aave-dao/aave-address-book/issues/1763)) ([d4eb1b1](https://github.com/aave-dao/aave-address-book/commit/d4eb1b121f469d539d47d8121b813104a4fcce8a))
+
 ## [5.2.0](https://github.com/aave-dao/aave-address-book/compare/v5.1.2...v5.2.0) (2026-12-17)
 
 

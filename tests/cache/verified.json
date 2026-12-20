@@ -20589,6 +20589,87 @@
     },
     "0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871": {
       "name": "SafeProxy"
+    },
+    "0xC011104eBC0b784A6DA60CE70CE3875AACc2ec8d": {
+      "name": "AccessManager"
+    },
+    "0x7C569A3533c0a71cCAA0Ed58D27d28ead2a68B42": {
+      "name": "TransferHelper"
+    },
+    "0x7D138e25D4e5798184b3B2A33D00fEE4e27ec000": {
+      "name": "PolicyRegistry"
+    },
+    "0x023bdA72445376AD5F7a8BcC613A5e1e0376441e": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xE30b22962a52a7f7AB3C367E284FD060A499cC0c": {
+      "name": "AssetRegistry"
+    },
+    "0x57807f2626a75C64b000250Ba4A9651126FeA271": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x062788c292326Be1F07Dba75f226720455F82208": {
+      "name": "PriceOracle"
+    },
+    "0x12cECfc7cA3bE747553590b12b0315EA3b4E8b92": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x54a986ef3e1125662ff707BFcD8D1AeB36E4601D": {
+      "name": "Allocator"
+    },
+    "0x097dC08F9db46C4B693Ca7FD292b3dDedDA92993": {
+      "name": "Swapper"
+    },
+    "0xDb8B15b9E0a46c4a7F04f08D7D6da5e60D48D072": {
+      "name": "CcipAdapter"
+    },
+    "0x045F6313D8870230B0217FC5773A0B479AdA3e32": {
+      "name": "OwnedMulticall"
+    },
+    "0x481AF6B96c4565392C53E0546109E368Bb67007e": {
+      "name": "OwnedMulticall"
+    },
+    "0xe8170C6819978511131BfCA0482C83615bfFf69F": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xe4dba4d6a4A552A4e2296e959C8B46A3f73C2A21": {
+      "name": "EarningChainGateway"
+    },
+    "0x16b14635AcbC44Ac263431CfAD1ecf545608db08": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xf5756C8a5cCdAb7dCb8d598418a53060807EBf04": {
+      "name": "EarningChainStateProvider"
+    },
+    "0x5A77D1D6290E7375617E3E2e59f2d5Ea652A2D46": {
+      "name": "WithdrawalExecutionPolicy"
+    },
+    "0xb2696bFCcF4e8aD2ab5752436C7dd5691F7FaF8C": {
+      "name": "FundsBridgingPolicy"
+    },
+    "0xd966E10b28e923Ef2e96c35043691F390c375f06": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0xa0839b14D0D6a34c778Dd1e00f0B4D457484D4dA": {
+      "name": "IouTokenManager"
+    },
+    "0x6D304f0c11f1941DeA2260048f9D1ED4F522FA6A": {
+      "name": "IouToken"
+    },
+    "0xD9A3D38fAef0ac716e1a7e50A2C3aF6B0337c209": {
+      "name": "SlippageCoverageVault"
+    },
+    "0xadf71875E1897c2cF176a35C60aac3398D5e9C3F": {
+      "name": "SafeProxy"
+    },
+    "0x0C8F8fA4899E3E2776E4e5d163cd5bd64505CD3a": {
+      "name": "SafeProxy"
+    },
+    "0x2fF99D83Ed32B934003C1FDc1D14B72AbC071E0e": {
+      "name": "ChainlinkPriceOracleAdapter"
+    },
+    "0x8C6eEF8c960Fc306C394547F977153c6Db3A9672": {
+      "name": "ChainlinkPriceOracleAdapter"
     }
   },
   "57073": {
