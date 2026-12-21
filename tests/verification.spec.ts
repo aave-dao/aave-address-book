@@ -59,9 +59,23 @@ async function verifyProxy(item: ListItem) {
   }
 }
 
+// Tempo has no Etherscan-compatible explorer API: contracts are verified on its Sourcify instance
+async function getTempoSourcifyName(address: Address) {
+  const res = await fetch(
+    `https://contracts.tempo.xyz/v2/contract/${ChainId.tempo}/${address}?fields=compilation`,
+  );
+  if (res.status === 404) return {ContractName: ''};
+  if (!res.ok) throw new Error(`sourcify ${res.status} for ${address}`);
+  const body = (await res.json()) as {compilation?: {name?: string}};
+  return {ContractName: body.compilation?.name ?? ''};
+}
+
 async function checkVerified(item: ListItem) {
   try {
     await sleep(1000);
+    if (item.chainId === ChainId.tempo) {
+      return {status: '1', result: await getTempoSourcifyName(item.value as Address)};
+    }
     const source = await getSourceCode({
       chainId: item.chainId,
       apiKey: process.env.ETHERSCAN_API_KEY,
@@ -175,6 +189,15 @@ describe('verification', {timeout: 500_000}, () => {
         if (
           item.chainId === ChainId.base &&
           item.value.toLowerCase().startsWith('0xb2') &&
+          hasCode === '0xef'
+        ) {
+          continue;
+        }
+        // TIP-20 tokens are native Tempo tokens (code 0xef) with no source to verify;
+        // tests/sanity/tip20Tokens.spec.ts checks their factory registration instead
+        if (
+          item.chainId === ChainId.tempo &&
+          item.value.toLowerCase().startsWith('0x20c000000000000000000000') &&
           hasCode === '0xef'
         ) {
           continue;

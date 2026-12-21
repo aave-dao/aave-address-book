@@ -13447,6 +13447,89 @@
       "name": "EACAggregatorProxy"
     }
   },
+  "4217": {
+    "0xEB0682d148e874553008730f0686ea89db7DA412": {
+      "name": "TransparentProxyFactory"
+    },
+    "0x1847569b129f6f494E9Af445128601B084150834": {
+      "name": "PoolAddressesProvider"
+    },
+    "0xeD1706A278980ea6d12c2415cA2Fd538351a80F7": {
+      "name": "ACLManager"
+    },
+    "0x74516924b6385F7F2290c5d8edd809aFeAe88429": {
+      "name": "Executor"
+    },
+    "0x0a5E3925ba7d67013d3041297AB904A2204c011a": {
+      "name": "AccessManagerEnumerable"
+    },
+    "0xBc4aF653F60Ca0be24AcB34A8738dFeA65c4d55E": {
+      "name": "HubConfigurator"
+    },
+    "0x5c3ffB984c2eea678E0457f9F1403B8052caBb69": {
+      "name": "SpokeConfigurator"
+    },
+    "0xC80fdca153c7f09f4599a584847299BADc29859F": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x17a200Af33bb06511b1F89709659E1807BD13957": {
+      "name": "AaveV4ConfigEngine"
+    },
+    "0x2Ce400703dAcc37b7edFA99D228b8E70a4d3831B": {
+      "name": "RiskSteward"
+    },
+    "0x75c61FC40bB17f74008ae035996842Fa734228bC": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x4BD03a51f49E67eD111Fa4BE31c0a3896296ae12": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x732e410699824B3BCf0101b965C8A7997CC7F1F9": {
+      "name": "AaveOracle"
+    },
+    "0xCcE4d712CA51098e89F26f79F114132942DE9134": {
+      "name": "OneUSDFixedAdapter"
+    },
+    "0x9970c662ebfffE0A1c765071739D839979F9FB1F": {
+      "name": "TransparentUpgradeableProxy"
+    },
+    "0x28c4F10c7582b57A251c386937336BF850921cc4": {
+      "name": "AssetInterestRateStrategy"
+    },
+    "0x8Cfa9d40A4C9CfdfF65ae3778B042594b1cbCDD0": {
+      "name": "GiverPositionManager"
+    },
+    "0x5fD307C0B29cf3AF8d5173Ab6f30E5a67aF1ffCB": {
+      "name": "TakerPositionManager"
+    },
+    "0x68e27377d6C09DE95C8334Fd447357a5685A9304": {
+      "name": "ConfigPositionManager"
+    },
+    "0xAFF381A71495dF64bFa64E4043E2e2c9C85EC4C4": {
+      "name": "SignatureGateway"
+    },
+    "0x818E84198224535FAeaEc1b583d3Ff6b812A5AF3": {
+      "name": "LiquidationLogic"
+    },
+    "0x2D076d4715b34DB795F9E0F3440DBB8a40177a6B": {
+      "name": "SafeProxy"
+    },
+    "0x09025C12E6aA648a209f68B82839b786fbAea2d1": {
+      "name": "EACAggregatorProxy"
+    },
+    "0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9": {
+      "name": "SafeProxy"
+    },
+    "0x66Ac7223048037826e12cef9a848199e31AEFabE": {
+      "name": "SafeProxy"
+    },
+    "0x9DE1d45e2786b03498289959203F25b29B4D1193": {
+      "name": "SafeProxy"
+    },
+    "0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D": {
+      "name": "SafeProxy"
+    }
+  },
   "4326": {
     "0x5EE63ACb37AeCDc7e23ACA283098f8ffD9677BBe": {
       "name": "TransparentUpgradeableProxy"

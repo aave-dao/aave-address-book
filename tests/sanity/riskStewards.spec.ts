@@ -135,6 +135,16 @@ describe('acl manager roles', () => {
   });
 });
 
+const IOwnable2Step_ABI = [
+  {
+    type: 'function',
+    name: 'pendingOwner',
+    stateMutability: 'view',
+    inputs: [],
+    outputs: [{name: '', type: 'address'}],
+  },
+] as const;
+
 // The v4 steward takes no config engine and no pool data provider, and v4 permissioning lives on
 // the AccessManager instead of an ACL manager, so only the council and owner checks carry over.
 async function checkV4(library: string, addresses: Record<string, any>) {
@@ -153,14 +163,23 @@ async function checkV4(library: string, addresses: Record<string, any>) {
       `SANITY_RISK_STEWARDS_V4: RISK_COUNCIL MISMATCH ${addresses.RISK_STEWARD}:${RISK_COUNCIL} != ${addresses.RISK_COUNCIL} on ${client.chain?.name}`,
     );
 
-  // Externally curated markets hand the steward to the v4 security council itself, and Arc has no
-  // governance deployment, so the v4 security council executor owns the steward there.
+  // Externally curated markets hand the steward to the v4 security council itself. Arc has no
+  // governance deployment and Tempo's holds no role on the market, so the v4 security council
+  // executor owns the steward on both.
   const expectedOwner = library.endsWith('Curated')
     ? (getMisc(addresses.CHAIN_ID) as any)?.V4_SECURITY_COUNCIL
-    : addresses.CHAIN_ID === ChainId.arc
+    : addresses.CHAIN_ID === ChainId.arc || addresses.CHAIN_ID === ChainId.tempo
       ? (getMisc(addresses.CHAIN_ID) as any)?.V4_SECURITY_COUNCIL_EXECUTOR
       : (getGovernance(addresses.CHAIN_ID) as any)?.EXECUTOR_LVL_1;
-  if (OWNER !== expectedOwner)
+  // remove the pending-owner branch once the Tempo market is activated (executor accepts ownership)
+  const isPendingOwnerOnTempo =
+    addresses.CHAIN_ID === ChainId.tempo &&
+    (await getContract({
+      abi: IOwnable2Step_ABI,
+      address: addresses.RISK_STEWARD,
+      client,
+    }).read.pendingOwner()) === expectedOwner;
+  if (OWNER !== expectedOwner && !isPendingOwnerOnTempo)
     throw new Error(
       `SANITY_RISK_STEWARDS_V4: OWNER MISMATCH ${addresses.RISK_STEWARD}:${OWNER} != ${expectedOwner} on ${client.chain?.name}`,
     );
