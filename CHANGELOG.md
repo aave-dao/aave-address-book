@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [5.4.0](https://github.com/aave-dao/aave-address-book/compare/v5.3.2...v5.4.0) (2026-12-21)
+
+
+### Features
+
+* add Tempo V4 addresses ([#1768](https://github.com/aave-dao/aave-address-book/issues/1768)) ([fc89e33](https://github.com/aave-dao/aave-address-book/commit/fc89e3372151d77f497cd504fed690eb773d6f87))
+
 ## [5.3.2](https://github.com/aave-dao/aave-address-book/compare/v5.3.1...v5.3.2) (2026-12-20)
 
 
