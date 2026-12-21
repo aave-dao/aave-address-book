@@ -150,18 +150,6 @@ const knownErrors = {
     '0x23B17d3944742ACe3d0C71586FcB320d1e4a1Ed2': true, // PT_USDe_18JUN2026 verified but not detecting
     '0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871': true, // ETHENA_SAFE_DAO_WALLET_INCENTIVES, Safe v1.5.0 proxy not yet verified on explorer
   },
-  4217: {
-    '0x187AAE17d4931310B3fc75743e7F16Bdc9eD77e9': true, // V4 Security Council Safe proxy, not on Tempo's Sourcify
-    '0x66Ac7223048037826e12cef9a848199e31AEFabE': true, // Budget Incentive Safe proxy, not on Tempo's Sourcify
-    '0x9DE1d45e2786b03498289959203F25b29B4D1193': true, // TokenLogic Execution Safe proxy, not on Tempo's Sourcify
-    '0x89587ebe7cFF64c6527fE2Deccc3521D75763E8D': true, // Merkl Distribution Safe proxy, not on Tempo's Sourcify
-    '0x2D076d4715b34DB795F9E0F3440DBB8a40177a6B': true, // V4 Risk Council Safe proxy, not on Tempo's Sourcify
-    '0x09025C12E6aA648a209f68B82839b786fbAea2d1': true, // Chainlink cbBTC / USD feed, not on Tempo's Sourcify
-    // TIP-20 tokens: their code is a single 0xef byte handled natively by the Tempo client, so
-    // there is no source to verify
-    '0x20C000000000000000000000c412Ec89D0c08be5': true, // cbBTC
-    '0x20c0000000000000000000006a37DA5C996874BE': true, // OUSD
-  },
   196: {
     '0x64768bE1b925Eb04a2Caa2E1F9ffEC2f959cAC9c': true, // PT_USDG_29OCT2026 A_TOKEN, not yet verified on explorer
     '0x11f847ED85657cd066bfC3e9a5b29737aFb85c1E': true, // PT_USDG_29OCT2026 V_TOKEN, not yet verified on explorer
@@ -201,6 +189,15 @@ describe('verification', {timeout: 500_000}, () => {
         if (
           item.chainId === ChainId.base &&
           item.value.toLowerCase().startsWith('0xb2') &&
+          hasCode === '0xef'
+        ) {
+          continue;
+        }
+        // TIP-20 tokens are native Tempo tokens (code 0xef) with no source to verify;
+        // tests/sanity/tip20Tokens.spec.ts checks their factory registration instead
+        if (
+          item.chainId === ChainId.tempo &&
+          item.value.toLowerCase().startsWith('0x20c000000000000000000000') &&
           hasCode === '0xef'
         ) {
           continue;
