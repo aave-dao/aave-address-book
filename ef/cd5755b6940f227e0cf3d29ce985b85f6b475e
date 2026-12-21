@@ -1,0 +1,34 @@
+tests/cache/verified.json
+  s_01e2846b334792::t_bbb263961f1d46 13264,13267,13270,13273,13276,13279,13282,13285,13288,13291,13294,13297,13300,13303,13306,13309,13312,15631-15648,18134-18145
+  s_01e2846b334792::t_5c241bb0ed4c12 13265-13266,13268-13269,13271-13272,13274-13275,13277-13278,13280-13281,13283-13284,13286-13287,13289-13290,13292-13293,13295-13296,13298-13299,13301-13302,13304-13305,13307-13308,13310-13311,13313-13314
+scripts/configs/v4/tempo.ts
+  s_01e2846b334792::t_04554ca2b685a9 1-32
+scripts/generateAddresses.ts
+  s_01e2846b334792::t_4a235f93765c0d 43,220
+src/AaveV4Tempo.sol
+  s_01e2846b334792::t_9f936f61c8d361 1-140
+src/ts/AaveAddressBook.ts
+  s_01e2846b334792::t_567697790515e6 69
+src/ts/AaveV4Tempo.ts
+  s_01e2846b334792::t_7e124c2154c8de 1-78
+tests/sanity/riskStewards.spec.ts
+  s_01e2846b334792::t_cff3ea15b3e3f8 156-158,161
+tests/verification.spec.ts
+  s_01e2846b334792::t_067cfe62deea87 160-165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "efcd5755b6940f227e0cf3d29ce985b85f6b475e",
+  "prompts": {},
+  "sessions": {
+    "s_01e2846b334792": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edb07ebc-7716-4352-8aff-e47cf1f1d53d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}
