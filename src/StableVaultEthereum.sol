@@ -99,6 +99,12 @@ library StableVaultEthereum {
   ISlippageCoverageVault internal constant SLIPPAGE_COVERAGE_VAULT =
     ISlippageCoverageVault(0xD9A3D38fAef0ac716e1a7e50A2C3aF6B0337c209);
 
+  // https://etherscan.io/address/0x1E5788cd49FCc89645f66B9345ceb7cc430B252e
+  address internal constant REBALANCER_MULTICALL_OWNER = 0x1E5788cd49FCc89645f66B9345ceb7cc430B252e;
+
+  // https://etherscan.io/address/0x5Df9B2d5Da97286742E2ADc3358f0Afa1a7ecbBF
+  address internal constant DISABLER_MULTICALL_OWNER = 0x5Df9B2d5Da97286742E2ADc3358f0Afa1a7ecbBF;
+
   // https://etherscan.io/address/0x7E3056E458192063AFBaBeAd8D6E0ea3930DBd60
   address internal constant ADI_CROSS_CHAIN_CONTROLLER = 0x7E3056E458192063AFBaBeAd8D6E0ea3930DBd60;
 
