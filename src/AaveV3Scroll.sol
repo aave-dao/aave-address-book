@@ -104,8 +104,8 @@ library AaveV3ScrollAssets {
   // https://scrollscan.com/address/0xfD7344CeB1Df9Cf238EcD667f4A6F99c6Ef44a56
   address internal constant WETH_V_TOKEN = 0xfD7344CeB1Df9Cf238EcD667f4A6F99c6Ef44a56;
 
-  // https://scrollscan.com/address/0x6bF14CB0A831078629D993FDeBcB182b21A8774C
-  address internal constant WETH_ORACLE = 0x6bF14CB0A831078629D993FDeBcB182b21A8774C;
+  // https://scrollscan.com/address/0x329EbA295307905c8C71a5850828904a83a9ED3A
+  address internal constant WETH_ORACLE = 0x329EbA295307905c8C71a5850828904a83a9ED3A;
 
   // https://scrollscan.com/address/0xC37353E5766164D8654D3CB395acfDcA4c2E7Ddc
   address internal constant WETH_INTEREST_RATE_STRATEGY =
@@ -122,8 +122,8 @@ library AaveV3ScrollAssets {
   // https://scrollscan.com/address/0x3d2E209af5BFa79297C88D6b57F89d792F6E28EE
   address internal constant USDC_V_TOKEN = 0x3d2E209af5BFa79297C88D6b57F89d792F6E28EE;
 
-  // https://scrollscan.com/address/0x1685D81212580DD4cDA287616C2f6F4794927e18
-  address internal constant USDC_ORACLE = 0x1685D81212580DD4cDA287616C2f6F4794927e18;
+  // https://scrollscan.com/address/0x28b9a5D482928cf1b64D5516E0F1759132a5bdc1
+  address internal constant USDC_ORACLE = 0x28b9a5D482928cf1b64D5516E0F1759132a5bdc1;
 
   // https://scrollscan.com/address/0xC37353E5766164D8654D3CB395acfDcA4c2E7Ddc
   address internal constant USDC_INTEREST_RATE_STRATEGY =
@@ -140,8 +140,8 @@ library AaveV3ScrollAssets {
   // https://scrollscan.com/address/0x8a035644322129800C3f747f54Db0F4d3c0A2877
   address internal constant wstETH_V_TOKEN = 0x8a035644322129800C3f747f54Db0F4d3c0A2877;
 
-  // https://scrollscan.com/address/0x4EdAbf45e78363b8Dcd763bBbd05665c6e24975C
-  address internal constant wstETH_ORACLE = 0x4EdAbf45e78363b8Dcd763bBbd05665c6e24975C;
+  // https://scrollscan.com/address/0x2c6D24c31dD256094099727EC87B0A1151749aC0
+  address internal constant wstETH_ORACLE = 0x2c6D24c31dD256094099727EC87B0A1151749aC0;
 
   // https://scrollscan.com/address/0xC37353E5766164D8654D3CB395acfDcA4c2E7Ddc
   address internal constant wstETH_INTEREST_RATE_STRATEGY =
@@ -158,8 +158,8 @@ library AaveV3ScrollAssets {
   // https://scrollscan.com/address/0x009D88C6a6B4CaA240b71C98BA93732e26F2A55A
   address internal constant weETH_V_TOKEN = 0x009D88C6a6B4CaA240b71C98BA93732e26F2A55A;
 
-  // https://scrollscan.com/address/0x32f924C0e0F1Abf5D1ff35B05eBc5E844dEdD2A9
-  address internal constant weETH_ORACLE = 0x32f924C0e0F1Abf5D1ff35B05eBc5E844dEdD2A9;
+  // https://scrollscan.com/address/0x42B9B5b38709463911C70030681cCc7e8D4C2Aee
+  address internal constant weETH_ORACLE = 0x42B9B5b38709463911C70030681cCc7e8D4C2Aee;
 
   // https://scrollscan.com/address/0xC37353E5766164D8654D3CB395acfDcA4c2E7Ddc
   address internal constant weETH_INTEREST_RATE_STRATEGY =

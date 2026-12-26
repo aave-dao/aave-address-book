@@ -472,6 +472,25 @@ library AaveV3PlasmaAssets {
   // https://plasmascan.to/address/0x2B16E93bdB1897f517881B3c388bABD0C62C6cdC
   address internal constant PT_sUSDE_22OCT2026_INTEREST_RATE_STRATEGY =
     0x2B16E93bdB1897f517881B3c388bABD0C62C6cdC;
+
+  // https://plasmascan.to/address/0x257561233419039BeC3a28be717d14B4f490883D
+  address internal constant PT_sUSDE_28JAN2027_UNDERLYING =
+    0x257561233419039BeC3a28be717d14B4f490883D;
+
+  uint8 internal constant PT_sUSDE_28JAN2027_DECIMALS = 18;
+
+  // https://plasmascan.to/address/0x8dBCd7B1A7e0c7ED2fF51573Da7B8ce86cbb6Ce6
+  address internal constant PT_sUSDE_28JAN2027_A_TOKEN = 0x8dBCd7B1A7e0c7ED2fF51573Da7B8ce86cbb6Ce6;
+
+  // https://plasmascan.to/address/0xff0B84491b18b405ca909f58427c3857ad7468Df
+  address internal constant PT_sUSDE_28JAN2027_V_TOKEN = 0xff0B84491b18b405ca909f58427c3857ad7468Df;
+
+  // https://plasmascan.to/address/0x94b31Cd097c4Ec98F9CaD1c82be2cdA3215b527f
+  address internal constant PT_sUSDE_28JAN2027_ORACLE = 0x94b31Cd097c4Ec98F9CaD1c82be2cdA3215b527f;
+
+  // https://plasmascan.to/address/0x2B16E93bdB1897f517881B3c388bABD0C62C6cdC
+  address internal constant PT_sUSDE_28JAN2027_INTEREST_RATE_STRATEGY =
+    0x2B16E93bdB1897f517881B3c388bABD0C62C6cdC;
 }
 library AaveV3PlasmaEModes {
   uint8 internal constant NONE = 0;
@@ -527,6 +546,8 @@ library AaveV3PlasmaEModes {
   uint8 internal constant sUSDe_PT_sUSDE_22OCT2026__USDT0_USDe_GHO = 25;
 
   uint8 internal constant sUSDe_PT_sUSDE_22OCT2026__USDe = 26;
+
+  uint8 internal constant sUSDe_PT_sUSDE_22OCT2026_PT_sUSDE_28JAN2027__USDT0_USDe_GHO = 27;
 }
 library AaveV3PlasmaExternalLibraries {
   // https://plasmascan.to/address/0xC27a4d7AC0623B129919786d88714eF16132BEaE

@@ -16407,6 +16407,18 @@
     },
     "0xB5c5D35553826d681F3f3CC5Bae6cfA0446dE706": {
       "name": "PoolExposureSteward"
+    },
+    "0x257561233419039BeC3a28be717d14B4f490883D": {
+      "name": "PendlePrincipalToken"
+    },
+    "0x8dBCd7B1A7e0c7ED2fF51573Da7B8ce86cbb6Ce6": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0xff0B84491b18b405ca909f58427c3857ad7468Df": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0x94b31Cd097c4Ec98F9CaD1c82be2cdA3215b527f": {
+      "name": "PendlePriceCapAdapter"
     }
   },
   "42161": {
