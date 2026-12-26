@@ -275,6 +275,15 @@ export const ASSETS = {
     INTEREST_RATE_STRATEGY: '0x2B16E93bdB1897f517881B3c388bABD0C62C6cdC',
     ORACLE: '0x9c823f4e19Ef68347810a9C139619273b8282b7e',
   },
+  PT_sUSDE_28JAN2027: {
+    decimals: 18,
+    id: 18,
+    UNDERLYING: '0x257561233419039BeC3a28be717d14B4f490883D',
+    A_TOKEN: '0x8dBCd7B1A7e0c7ED2fF51573Da7B8ce86cbb6Ce6',
+    V_TOKEN: '0xff0B84491b18b405ca909f58427c3857ad7468Df',
+    INTEREST_RATE_STRATEGY: '0x2B16E93bdB1897f517881B3c388bABD0C62C6cdC',
+    ORACLE: '0x94b31Cd097c4Ec98F9CaD1c82be2cdA3215b527f',
+  },
 } as const;
 export const E_MODES = {
   '1': {
@@ -688,6 +697,26 @@ export const E_MODES = {
     ltv: 9200,
     liquidationThreshold: 9400,
     liquidationBonus: 10102,
+  },
+  '27': {
+    label: 'sUSDe,PT_sUSDE_22OCT2026,PT_sUSDE_28JAN2027 / USDT0,USDe,GHO',
+    collateralBitmap: '393220',
+    collateralAssets: [
+      '0x211Cc4DD073734dA055fbF44a2b4667d5E5fE5d2',
+      '0xf7fB83435F455Bd970F2D9f943f4eECE1941b3e9',
+      '0x257561233419039BeC3a28be717d14B4f490883D',
+    ],
+    borrowableBitmap: '16387',
+    borrowableAssets: [
+      '0xB8CE59FC3717ada4C02eaDF9682A9e934F625ebb',
+      '0x5d3a1Ff2b6BAb83b63cd9AD0787074081a52ef34',
+      '0xb77E872A68C62CfC0dFb02C067Ecc3DA23B4bbf3',
+    ],
+    ltvzeroBitmap: '0',
+    ltvzeroAssets: [],
+    ltv: 9000,
+    liquidationThreshold: 9200,
+    liquidationBonus: 10445,
   },
 } as const;
 export const EXTERNAL_LIBRARIES = {

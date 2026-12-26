@@ -18,9 +18,6 @@ library AaveV3Soneium {
   // https://soneium.blockscout.com/address/0x20040a64612555042335926d72B4E5F667a67fA1
   IAaveOracle internal constant ORACLE = IAaveOracle(0x20040a64612555042335926d72B4E5F667a67fA1);
 
-  // https://soneium.blockscout.com/address/0xc0Bac16A64FbAa7EE6483bD12a759e28cD13dcBe
-  address internal constant PRICE_ORACLE_SENTINEL = 0xc0Bac16A64FbAa7EE6483bD12a759e28cD13dcBe;
-
   // https://soneium.blockscout.com/address/0x47aAdaAE1F05C978E6aBb7568d11B7F6e0FC4d6A
   address internal constant ACL_ADMIN = 0x47aAdaAE1F05C978E6aBb7568d11B7F6e0FC4d6A;
 
@@ -98,8 +95,8 @@ library AaveV3SoneiumAssets {
   // https://soneium.blockscout.com/address/0xC52375A5A04C0ABe5a6Ca5F3a344be2415EF54dB
   address internal constant WETH_V_TOKEN = 0xC52375A5A04C0ABe5a6Ca5F3a344be2415EF54dB;
 
-  // https://soneium.blockscout.com/address/0x291cF980BA12505D65ee01BDe0882F1d5e533525
-  address internal constant WETH_ORACLE = 0x291cF980BA12505D65ee01BDe0882F1d5e533525;
+  // https://soneium.blockscout.com/address/0x9385493066Dc3E2185cFf07F87ebBa56Bcc537bA
+  address internal constant WETH_ORACLE = 0x9385493066Dc3E2185cFf07F87ebBa56Bcc537bA;
 
   // https://soneium.blockscout.com/address/0x486C2D3F59E4d72f3cAa301a7eF19E3db657F5b0
   address internal constant WETH_INTEREST_RATE_STRATEGY =
@@ -116,8 +113,8 @@ library AaveV3SoneiumAssets {
   // https://soneium.blockscout.com/address/0xccE2594ea5bC482DB9b4826Ce25d0764fE56BfD8
   address internal constant USDCe_V_TOKEN = 0xccE2594ea5bC482DB9b4826Ce25d0764fE56BfD8;
 
-  // https://soneium.blockscout.com/address/0xe9d6696fc74A8ef545D2c9C842f820763407E778
-  address internal constant USDCe_ORACLE = 0xe9d6696fc74A8ef545D2c9C842f820763407E778;
+  // https://soneium.blockscout.com/address/0x736d9F2CCc7aD967446788368CB5E37D7c9675F8
+  address internal constant USDCe_ORACLE = 0x736d9F2CCc7aD967446788368CB5E37D7c9675F8;
 
   // https://soneium.blockscout.com/address/0x486C2D3F59E4d72f3cAa301a7eF19E3db657F5b0
   address internal constant USDCe_INTEREST_RATE_STRATEGY =
@@ -134,8 +131,8 @@ library AaveV3SoneiumAssets {
   // https://soneium.blockscout.com/address/0xb3B6f42Ef71DDd9348136FFBdF02B545c0d2B799
   address internal constant USDT_V_TOKEN = 0xb3B6f42Ef71DDd9348136FFBdF02B545c0d2B799;
 
-  // https://soneium.blockscout.com/address/0x01bcEb741614D4388028EaF3284DCB04386c30D2
-  address internal constant USDT_ORACLE = 0x01bcEb741614D4388028EaF3284DCB04386c30D2;
+  // https://soneium.blockscout.com/address/0x90c114205dE2341CdBeafCC88F093f75E6C6231D
+  address internal constant USDT_ORACLE = 0x90c114205dE2341CdBeafCC88F093f75E6C6231D;
 
   // https://soneium.blockscout.com/address/0x486C2D3F59E4d72f3cAa301a7eF19E3db657F5b0
   address internal constant USDT_INTEREST_RATE_STRATEGY =

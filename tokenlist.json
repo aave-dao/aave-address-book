@@ -10620,6 +10620,26 @@
       }
     },
     {
+      "chainId": 9745,
+      "address": "0x257561233419039BeC3a28be717d14B4f490883D",
+      "name": "PT Ethena sUSDE 28JAN2027",
+      "decimals": 18,
+      "symbol": "PT-sUSDE-28JAN2027",
+      "tags": ["underlying"]
+    },
+    {
+      "chainId": 9745,
+      "address": "0x8dBCd7B1A7e0c7ED2fF51573Da7B8ce86cbb6Ce6",
+      "name": "Aave Plasma PT_sUSDE_28JAN2027",
+      "decimals": 18,
+      "symbol": "aPlaPT_sUSDE_28JAN2027",
+      "tags": ["aTokenV3", "aaveV3"],
+      "extensions": {
+        "pool": "0x925a2A7214Ed92428B5b1B090F80b25700095e12",
+        "underlying": "0x257561233419039BeC3a28be717d14B4f490883D"
+      }
+    },
+    {
       "chainId": 4326,
       "address": "0x4200000000000000000000000000000000000006",
       "name": "Wrapped Ether",
@@ -11728,6 +11748,6 @@
       }
     }
   ],
-  "version": { "major": 3, "minor": 0, "patch": 197 },
-  "timestamp": "2026-12-17T00:11:19.356Z"
+  "version": { "major": 3, "minor": 0, "patch": 198 },
+  "timestamp": "2026-12-26T00:11:44.314Z"
 }
