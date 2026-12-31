@@ -111,6 +111,7 @@ function getApiUrl(chainId: number) {
   if (chainId === ChainId.ink) return `https://explorer.inkonchain.com/api/`;
   if (chainId === ChainId.scroll) return `https://scroll.blockscout.com/api`;
   if (chainId === ChainId.xLayer) return `https://www.oklink.com/api`;
+  if (chainId === ChainId.metis) return `https://andromeda-explorer.metis.io/api`;
   return getExplorer(chainId).api;
 }
 
@@ -155,6 +156,17 @@ const knownErrors = {
     '0x11f847ED85657cd066bfC3e9a5b29737aFb85c1E': true, // PT_USDG_29OCT2026 V_TOKEN, not yet verified on explorer
     '0x6052839E52ab454F164ee5668e5B523cF5A389Fc': true, // PT_USDG_29OCT2026 ORACLE, not yet verified on explorer
     '0x3033D2A52E69bfe4Ae439F61Ca724ca978a1E871': true, // ETHENA_SAFE_DAO_WALLET_INCENTIVES, Safe v1.5.0 proxy not yet verified on explorer
+  },
+  534352: {
+    '0x329EbA295307905c8C71a5850828904a83a9ED3A': true, // WETH oracle, verified on sourcify but not detecting
+    '0x28b9a5D482928cf1b64D5516E0F1759132a5bdc1': true, // USDC oracle, verified on sourcify but not detecting
+    '0x2c6D24c31dD256094099727EC87B0A1151749aC0': true, // wstETH oracle, verified on sourcify but not detecting
+    '0x42B9B5b38709463911C70030681cCc7e8D4C2Aee': true, // weETH oracle, verified on sourcify but not detecting
+  },
+  1868: {
+    '0x9385493066Dc3E2185cFf07F87ebBa56Bcc537bA': true, // WETH oracle, verified on sourcify but not detecting
+    '0x736d9F2CCc7aD967446788368CB5E37D7c9675F8': true, // USDCe oracle, verified on sourcify but not detecting
+    '0x90c114205dE2341CdBeafCC88F093f75E6C6231D': true, // USDT oracle, verified on sourcify but not detecting
   },
 };
 
