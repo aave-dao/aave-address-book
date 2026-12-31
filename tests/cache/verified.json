@@ -13021,6 +13021,21 @@
     },
     "0x0f547846920C34E70FBE4F3d87E46452a3FeAFfa": {
       "name": "GnosisSafeProxy"
+    },
+    "0x674D14b87f2302F12f98D02673136285E46733d0": {
+      "name": "FixedPriceAdapter"
+    },
+    "0x163480C4354f68C639C0be1B768d161E45862F5d": {
+      "name": "FixedPriceAdapter"
+    },
+    "0x27F8208F8391deD2c1a1CB55315b374Ad42F07cd": {
+      "name": "FixedPriceAdapter"
+    },
+    "0x85D63728eb217065Fb4E64b1A8eEbb866A59f915": {
+      "name": "FixedPriceAdapter"
+    },
+    "0x53fEd8a8BAce9d7BE20B907f0483834c8BEFC1A6": {
+      "name": "FixedPriceAdapter"
     }
   },
   "1101": {
@@ -16407,6 +16422,18 @@
     },
     "0xB5c5D35553826d681F3f3CC5Bae6cfA0446dE706": {
       "name": "PoolExposureSteward"
+    },
+    "0x257561233419039BeC3a28be717d14B4f490883D": {
+      "name": "PendlePrincipalToken"
+    },
+    "0x8dBCd7B1A7e0c7ED2fF51573Da7B8ce86cbb6Ce6": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0xff0B84491b18b405ca909f58427c3857ad7468Df": {
+      "name": "InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    "0x94b31Cd097c4Ec98F9CaD1c82be2cdA3215b527f": {
+      "name": "PendlePriceCapAdapter"
     }
   },
   "42161": {

@@ -95,8 +95,8 @@ library AaveV3ZkSyncAssets {
   // https://explorer.zksync.io/address/0x0049250D15A8550c5a14Baa5AF5B662a93a525B9
   address internal constant USDC_V_TOKEN = 0x0049250D15A8550c5a14Baa5AF5B662a93a525B9;
 
-  // https://explorer.zksync.io/address/0x22A46593A7f93Aaec788bE3e27C1838E15781222
-  address internal constant USDC_ORACLE = 0x22A46593A7f93Aaec788bE3e27C1838E15781222;
+  // https://explorer.zksync.io/address/0xf152c14E2bd2eB5Af8E9a416A79da6A2DBBe82Aa
+  address internal constant USDC_ORACLE = 0xf152c14E2bd2eB5Af8E9a416A79da6A2DBBe82Aa;
 
   // https://explorer.zksync.io/address/0x57815Ab06D846d7dECd326Ee541CD06144FED237
   address internal constant USDC_INTEREST_RATE_STRATEGY =
@@ -113,8 +113,8 @@ library AaveV3ZkSyncAssets {
   // https://explorer.zksync.io/address/0x8992DB58077fe8C7B80c1B3a738eAe8A7BdDbA34
   address internal constant USDT_V_TOKEN = 0x8992DB58077fe8C7B80c1B3a738eAe8A7BdDbA34;
 
-  // https://explorer.zksync.io/address/0xE8D6d2dffCFfFc6b1f3606b7552e80319D01A8E9
-  address internal constant USDT_ORACLE = 0xE8D6d2dffCFfFc6b1f3606b7552e80319D01A8E9;
+  // https://explorer.zksync.io/address/0xC786AB1b80efDf8cB8942Fa778516C0C741D6398
+  address internal constant USDT_ORACLE = 0xC786AB1b80efDf8cB8942Fa778516C0C741D6398;
 
   // https://explorer.zksync.io/address/0x57815Ab06D846d7dECd326Ee541CD06144FED237
   address internal constant USDT_INTEREST_RATE_STRATEGY =
@@ -131,8 +131,8 @@ library AaveV3ZkSyncAssets {
   // https://explorer.zksync.io/address/0x98dC737eA0E9bCb254c3F98510a71c5E11F74238
   address internal constant WETH_V_TOKEN = 0x98dC737eA0E9bCb254c3F98510a71c5E11F74238;
 
-  // https://explorer.zksync.io/address/0x6D41d1dc818112880b40e26BD6FD347E41008eDA
-  address internal constant WETH_ORACLE = 0x6D41d1dc818112880b40e26BD6FD347E41008eDA;
+  // https://explorer.zksync.io/address/0x0c202D533af16D47c9B46aae21F445f235453084
+  address internal constant WETH_ORACLE = 0x0c202D533af16D47c9B46aae21F445f235453084;
 
   // https://explorer.zksync.io/address/0x57815Ab06D846d7dECd326Ee541CD06144FED237
   address internal constant WETH_INTEREST_RATE_STRATEGY =
@@ -149,8 +149,8 @@ library AaveV3ZkSyncAssets {
   // https://explorer.zksync.io/address/0x6aD279F6523f6421fD5B0324a97D8F62eeCD80c8
   address internal constant wstETH_V_TOKEN = 0x6aD279F6523f6421fD5B0324a97D8F62eeCD80c8;
 
-  // https://explorer.zksync.io/address/0xdea7DE07B8275564Af6135F7E9340411246EB7A2
-  address internal constant wstETH_ORACLE = 0xdea7DE07B8275564Af6135F7E9340411246EB7A2;
+  // https://explorer.zksync.io/address/0xa6c13Ee0104F6682372DC7F2Af4a3C391f2dB69A
+  address internal constant wstETH_ORACLE = 0xa6c13Ee0104F6682372DC7F2Af4a3C391f2dB69A;
 
   // https://explorer.zksync.io/address/0x57815Ab06D846d7dECd326Ee541CD06144FED237
   address internal constant wstETH_INTEREST_RATE_STRATEGY =
@@ -167,8 +167,8 @@ library AaveV3ZkSyncAssets {
   // https://explorer.zksync.io/address/0x6450fd7F877B5bB726F7Bc6Bf0e6ffAbd48d72ad
   address internal constant ZK_V_TOKEN = 0x6450fd7F877B5bB726F7Bc6Bf0e6ffAbd48d72ad;
 
-  // https://explorer.zksync.io/address/0xD1ce60dc8AE060DDD17cA8716C96f193bC88DD13
-  address internal constant ZK_ORACLE = 0xD1ce60dc8AE060DDD17cA8716C96f193bC88DD13;
+  // https://explorer.zksync.io/address/0xEaad8ef59a6A64A930460eF83a928D0649a271a3
+  address internal constant ZK_ORACLE = 0xEaad8ef59a6A64A930460eF83a928D0649a271a3;
 
   // https://explorer.zksync.io/address/0x57815Ab06D846d7dECd326Ee541CD06144FED237
   address internal constant ZK_INTEREST_RATE_STRATEGY = 0x57815Ab06D846d7dECd326Ee541CD06144FED237;
@@ -184,8 +184,8 @@ library AaveV3ZkSyncAssets {
   // https://explorer.zksync.io/address/0xf31E1599b4480d07Fa96a7248c4f05cA84DA7fa8
   address internal constant weETH_V_TOKEN = 0xf31E1599b4480d07Fa96a7248c4f05cA84DA7fa8;
 
-  // https://explorer.zksync.io/address/0x32aF9A0a47B332761c8C90E9eC9f53e46e852b2B
-  address internal constant weETH_ORACLE = 0x32aF9A0a47B332761c8C90E9eC9f53e46e852b2B;
+  // https://explorer.zksync.io/address/0x962f2886039a1126467230Ee6A0268b644C8F2b8
+  address internal constant weETH_ORACLE = 0x962f2886039a1126467230Ee6A0268b644C8F2b8;
 
   // https://explorer.zksync.io/address/0x57815Ab06D846d7dECd326Ee541CD06144FED237
   address internal constant weETH_INTEREST_RATE_STRATEGY =
@@ -202,8 +202,8 @@ library AaveV3ZkSyncAssets {
   // https://explorer.zksync.io/address/0xDeBb4ddaaaB1676775214552a7a05D6A13f905Da
   address internal constant sUSDe_V_TOKEN = 0xDeBb4ddaaaB1676775214552a7a05D6A13f905Da;
 
-  // https://explorer.zksync.io/address/0x9172A80ed668D3097D45350ffF71F4421ff572e1
-  address internal constant sUSDe_ORACLE = 0x9172A80ed668D3097D45350ffF71F4421ff572e1;
+  // https://explorer.zksync.io/address/0x1EE43a90e775dB76Be8748dE91Be61E73C1F40c4
+  address internal constant sUSDe_ORACLE = 0x1EE43a90e775dB76Be8748dE91Be61E73C1F40c4;
 
   // https://explorer.zksync.io/address/0x57815Ab06D846d7dECd326Ee541CD06144FED237
   address internal constant sUSDe_INTEREST_RATE_STRATEGY =
@@ -220,8 +220,8 @@ library AaveV3ZkSyncAssets {
   // https://explorer.zksync.io/address/0x97deC07366Be72884331BE21704Fd93BF35286f9
   address internal constant wrsETH_V_TOKEN = 0x97deC07366Be72884331BE21704Fd93BF35286f9;
 
-  // https://explorer.zksync.io/address/0x8d25c9de6DBAd9a9eadfB2CA4706034F6721d555
-  address internal constant wrsETH_ORACLE = 0x8d25c9de6DBAd9a9eadfB2CA4706034F6721d555;
+  // https://explorer.zksync.io/address/0xC3eF2EBEe0529499e7351721776fD1eAaA5E0911
+  address internal constant wrsETH_ORACLE = 0xC3eF2EBEe0529499e7351721776fD1eAaA5E0911;
 
   // https://explorer.zksync.io/address/0x57815Ab06D846d7dECd326Ee541CD06144FED237
   address internal constant wrsETH_INTEREST_RATE_STRATEGY =

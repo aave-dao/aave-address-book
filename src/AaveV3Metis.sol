@@ -18,9 +18,6 @@ library AaveV3Metis {
   // https://explorer.metis.io/address/0x38D36e85E47eA6ff0d18B0adF12E5fC8984A6f8e
   IAaveOracle internal constant ORACLE = IAaveOracle(0x38D36e85E47eA6ff0d18B0adF12E5fC8984A6f8e);
 
-  // https://explorer.metis.io/address/0x2B5EA1604BAbb7B730120950Cb13951f3525828A
-  address internal constant PRICE_ORACLE_SENTINEL = 0x2B5EA1604BAbb7B730120950Cb13951f3525828A;
-
   // https://explorer.metis.io/address/0x6fD45D32375d5aDB8D76275A3932c740F03a8718
   address internal constant ACL_ADMIN = 0x6fD45D32375d5aDB8D76275A3932c740F03a8718;
 
@@ -102,8 +99,8 @@ library AaveV3MetisAssets {
   // https://explorer.metis.io/address/0x13Bd89aF338f3c7eAE9a75852fC2F1ca28B4DDbF
   address internal constant mDAI_V_TOKEN = 0x13Bd89aF338f3c7eAE9a75852fC2F1ca28B4DDbF;
 
-  // https://explorer.metis.io/address/0xf577E512687C83706ccfeD31C1939C75E8ea966F
-  address internal constant mDAI_ORACLE = 0xf577E512687C83706ccfeD31C1939C75E8ea966F;
+  // https://explorer.metis.io/address/0x674D14b87f2302F12f98D02673136285E46733d0
+  address internal constant mDAI_ORACLE = 0x674D14b87f2302F12f98D02673136285E46733d0;
 
   // https://explorer.metis.io/address/0x258625AfDe0073f5Bbce50C0305f4C23B16C7F3a
   address internal constant mDAI_INTEREST_RATE_STRATEGY =
@@ -123,8 +120,8 @@ library AaveV3MetisAssets {
   // https://explorer.metis.io/address/0x0110174183e13D5Ea59D7512226c5D5A47bA2c40
   address internal constant Metis_V_TOKEN = 0x0110174183e13D5Ea59D7512226c5D5A47bA2c40;
 
-  // https://explorer.metis.io/address/0xD4a5Bb03B5D66d9bf81507379302Ac2C2DFDFa6D
-  address internal constant Metis_ORACLE = 0xD4a5Bb03B5D66d9bf81507379302Ac2C2DFDFa6D;
+  // https://explorer.metis.io/address/0x163480C4354f68C639C0be1B768d161E45862F5d
+  address internal constant Metis_ORACLE = 0x163480C4354f68C639C0be1B768d161E45862F5d;
 
   // https://explorer.metis.io/address/0x258625AfDe0073f5Bbce50C0305f4C23B16C7F3a
   address internal constant Metis_INTEREST_RATE_STRATEGY =
@@ -144,8 +141,8 @@ library AaveV3MetisAssets {
   // https://explorer.metis.io/address/0x571171a7EF1e3c8c83d47EF1a50E225E9c351380
   address internal constant mUSDC_V_TOKEN = 0x571171a7EF1e3c8c83d47EF1a50E225E9c351380;
 
-  // https://explorer.metis.io/address/0x0b9cA640284cf2636577703f785D5aEEc466BC56
-  address internal constant mUSDC_ORACLE = 0x0b9cA640284cf2636577703f785D5aEEc466BC56;
+  // https://explorer.metis.io/address/0x27F8208F8391deD2c1a1CB55315b374Ad42F07cd
+  address internal constant mUSDC_ORACLE = 0x27F8208F8391deD2c1a1CB55315b374Ad42F07cd;
 
   // https://explorer.metis.io/address/0x258625AfDe0073f5Bbce50C0305f4C23B16C7F3a
   address internal constant mUSDC_INTEREST_RATE_STRATEGY =
@@ -165,8 +162,8 @@ library AaveV3MetisAssets {
   // https://explorer.metis.io/address/0x6B45DcE8aF4fE5Ab3bFCF030d8fB57718eAB54e5
   address internal constant mUSDT_V_TOKEN = 0x6B45DcE8aF4fE5Ab3bFCF030d8fB57718eAB54e5;
 
-  // https://explorer.metis.io/address/0x433636CB0136Cfd75145ccca608Bb548E6C037dE
-  address internal constant mUSDT_ORACLE = 0x433636CB0136Cfd75145ccca608Bb548E6C037dE;
+  // https://explorer.metis.io/address/0x85D63728eb217065Fb4E64b1A8eEbb866A59f915
+  address internal constant mUSDT_ORACLE = 0x85D63728eb217065Fb4E64b1A8eEbb866A59f915;
 
   // https://explorer.metis.io/address/0x258625AfDe0073f5Bbce50C0305f4C23B16C7F3a
   address internal constant mUSDT_INTEREST_RATE_STRATEGY =
@@ -186,8 +183,8 @@ library AaveV3MetisAssets {
   // https://explorer.metis.io/address/0x8Bb19e3DD277a73D4A95EE434F14cE4B92898421
   address internal constant WETH_V_TOKEN = 0x8Bb19e3DD277a73D4A95EE434F14cE4B92898421;
 
-  // https://explorer.metis.io/address/0x3BBe70e2F96c87aEce7F67A2b0178052f62E37fE
-  address internal constant WETH_ORACLE = 0x3BBe70e2F96c87aEce7F67A2b0178052f62E37fE;
+  // https://explorer.metis.io/address/0x53fEd8a8BAce9d7BE20B907f0483834c8BEFC1A6
+  address internal constant WETH_ORACLE = 0x53fEd8a8BAce9d7BE20B907f0483834c8BEFC1A6;
 
   // https://explorer.metis.io/address/0x258625AfDe0073f5Bbce50C0305f4C23B16C7F3a
   address internal constant WETH_INTEREST_RATE_STRATEGY =
