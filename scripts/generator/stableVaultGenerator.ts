@@ -85,6 +85,7 @@ const ABI = parseAbi([
   'function getAsset() view returns (address)',
   'function getSlippageVault() view returns (address)',
   'function getCrossChainController() view returns (address)',
+  'function owner() view returns (address)',
   'function getChainBalanceOracleAdapter(uint256 chainId) view returns (address)',
   'function getRegisteredAssets() view returns (address[])',
   'function getStrategiesForAsset(address asset) view returns (address[])',
@@ -120,6 +121,8 @@ async function fetchWiring(
   wiring.IOU_TOKEN_MANAGER = await read<Hex>(client, gateway, 'getIouTokenManager');
   wiring.IOU_TOKEN = await read<Hex>(client, wiring.IOU_TOKEN_MANAGER, 'getAsset');
   wiring.SLIPPAGE_COVERAGE_VAULT = await read<Hex>(client, a.SWAPPER, 'getSlippageVault');
+  wiring.REBALANCER_MULTICALL_OWNER = await read<Hex>(client, a.REBALANCER_MULTICALL, 'owner');
+  wiring.DISABLER_MULTICALL_OWNER = await read<Hex>(client, a.DISABLER_MULTICALL, 'owner');
   if (a.ADI_ADAPTER) {
     wiring.ADI_CROSS_CHAIN_CONTROLLER = await read<Hex>(
       client,

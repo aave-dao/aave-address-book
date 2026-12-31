@@ -96,6 +96,12 @@ library StableVaultAvalanche {
   ISlippageCoverageVault internal constant SLIPPAGE_COVERAGE_VAULT =
     ISlippageCoverageVault(0xD9A3D38fAef0ac716e1a7e50A2C3aF6B0337c209);
 
+  // https://snowscan.xyz/address/0x1E5788cd49FCc89645f66B9345ceb7cc430B252e
+  address internal constant REBALANCER_MULTICALL_OWNER = 0x1E5788cd49FCc89645f66B9345ceb7cc430B252e;
+
+  // https://snowscan.xyz/address/0x5Df9B2d5Da97286742E2ADc3358f0Afa1a7ecbBF
+  address internal constant DISABLER_MULTICALL_OWNER = 0x5Df9B2d5Da97286742E2ADc3358f0Afa1a7ecbBF;
+
   // https://snowscan.xyz/address/0xadf71875E1897c2cF176a35C60aac3398D5e9C3F
   address internal constant MAIN_ADMIN = 0xadf71875E1897c2cF176a35C60aac3398D5e9C3F;
 

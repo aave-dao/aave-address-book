@@ -128,6 +128,12 @@ library StableVaultArbitrum {
   ISlippageCoverageVault internal constant SLIPPAGE_COVERAGE_VAULT =
     ISlippageCoverageVault(0xD9A3D38fAef0ac716e1a7e50A2C3aF6B0337c209);
 
+  // https://arbiscan.io/address/0x1E5788cd49FCc89645f66B9345ceb7cc430B252e
+  address internal constant REBALANCER_MULTICALL_OWNER = 0x1E5788cd49FCc89645f66B9345ceb7cc430B252e;
+
+  // https://arbiscan.io/address/0x5Df9B2d5Da97286742E2ADc3358f0Afa1a7ecbBF
+  address internal constant DISABLER_MULTICALL_OWNER = 0x5Df9B2d5Da97286742E2ADc3358f0Afa1a7ecbBF;
+
   // https://arbiscan.io/address/0x96E968bCaC60E16bE57F4EB2d19f85299FF2A9Ab
   address internal constant ADI_CROSS_CHAIN_CONTROLLER = 0x96E968bCaC60E16bE57F4EB2d19f85299FF2A9Ab;
 
