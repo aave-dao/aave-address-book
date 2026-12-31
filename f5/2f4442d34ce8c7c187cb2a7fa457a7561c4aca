@@ -1,0 +1,27 @@
+tests/verification.spec.ts
+  s_01e2846b334792::t_e725ffcf23c4a4 196-200
+  s_01e2846b334792::t_63cf31b112b05c 201-204
+tests/sanity/tip20Tokens.spec.ts
+  s_01e2846b334792::t_20046dc3cee96b 1-52
+tests/cache/verified.json
+  s_01e2846b334792::t_de732b1da82005 13450-13532
+tests/sanity/riskStewards.spec.ts
+  s_01e2846b334792::t_e725ffcf23c4a4 138-147,175-182
+  s_01e2846b334792::t_20046dc3cee96b 174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f52f4442d34ce8c7c187cb2a7fa457a7561c4aca",
+  "prompts": {},
+  "sessions": {
+    "s_01e2846b334792": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edb07ebc-7716-4352-8aff-e47cf1f1d53d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}

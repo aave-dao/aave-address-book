@@ -1,0 +1,130 @@
+src/ts/StableVaultEthereum.ts
+  s_01e2846b334792::t_90dd5596336591 1-109
+src/common/IStableVault.sol
+  s_01e2846b334792::t_90dd5596336591 1-121
+package.json
+  s_01e2846b334792::t_90dd5596336591 3
+src/StableVaultArbitrum.sol
+  s_01e2846b334792::t_90dd5596336591 1-189
+src/AaveV4Base.sol
+  s_01e2846b334792::t_90dd5596336591 101-125,168-195,267-301
+src/common/IStableVaultPolicies.sol
+  s_01e2846b334792::t_90dd5596336591 1-261
+src/ts/MiscEthereum.ts
+  s_01e2846b334792::t_90dd5596336591 134-154
+src/ts/AaveV3Ethereum.ts
+  s_01e2846b334792::t_90dd5596336591 801-809
+src/MiscEthereum.sol
+  s_01e2846b334792::t_90dd5596336591 147-171
+src/StableVaultPreProdEthereum.sol
+  s_01e2846b334792::t_90dd5596336591 1-139
+scripts/configs/stableVault/arbitrum.ts
+  s_01e2846b334792::t_90dd5596336591 1-31
+src/common/IIouToken.sol
+  s_01e2846b334792::t_90dd5596336591 1-35
+src/ts/AaveV3XLayer.ts
+  s_01e2846b334792::t_90dd5596336591 337-339
+src/ts/AaveV3Arbitrum.ts
+  s_01e2846b334792::t_90dd5596336591 340-348
+scripts/generator/stableVaultGenerator.ts
+  s_01e2846b334792::t_90dd5596336591 1-295
+scripts/generateAddresses.ts
+  s_01e2846b334792::t_0970a3972f218c 43,127
+  s_01e2846b334792::t_90dd5596336591 2-4,11,22-42,44-126,128-133,174,239-250,256-261,332
+src/common/IFundsHandler.sol
+  s_01e2846b334792::t_90dd5596336591 1-52
+src/common/IAccountingChainGateway.sol
+  s_01e2846b334792::t_90dd5596336591 1-107
+CHANGELOG.md
+  s_01e2846b334792::t_90dd5596336591 5-37
+src/StableVaultPreProdArbitrum.sol
+  s_01e2846b334792::t_90dd5596336591 1-189
+src/AaveV4EtherFiOptimismWhitelabel.sol
+  s_01e2846b334792::t_90dd5596336591 125,127,148,150
+scripts/configs/stableVault/preProdArbitrum.ts
+  s_01e2846b334792::t_90dd5596336591 1-31
+src/ts/AaveV4Base.ts
+  s_01e2846b334792::t_90dd5596336591 60-66,83-89,141-168
+src/StableVaultEthereum.sol
+  s_01e2846b334792::t_90dd5596336591 1-139
+src/common/ICcipAdapter.sol
+  s_01e2846b334792::t_90dd5596336591 1-84
+src/common/IIouTokenManager.sol
+  s_01e2846b334792::t_90dd5596336591 1-41
+src/ts/AaveV4EtherFiOptimismWhitelabel.ts
+  s_01e2846b334792::t_90dd5596336591 52,58
+src/common/IEarningChainStateProvider.sol
+  s_01e2846b334792::t_90dd5596336591 1-12
+src/common/StableVaultTypes.sol
+  s_01e2846b334792::t_90dd5596336591 1-7
+src/AaveV3Arbitrum.sol
+  s_01e2846b334792::t_90dd5596336591 591-608
+scripts/configs/stableVault/ethereum.ts
+  s_01e2846b334792::t_90dd5596336591 1-24
+src/common/IEarningChainGateway.sol
+  s_01e2846b334792::t_90dd5596336591 1-123
+tests/cache/verified.json
+  s_01e2846b334792::t_0970a3972f218c 18531,22420-22484
+  s_01e2846b334792::t_90dd5596336591 5379-5591,18268-18530
+src/common/IAccessManager.sol
+  s_01e2846b334792::t_90dd5596336591 1-102
+safe.csv
+  s_01e2846b334792::t_90dd5596336591 1901-1907,1940-2016,4637-4643,4662-4668,4689-4695,5251-5255,5640-5744
+scripts/configs/networks/ethereum.ts
+  s_01e2846b334792::t_90dd5596336591 37-43,113-119
+scripts/configs/types.ts
+  s_01e2846b334792::t_90dd5596336591 1,165-212
+  s_01e2846b334792::t_06f515bf9bce3f 213
+src/common/IChainBalanceOracle.sol
+  s_01e2846b334792::t_90dd5596336591 1-37
+src/ts/AaveAddressBook.ts
+  s_01e2846b334792::t_90dd5596336591 118-121
+tokenlist.json
+  s_01e2846b334792::t_90dd5596336591 3684-3703,7387-7406,11731-11732
+src/ts/AaveV4Ethereum.ts
+  s_01e2846b334792::t_90dd5596336591 140,182,223,332-335,411,466
+src/ts/StableVaultArbitrum.ts
+  s_01e2846b334792::t_90dd5596336591 1-151
+src/common/IAllocator.sol
+  s_01e2846b334792::t_90dd5596336591 1-137
+src/common/IChainBalanceOracleAdapter.sol
+  s_01e2846b334792::t_90dd5596336591 1-22
+scripts/configs/stableVault/preProdEthereum.ts
+  s_01e2846b334792::t_90dd5596336591 1-24
+src/AaveV4Ethereum.sol
+  s_01e2846b334792::t_90dd5596336591 389-391,545-548,698-701,902-906,980,999-1000,1002-1015,1017-1020,1025,1059-1060,1063-1076,1079-1082
+tests/sanity/stableVault.spec.ts
+  s_01e2846b334792::t_90dd5596336591 1-74
+src/ts/StableVaultPreProdEthereum.ts
+  s_01e2846b334792::t_90dd5596336591 1-116
+src/common/IAssetRegistry.sol
+  s_01e2846b334792::t_90dd5596336591 1-57
+src/ts/StableVaultPreProdArbitrum.ts
+  s_01e2846b334792::t_90dd5596336591 1-160
+src/AaveV3Ethereum.sol
+  s_01e2846b334792::t_90dd5596336591 1520-1537
+src/common/ISlippageCoverageVault.sol
+  s_01e2846b334792::t_90dd5596336591 1-74
+foundry.lock
+  s_01e2846b334792::t_7d0124217a38c3 5
+lib/aave-v3-origin
+  s_01e2846b334792::t_a288620bb622fa 1
+package-lock.json
+  s_01e2846b334792::t_7627510ed0ae81 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9ccfcf56ba5d82b10d0fe41a04cbfdd8fc82e1fe",
+  "prompts": {},
+  "sessions": {
+    "s_01e2846b334792": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edb07ebc-7716-4352-8aff-e47cf1f1d53d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}

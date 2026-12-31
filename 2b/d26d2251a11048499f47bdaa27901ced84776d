@@ -1,0 +1,29 @@
+scripts/generator/stableVaultGenerator.ts
+  s_50a2699ba84d84::t_825504445fb074 26
+src/StableVaultArbitrum.sol
+  s_50a2699ba84d84::t_264932d4494832 7,36
+src/StableVaultEthereum.sol
+  s_50a2699ba84d84::t_679944782ba4a9 7,36
+src/StableVaultPreProdArbitrum.sol
+  s_50a2699ba84d84::t_e7e4ccc40dd664 7,36
+src/StableVaultPreProdEthereum.sol
+  s_50a2699ba84d84::t_1615203e36c334 7,36
+src/common/IAllocator.sol
+  s_50a2699ba84d84::t_8902eae9274dc5 1-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2bd26d2251a11048499f47bdaa27901ced84776d",
+  "prompts": {},
+  "sessions": {
+    "s_50a2699ba84d84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dd712218-e3d7-408d-944c-aad4e56c99a2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}

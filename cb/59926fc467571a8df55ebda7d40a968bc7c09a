@@ -1,0 +1,16 @@
+foundry.lock
+  h_739c25e72c37fb 5
+lib/aave-v3-origin
+  h_739c25e72c37fb 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb59926fc467571a8df55ebda7d40a968bc7c09a",
+  "prompts": {},
+  "humans": {
+    "h_739c25e72c37fb": {
+      "author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}

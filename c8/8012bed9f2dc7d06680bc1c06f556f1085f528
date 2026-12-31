@@ -1,0 +1,21 @@
+scripts/generator/stableVaultGenerator.ts
+  s_50a2699ba84d84::t_4d6d88cc63eb34 263
+scripts/generator/utils.ts
+  s_50a2699ba84d84::t_38876b7048980d 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c88012bed9f2dc7d06680bc1c06f556f1085f528",
+  "prompts": {},
+  "sessions": {
+    "s_50a2699ba84d84": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dd712218-e3d7-408d-944c-aad4e56c99a2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}

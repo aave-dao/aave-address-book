@@ -1,0 +1,49 @@
+src/ts/StableVaultEthereum.ts
+  s_01e2846b334792::t_fb859e697bbe0a 101-104,110-113
+src/ts/StableVaultArbitrum.ts
+  s_01e2846b334792::t_fb859e697bbe0a 137-140,146-149,155-158
+src/ts/AaveAddressBook.ts
+  s_01e2846b334792::t_fb859e697bbe0a 120
+safe.csv
+  s_01e2846b334792::t_fb859e697bbe0a 1952,1956,5617,5621,5625,6233-6262
+src/StableVaultAvalanche.sol
+  s_01e2846b334792::t_fb859e697bbe0a 1-121
+src/ts/AaveV3XLayer.ts
+  s_01e2846b334792::t_fb859e697bbe0a 337-339
+src/ts/StableVaultAvalanche.ts
+  s_01e2846b334792::t_fb859e697bbe0a 1-94
+CHANGELOG.md
+  s_01e2846b334792::t_71a703c78b642e 5-25
+package-lock.json
+  s_01e2846b334792::t_14e8fb4980d8d4 3,9
+package.json
+  s_01e2846b334792::t_bcb553d6ddd43f 3
+scripts/configs/stableVault/avalanche.ts
+  s_01e2846b334792::t_88296bdf4f5e10 4-6,8-21
+scripts/configs/types.ts
+  s_01e2846b334792::t_029e82ff907910 179
+scripts/generateAddresses.ts
+  s_01e2846b334792::t_724c2c6fbf80cd 57,258
+scripts/generator/stableVaultGenerator.ts
+  s_01e2846b334792::t_c7af1ec5f54e1b 123-129
+tests/cache/verified.json
+  s_01e2846b334792::t_754d39f6876fda 20592-20672
+tests/sanity/stableVault.spec.ts
+  s_01e2846b334792::t_6059b4a42280f0 37,58-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6fcd0d1071b794ea9ecfff6c60ee59e9a07bf70b",
+  "prompts": {},
+  "sessions": {
+    "s_01e2846b334792": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "edb07ebc-7716-4352-8aff-e47cf1f1d53d",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "DhairyaSethi <55102840+DhairyaSethi@users.noreply.github.com>"
+    }
+  }
+}

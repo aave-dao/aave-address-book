@@ -1,0 +1,19 @@
+scripts/generator/stableVaultGenerator.ts
+  s_a66705c89832bd::t_e98a838eb462d6 88,124-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "43f430b1a380a5216e92b7f75ca2c816bfe0e644",
+  "prompts": {},
+  "sessions": {
+    "s_a66705c89832bd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "24714fce-9c40-40a2-af45-6c4e23b9f137",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}

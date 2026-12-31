@@ -1,0 +1,37 @@
+scripts/configs/stableVault/avalanche.ts
+  s_501d8b62853723::t_f7cb540de33923 1-23
+scripts/generateAddresses.ts
+  s_501d8b62853723::t_f10b20ac79d293 56,255
+scripts/configs/types.ts
+  s_501d8b62853723::t_a5309a5e8ba2d8 179
+tests/sanity/stableVault.spec.ts
+  s_501d8b62853723::t_d532807fcb1cc6 37,58-60
+tests/cache/verified.json
+  s_501d8b62853723::t_e3de09454b8eb1 20526-20606
+scripts/generator/stableVaultGenerator.ts
+  s_501d8b62853723::t_7763050c57f58d 123-129
+src/ts/AaveAddressBook.ts
+  s_501d8b62853723::t_101c6729d9c5dd 118
+src/StableVaultAvalanche.sol
+  s_501d8b62853723::t_50150718612734 1-121
+src/ts/StableVaultAvalanche.ts
+  s_501d8b62853723::t_3bea144592c814 1-94
+safe.csv
+  s_501d8b62853723::t_64f4d262c5b01c 6146-6175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aac1adee76db984f26bfae65e85cad2860bcd31d",
+  "prompts": {},
+  "sessions": {
+    "s_501d8b62853723": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "69c0a64c-b7d2-4a77-ade5-10cb1f4da86e",
+        "model": "unknown"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}

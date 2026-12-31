@@ -1,0 +1,25 @@
+scripts/generator/stableVaultGenerator.ts
+  s_0b24878cb597e9::t_2170ab16a4655e 27-29
+src/common/IAssetRegistry.sol
+  s_0b24878cb597e9::t_eabc62246a9bbe 1-59
+src/common/ISlippageCoverageVault.sol
+  s_0b24878cb597e9::t_0eb8b0c73284a0 1-76
+src/common/IStableVault.sol
+  s_0b24878cb597e9::t_2670f70020c9c6 1-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e72ecc138052ea6d3a68dd2eecc27aeebafb8dd9",
+  "prompts": {},
+  "sessions": {
+    "s_0b24878cb597e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "959e9161-c745-4b45-88d8-f4c0140cc96a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}

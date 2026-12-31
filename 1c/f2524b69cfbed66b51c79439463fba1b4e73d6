@@ -1,0 +1,25 @@
+scripts/configs/aaveApp/arbitrum.ts
+  s_0b24878cb597e9::t_442b0962a91572 24
+scripts/configs/aaveApp/preProdArbitrum.ts
+  s_0b24878cb597e9::t_ccd639a2efb264 24
+scripts/configs/types.ts
+  s_0b24878cb597e9::t_b39c575a8adaec 189
+tests/sanity/aaveApp.spec.ts
+  s_0b24878cb597e9::t_36f4e9c194a2c7 10,13-14,16,43,57-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1cf2524b69cfbed66b51c79439463fba1b4e73d6",
+  "prompts": {},
+  "sessions": {
+    "s_0b24878cb597e9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "959e9161-c745-4b45-88d8-f4c0140cc96a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "AlbertoCentonze <11707683+AlbertoCentonze@users.noreply.github.com>"
+    }
+  }
+}
