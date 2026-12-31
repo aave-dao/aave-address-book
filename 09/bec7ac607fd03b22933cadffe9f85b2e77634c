@@ -1,0 +1,20 @@
+tests/verification.spec.ts
+  s_0cd202ffa6653f::t_85b0487a60e522 160-170
+  s_0cd202ffa6653f::t_98b22c012a07bf 114
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "09bec7ac607fd03b22933cadffe9f85b2e77634c",
+  "prompts": {},
+  "sessions": {
+    "s_0cd202ffa6653f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "290ac280-f1d7-420c-88b1-63c59d81e7e0",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Prince <sinhaprince013@gmail.com>"
+    }
+  }
+}
